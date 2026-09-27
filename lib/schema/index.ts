@@ -19,7 +19,13 @@ export function getOrganizationSchema() {
       addressCountry: siteConfig.address.countryCode,
     },
     telephone: siteConfig.contact.telephone,
-    sameAs: [siteConfig.social.linkedin].filter(Boolean),
+    foundingDate: siteConfig.incorporated,
+    identifier: {
+      "@type": "PropertyValue",
+      propertyID: "Companies House company number",
+      value: siteConfig.companyNumber,
+    },
+    sameAs: [siteConfig.social.linkedin, siteConfig.companiesHouseUrl].filter(Boolean),
     contactPoint: {
       "@type": "ContactPoint",
       telephone: siteConfig.contact.telephone,

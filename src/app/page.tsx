@@ -7,12 +7,9 @@ import { EvidencePanel } from "@/components/EvidencePanel";
 import { DarkCTA } from "@/components/DarkCTA";
 import { SectionLabel } from "@/components/SectionLabel";
 import { FAQAccordion } from "@/components/FAQAccordion";
-import { faqItems as defaultFaqItems } from "@content/faqData";
-import { pricing as defaultPricing, formatPrice } from "@config/pricing";
-import { fetchFaqsFromSupabase, fetchPricingFromSupabase } from "@lib/supabase/client";
-
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+import { faqItems } from "@content/faqData";
+import { pricing } from "@config/pricing";
+import { getAllContent } from "@lib/content";
 
 export const metadata: Metadata = {
   title: "Independent AI Research and AI Search Visibility",
@@ -42,47 +39,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function HomePage() {
-  const supabaseFaqs = await fetchFaqsFromSupabase();
-  const faqItems = supabaseFaqs && supabaseFaqs.length > 0
-    ? supabaseFaqs.map((f: any) => ({
-        id: f.id,
-        question: f.question,
-        answer: f.answer,
-        category: f.category,
-      }))
-    : defaultFaqItems;
+export default function HomePage() {
   const previewFaqs = faqItems.slice(0, 6);
-
-  const supabaseTiers = await fetchPricingFromSupabase();
-  const getTier = (id: string, fallback: any) => {
-    if (!supabaseTiers || supabaseTiers.length === 0) return fallback;
-    const match = supabaseTiers.find((t: any) => t.id === id);
-    if (!match) return fallback;
-    return {
-      name: match.name || fallback.name,
-      price: match.price ?? fallback.price,
-      pricePrefix: match.price_prefix || fallback.pricePrefix,
-      priceLabel: match.price_label || fallback.priceLabel,
-      monthlyOption: match.monthly_option || fallback.monthlyOption,
-      billingLabel: match.billing_label || fallback.billingLabel,
-      bestFit: match.best_fit || fallback.bestFit,
-      description: match.description || fallback.description,
-      included: match.included || fallback.included,
-      creditPolicy: match.credit_policy || fallback.creditPolicy,
-      disclaimer: match.disclaimer || fallback.disclaimer,
-      commercialTerms: match.commercial_terms || fallback.commercialTerms || [],
-      scopeBoundaries: match.scope_boundaries || fallback.scopeBoundaries || { included: [], quotedSeparately: [] },
-      ctaText: match.cta_text || fallback.ctaText,
-      ctaHref: match.cta_href || fallback.ctaHref,
-      highlighted: match.highlighted ?? fallback.highlighted ?? false,
-    };
-  };
-
-  const checkOffer = getTier("check", defaultPricing.check);
-  const auditOffer = getTier("audit", defaultPricing.audit);
-  const sprintOffer = getTier("sprint", defaultPricing.sprint);
-  const monitoringOffer = getTier("monitoring", defaultPricing.monitoring);
+  const checkOffer = pricing.check;
+  const auditOffer = pricing.audit;
+  const sprintOffer = pricing.sprint;
+  const monitoringOffer = pricing.monitoring;
+  const studies = getAllContent("research").slice(0, 3);
 
   const researchIndexItems = [
     {
@@ -180,13 +143,13 @@ export default async function HomePage() {
                 </span>
                 <h3 className="text-2xl font-bold text-navy">{auditOffer.name}</h3>
                 <div className="text-xl font-bold font-mono text-cyan-deep">
-                  {auditOffer.priceLabel || formatPrice(auditOffer.price)}
+                  {auditOffer.priceLabel}
                 </div>
                 <p className="text-xs text-ink-soft leading-relaxed">
                   {auditOffer.description}
                 </p>
                 <ul className="text-xs text-ink-soft space-y-1.5 pt-2">
-                  {auditOffer.included.slice(0, 5).map((item: string, i: number) => (
+                  {auditOffer.included.slice(0, 5).map((item, i) => (
                     <li key={i} className="flex items-center space-x-2">
                       <span className="text-cyan-deep font-bold">•</span>
                       <span>{item}</span>
@@ -216,7 +179,7 @@ export default async function HomePage() {
                 </span>
                 <h3 className="text-lg font-bold text-navy">{sprintOffer.name}</h3>
                 <div className="text-sm font-mono text-cyan-deep font-bold">
-                  {sprintOffer.priceLabel || formatPrice(sprintOffer.price)} ({sprintOffer.monthlyOption})
+                  {sprintOffer.priceLabel} ({sprintOffer.monthlyOption})
                 </div>
                 <p className="text-xs text-ink-soft leading-relaxed">
                   {sprintOffer.description}
@@ -232,12 +195,12 @@ export default async function HomePage() {
                 </span>
                 <h3 className="text-lg font-bold text-navy">{monitoringOffer.name}</h3>
                 <div className="text-sm font-mono text-cyan-deep font-bold">
-                  {monitoringOffer.priceLabel || formatPrice(monitoringOffer.priceFrom, "From")}
+                  {monitoringOffer.priceLabel}
                 </div>
                 <p className="text-xs text-ink-soft leading-relaxed">
                   {monitoringOffer.description}
                 </p>
-                <Link href="/services/monitoring" className="inline-block text-xs font-bold text-cyan-deep hover:underline pt-1">
+                <Link href="/ai-search-visibility#monitoring" className="inline-block text-xs font-bold text-cyan-deep hover:underline pt-1">
                   {monitoringOffer.ctaText} →
                 </Link>
               </div>
@@ -245,6 +208,37 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Published research */}
+      {studies.length > 0 && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+            <div className="space-y-2">
+              <SectionLabel>Published Research</SectionLabel>
+              <h2 className="text-2xl sm:text-3xl font-bold text-navy">How we measure, in full.</h2>
+            </div>
+            <Link href="/research" className="text-sm font-bold text-cyan-deep hover:underline">
+              All research →
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {studies.map((study) => (
+              <Link
+                key={study.meta.slug}
+                href={`/research/${study.meta.slug}`}
+                className="group p-6 rounded-2xl bg-surface border border-line shadow-sm space-y-3 hover:border-cyan-deep transition-colors"
+              >
+                <div className="flex justify-between text-xs font-mono text-muted">
+                  <span>{study.meta.category}</span>
+                  <span>Reliability: {study.meta.reliability}</span>
+                </div>
+                <h3 className="text-lg font-bold text-navy group-hover:text-cyan-deep">{study.meta.title}</h3>
+                <p className="text-sm text-ink-soft leading-relaxed">{study.meta.description}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* 4. Evidence Standards & Audit Record Panel */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -263,7 +257,7 @@ export default async function HomePage() {
             href="/faq"
             className="inline-block px-6 py-3 rounded-lg bg-surface hover:bg-surface-soft text-navy border border-line font-bold text-xs"
           >
-            View All {faqItems.length} FAQs →
+            View all {faqItems.length} questions →
           </Link>
         </div>
       </section>

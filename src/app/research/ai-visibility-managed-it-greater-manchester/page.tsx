@@ -535,7 +535,7 @@ export default function ManagedITResearchReportPage() {
                   Ongoing tracking of monthly PULSE score movements, competitor overtakes, and model update alerts.
                 </p>
               </div>
-              <Link href="/services/monitoring" className="text-navy font-bold hover:underline pt-2 block">
+              <Link href="/ai-search-visibility#monitoring" className="text-navy font-bold hover:underline pt-2 block">
                 View Monitoring →
               </Link>
             </div>

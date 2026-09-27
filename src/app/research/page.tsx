@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SectionLabel } from "@/components/SectionLabel";
-import { getAllContentAsync } from "@lib/content";
+import { getAllContent } from "@lib/content";
+import { siteConfig } from "@config/site";
 
 export const metadata: Metadata = {
   title: "Independent AI Research & Observational Methodology",
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ResearchPage() {
-  const articles = await getAllContentAsync("research");
+  const articles = getAllContent("research");
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 space-y-12">
@@ -83,6 +84,34 @@ export default async function ResearchPage() {
             </div>
           ))}
         </div>
+        <p className="text-xs font-mono text-muted">
+          In methodology review: a study of how AI assistants recommend managed IT providers in Greater Manchester.
+          Studies are published only after methodology and technical review.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <section id="ethics" className="scroll-mt-24 p-6 rounded-2xl bg-surface border border-line shadow-sm space-y-3">
+          <h2 className="text-lg font-bold text-navy">Ethics &amp; independence</h2>
+          <ul className="text-xs sm:text-sm text-ink-soft leading-relaxed space-y-2 list-disc pl-4">
+            <li>Every published finding is backed by preserved, verbatim AI outputs and a documented prompt set.</li>
+            <li>We test only publicly available interfaces and never claim knowledge of model internals.</li>
+            <li>We accept no commercial arrangement that would restrict or pre-determine research results.</li>
+            <li>Client names, metrics and results are never published without written consent.</li>
+            <li>We do not promise rankings, citations or recommendations from any AI platform.</li>
+          </ul>
+        </section>
+
+        <section id="citation" className="scroll-mt-24 p-6 rounded-2xl bg-surface border border-line shadow-sm space-y-3">
+          <h2 className="text-lg font-bold text-navy">Citing ASTONTO research</h2>
+          <p className="text-xs sm:text-sm text-ink-soft leading-relaxed">
+            You are welcome to quote or reference our published research. Please cite the organisation, study title,
+            methodology version and URL, and quote findings together with their testing period and reliability rating.
+          </p>
+          <p className="text-xs font-mono text-navy bg-surface-soft border border-line rounded-lg p-3">
+            ASTONTO (2026). <em>Study title</em>. PULSE Method v1.0. {siteConfig.url}/research/…
+          </p>
+        </section>
       </div>
     </div>
   );

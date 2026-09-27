@@ -4,6 +4,8 @@ import path from "path";
 const KEY = "dc8fd8bb334f4634b011991fbe8db121";
 const isDryRun = process.argv.includes("--dry-run");
 
+import { retired } from "../next.config.mjs";
+
 const staticPaths = [
   "",
   "/research",
@@ -11,11 +13,6 @@ const staticPaths = [
   "/pulse-method",
   "/services/ai-visibility-audit",
   "/services/90-day-optimisation-sprint",
-  "/services/monitoring",
-  "/pricing",
-  "/industries",
-  "/compare",
-  "/resources",
   "/faq",
   "/about",
   "/contact",
@@ -25,12 +22,19 @@ const staticPaths = [
   "/accessibility",
 ];
 
-function getSlugsFromDir(type: string): string[] {
-  const dirPath = path.join(process.cwd(), "content", type);
+// Retired URLs are submitted too, so search engines re-crawl them and pick up the 301s.
+const retiredPaths = Object.keys(retired).filter((p) => !p.startsWith("/admin"));
+
+function getPublishedResearchSlugs(): string[] {
+  const dirPath = path.join(process.cwd(), "content", "research");
   if (!fs.existsSync(dirPath)) return [];
   return fs
     .readdirSync(dirPath)
     .filter((f) => f.endsWith(".md"))
+    .filter((f) => {
+      const raw = fs.readFileSync(path.join(dirPath, f), "utf8");
+      return /status:\s*"(approved|published)"/.test(raw) && !/noindex:\s*true/.test(raw);
+    })
     .map((f) => f.replace(/\.md$/, ""));
 }
 
@@ -50,19 +54,9 @@ async function submitForHost(host: string) {
   console.log(`\n--------------------------------------------------`);
   console.log(`🔍 Preparing IndexNow submission for host: ${host}`);
 
-  const researchSlugs = getSlugsFromDir("research");
-  const resourceSlugs = getSlugsFromDir("resources");
-  const compareSlugs = getSlugsFromDir("comparisons");
-  const industrySlugs = getSlugsFromDir("industries");
+  const articlePaths = getPublishedResearchSlugs().map((s) => `/research/${s}`);
 
-  const articlePaths = [
-    ...researchSlugs.map((s) => `/research/${s}`),
-    ...resourceSlugs.map((s) => `/resources/${s}`),
-    ...compareSlugs.map((s) => `/compare/${s}`),
-    ...industrySlugs.map((s) => `/industries/${s}`),
-  ];
-
-  const allPaths = Array.from(new Set([...staticPaths, ...articlePaths]));
+  const allPaths = Array.from(new Set([...staticPaths, ...articlePaths, ...retiredPaths]));
   const rawUrls = allPaths.map((p) => `https://${host}${p}`);
   const urlList = rawUrls.filter(isValidProductionUrl);
 

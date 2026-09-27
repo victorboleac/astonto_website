@@ -22,7 +22,7 @@ export function Footer() {
               Independent AI research company studying the observable behaviour of LLMs and generative recommendation engines.
             </p>
             <div className="pt-2 text-xs space-y-1 text-ink">
-              <p className="font-bold text-navy">ASTONTO</p>
+              <p className="font-bold text-navy">{siteConfig.legalName}</p>
               <p>{siteConfig.address.street}</p>
               <p>{siteConfig.address.city}</p>
               <p>{siteConfig.address.postcode}</p>
@@ -65,17 +65,10 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: AI Search Visibility & Services */}
+          {/* Column 3: Services */}
           <div>
-            <h3 className="text-xs font-mono font-bold text-navy uppercase tracking-wider mb-4">AI Search Visibility</h3>
+            <h3 className="text-xs font-mono font-bold text-navy uppercase tracking-wider mb-4">Services</h3>
             <ul className="space-y-2.5">
-              {footerNav.aiSearchVisibility.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className="hover:text-cyan-deep transition-colors">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
               {footerNav.services.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="hover:text-cyan-deep transition-colors">
@@ -86,11 +79,11 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Column 4: Resources */}
+          {/* Column 4: Company */}
           <div>
-            <h3 className="text-xs font-mono font-bold text-navy uppercase tracking-wider mb-4">Resources</h3>
+            <h3 className="text-xs font-mono font-bold text-navy uppercase tracking-wider mb-4">Company</h3>
             <ul className="space-y-2.5">
-              {footerNav.resources.map((item) => (
+              {footerNav.company.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="hover:text-cyan-deep transition-colors">
                     {item.label}
@@ -116,9 +109,19 @@ export function Footer() {
         </div>
 
         <div className="mt-12 pt-8 border-t border-line flex flex-col md:flex-row justify-between items-center text-xs text-muted">
-          <p>© {new Date().getFullYear()} ASTONTO. All rights reserved.</p>
-          <p className="mt-2 md:mt-0 font-mono text-[11px]">
-            Black-box evaluation framework powered by PULSE Method v1.0.
+          <p className="max-w-3xl leading-relaxed">
+            © {new Date().getFullYear()} {siteConfig.legalName}, registered in {siteConfig.registeredIn}, company number{" "}
+            <a href={siteConfig.companiesHouseUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-cyan-deep">
+              {siteConfig.companyNumber}
+            </a>
+            . Registered office: {siteConfig.address.fullAddress}.
+          </p>
+          <p className="mt-2 md:mt-0 font-mono text-[11px] md:text-right">
+            ASTONTO research also powers{" "}
+            <a href={siteConfig.related.groportune} target="_blank" rel="noopener" className="underline hover:text-cyan-deep">
+              Groportune
+            </a>
+            , with Softgenix LTD.
           </p>
         </div>
       </div>

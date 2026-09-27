@@ -1,6 +1,6 @@
 # ASTONTO — Consolidated AI Discovery Documentation
 
-*Generated at: 2026-08-12T17:24:54.611Z*
+*Generated at: 2026-09-27T18:25:27.238Z*
 *Canonical Site URL: https://astonto.com*
 
 ---
@@ -11,7 +11,9 @@ Independent AI research company studying how large language models and AI recomm
 
 ASTONTO studies the observable behaviour of large language models and AI recommendation systems through controlled black-box evaluation of publicly accessible outputs across ChatGPT, Perplexity, Gemini, and Google AI Overviews.
 
-Address: 66 Paul Street, London, EC2A 4NA, England
+Legal entity: ASTONTO LTD, registered in England and Wales, company number 17320644
+Registered office: 66 Paul Street, London, EC2A 4NA, England
+Related: ASTONTO and Softgenix LTD together power Groportune (https://groportune.com), which applies ASTONTO research for local and service businesses. ASTONTO is independent.
 Telephone: +44 7845 580266
 LinkedIn: https://www.linkedin.com/company/astonto/
 
@@ -28,20 +30,10 @@ Reliability Levels: High, Medium, Indicative.
 
 ---
 
-## 3. Industry Research Studies
+## 3. Published Research
 
-### How AI Recommends Managed IT Providers in Greater Manchester
-- URL: https://astonto.com/research/ai-visibility-managed-it-greater-manchester
-- Executive Summary: ASTONTO study analysing 144 observed AI answers across ChatGPT, Perplexity, Gemini and Google AI Overviews for 12 commercial buyer questions. The study revealed that AI recommendation visibility in Greater Manchester is highly concentrated and platform-dependent.
-- Methodology: PULSE Method v1.0 (12 buyer prompts × 4 platforms × 3 repeated runs).
-- Reliability: Indicative (fewer than 50 unique prompts).
-- Selected 5-Company Benchmark Results:
-  1. Apex Computing Services: Benchmark 33.56 | Share of Voice 43.47% | Appearance 50.00%
-  2. BCN Group: Benchmark 16.48 | Share of Voice 21.34% | Appearance 29.17%
-  3. Foresight IT Services: Benchmark 15.16 | Share of Voice 19.64% | Appearance 27.08%
-  4. NetMonkeys: Benchmark 7.21 | Share of Voice 9.34% | Appearance 15.97%
-  5. Manchester IT: Benchmark 4.80 | Share of Voice 6.21% | Appearance 9.03%
-- Limitations: Measures observed AI recommendation behaviour within tested parameters; does not measure real-world service quality, customer satisfaction, or internal model weights.
+- Black-Box Evaluation of Observable AI Recommendation Behaviours: https://astonto.com/research/black-box-ai-evaluation (methodology overview, reliability High).
+- An industry study of how AI recommends managed IT providers in Greater Manchester is in methodology review and is not yet published.
 
 ---
 
@@ -109,7 +101,7 @@ Answer: An AI mention occurs whenever a brand name appears in an answer. An AI r
 
 ### Q11: Why might a market-leading company be absent from AI recommendations?
 Category: AI Search Visibility
-Answer: AI engines rely on clear entity resolution, structured data, and third-party citation density. Market leaders with weak digital entity signals or fragmented third-party references are often omitted by LLMs.
+Answer: Commercial size is not something an assistant can see directly. It works from what it can read: how clearly and consistently a company is described across its own site, registries, directories and independent sources. A market leader with inconsistent or thin public information can be described less confidently than a smaller, better-documented competitor. We test this per company rather than assume it.
 
 
 ### Q12: Can ASTONTO guarantee that an AI platform will recommend my company?
@@ -169,7 +161,7 @@ Answer: Negative sentiment, hallucinated errors, or cautionary disclaimers reduc
 
 ### Q23: Why are repeated runs required?
 Category: PULSE
-Answer: LLM outputs are stochastic. Running 5–10 iterations per prompt ensures reliable measurement of true underlying recommendation consistency.
+Answer: AI answers vary between runs, so a single answer can mislead. Each prompt is repeated and scored as a pattern; the number of repeats is stated in every result and determines its reliability rating (High requires five or more).
 
 
 ### Q24: What is included in the 24-Hour AI Visibility Audit?
@@ -207,6 +199,36 @@ Category: Services and pricing
 Answer: To begin an audit, we require your corporate domain, primary geographic markets, key service offerings, and four selected market competitors.
 
 
+### Q31: Who operates ASTONTO?
+Category: ASTONTO
+Answer: ASTONTO LTD, a private limited company registered in England and Wales (company number 17320644), with its registered office at 66 Paul Street, London, EC2A 4NA.
+
+
+### Q32: Is ASTONTO connected to Groportune or Softgenix?
+Category: ASTONTO
+Answer: ASTONTO is an independent company. Together with Softgenix LTD it powers Groportune: ASTONTO contributes research on how AI systems recommend businesses, and Softgenix builds the technology. Groportune applies that research for local and service businesses; ASTONTO works directly with larger B2B organisations.
+
+
+### Q33: How is AI Search Visibility different from SEO?
+Category: AI Search Visibility
+Answer: SEO measures where your pages rank in a list of links. AI Search Visibility measures what an AI assistant actually says: whether your company is named, how strongly it is recommended, how it is described, and which sources the answer relies on. The two overlap, because assistants draw on web content, but a strong ranking does not guarantee a recommendation.
+
+
+### Q34: What makes a company easier for AI systems to describe and recommend?
+Category: AI Search Visibility
+Answer: The factors we test for are consistent entity details across your website, registries and directories; clear, answer-ready descriptions of what you do, for whom and where; structured data; and independent third-party sources such as trade media and reviews. We treat these as hypotheses to measure, not guarantees.
+
+
+### Q35: How should I choose an AI Search Visibility provider?
+Category: Services and pricing
+Answer: Ask how results are measured: which prompts, how many repeated runs, which platforms, which location and language, and whether raw outputs are preserved. Be cautious of anyone who guarantees rankings or recommendations, reports single screenshots as proof, or counts mentions without assessing recommendation strength.
+
+
+### Q36: I run a small local business. Is ASTONTO right for me?
+Category: Services and pricing
+Answer: ASTONTO's audits and sprints are designed for B2B and professional-services organisations. Local and service businesses such as trades and clinics are usually better served by Groportune, which applies ASTONTO's research at a scale and price suited to them.
+
+
 ---
 
 ## 6. Official Canonical Links
@@ -217,8 +239,7 @@ Answer: To begin an audit, we require your corporate domain, primary geographic 
 - PULSE Method: https://astonto.com/pulse-method
 - Audit Service: https://astonto.com/services/ai-visibility-audit
 - Sprint Service: https://astonto.com/services/90-day-optimisation-sprint
-- Monitoring: https://astonto.com/services/monitoring
-- Pricing: https://astonto.com/pricing
+- Pricing and monitoring: https://astonto.com/ai-search-visibility#pricing
 - FAQ: https://astonto.com/faq
 - About: https://astonto.com/about
 - Contact: https://astonto.com/contact

@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import { SectionLabel } from "@/components/SectionLabel";
 import { DarkCTA } from "@/components/DarkCTA";
-import { pricing as defaultPricing, formatPrice } from "@config/pricing";
-import { fetchPricingFromSupabase } from "@lib/supabase/client";
+import { pricing, formatPrice } from "@config/pricing";
+import Link from "next/link";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
 
 export const metadata: Metadata = {
   title: "90-Day AI Visibility Optimisation Sprint (£6,000 + VAT)",
@@ -32,24 +30,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function SprintServicePage() {
-  const supabaseTiers = await fetchPricingFromSupabase();
-  const dbMatch = supabaseTiers?.find((t: any) => t.id === "sprint");
-
-  const sprintTier = {
-    name: dbMatch?.name || defaultPricing.sprint.name,
-    price: dbMatch?.price ?? defaultPricing.sprint.price,
-    priceLabel: dbMatch?.price_label || defaultPricing.sprint.priceLabel,
-    monthlyOption: dbMatch?.monthly_option || defaultPricing.sprint.monthlyOption,
-    billingLabel: dbMatch?.billing_label || defaultPricing.sprint.billingLabel,
-    description: dbMatch?.description || defaultPricing.sprint.description,
-    included: dbMatch?.included || defaultPricing.sprint.included,
-    disclaimer: dbMatch?.disclaimer || defaultPricing.sprint.disclaimer,
-    commercialTerms: dbMatch?.commercial_terms || defaultPricing.sprint.commercialTerms || [],
-    scopeBoundaries: dbMatch?.scope_boundaries || defaultPricing.sprint.scopeBoundaries || { included: [], quotedSeparately: [] },
-    ctaText: dbMatch?.cta_text || defaultPricing.sprint.ctaText,
-    ctaHref: dbMatch?.cta_href || defaultPricing.sprint.ctaHref,
-  };
+export default function SprintServicePage() {
+  const sprintTier = pricing.sprint;
+  const monitoring = pricing.monitoring;
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 space-y-12">
@@ -115,6 +98,16 @@ export default async function SprintServicePage() {
 
       <div className="p-4 rounded-xl bg-surface-soft border border-line text-xs font-mono text-muted">
         <strong className="text-navy">Sprint Agreement Note:</strong> {sprintTier.disclaimer}
+      </div>
+
+      <div className="p-6 rounded-2xl bg-surface-tint border border-cyan/20 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="space-y-1">
+          <h2 className="text-lg font-bold text-navy">After the sprint: {monitoring.name}</h2>
+          <p className="text-sm text-ink-soft">{monitoring.description}</p>
+        </div>
+        <Link href="/ai-search-visibility#monitoring" className="shrink-0 font-mono text-sm font-bold text-cyan-deep hover:underline">
+          {monitoring.priceLabel} →
+        </Link>
       </div>
 
       <DarkCTA

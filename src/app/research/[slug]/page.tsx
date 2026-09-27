@@ -1,21 +1,21 @@
 import React from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { getContentBySlugAsync, getAllContentAsync } from "@lib/content";
+import { getContentBySlug, getAllContent } from "@lib/content";
 import { siteConfig } from "@config/site";
 import { marked } from "marked";
 
 import type { Metadata } from "next";
 
 export async function generateStaticParams() {
-  const articles = await getAllContentAsync("research");
+  const articles = getAllContent("research");
   return articles
     .filter((a) => a.meta.slug !== "ai-visibility-managed-it-greater-manchester")
     .map((a) => ({ slug: a.meta.slug }));
 }
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const item = await getContentBySlugAsync("research", params.slug);
+  const item = getContentBySlug("research", params.slug);
   if (!item) return {};
   const pagePath = `/research/${params.slug}`;
   const isNoindex = Boolean(item.meta.noindex);
@@ -55,7 +55,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 }
 
 export default async function ResearchArticlePage({ params }: { params: { slug: string } }) {
-  const item = await getContentBySlugAsync("research", params.slug);
+  const item = getContentBySlug("research", params.slug);
   if (!item) notFound();
 
   const htmlContent = marked(item.content);

@@ -20,7 +20,9 @@ ${siteConfig.description}
 
 ASTONTO studies the observable behaviour of large language models and AI recommendation systems through controlled black-box evaluation of publicly accessible outputs across ChatGPT, Perplexity, Gemini, and Google AI Overviews.
 
-Address: ${siteConfig.address.fullAddress}
+Legal entity: ${siteConfig.legalName}, registered in ${siteConfig.registeredIn}, company number ${siteConfig.companyNumber}
+Registered office: ${siteConfig.address.fullAddress}
+Related: ASTONTO and Softgenix LTD together power Groportune (${siteConfig.related.groportune}), which applies ASTONTO research for local and service businesses. ASTONTO is independent.
 Telephone: ${siteConfig.contact.telephone}
 LinkedIn: ${siteConfig.social.linkedin}
 
@@ -37,20 +39,10 @@ Reliability Levels: High, Medium, Indicative.
 
 ---
 
-## 3. Industry Research Studies
+## 3. Published Research
 
-### How AI Recommends Managed IT Providers in Greater Manchester
-- URL: ${siteConfig.url}/research/ai-visibility-managed-it-greater-manchester
-- Executive Summary: ASTONTO study analysing 144 observed AI answers across ChatGPT, Perplexity, Gemini and Google AI Overviews for 12 commercial buyer questions. The study revealed that AI recommendation visibility in Greater Manchester is highly concentrated and platform-dependent.
-- Methodology: PULSE Method v1.0 (12 buyer prompts × 4 platforms × 3 repeated runs).
-- Reliability: Indicative (fewer than 50 unique prompts).
-- Selected 5-Company Benchmark Results:
-  1. Apex Computing Services: Benchmark 33.56 | Share of Voice 43.47% | Appearance 50.00%
-  2. BCN Group: Benchmark 16.48 | Share of Voice 21.34% | Appearance 29.17%
-  3. Foresight IT Services: Benchmark 15.16 | Share of Voice 19.64% | Appearance 27.08%
-  4. NetMonkeys: Benchmark 7.21 | Share of Voice 9.34% | Appearance 15.97%
-  5. Manchester IT: Benchmark 4.80 | Share of Voice 6.21% | Appearance 9.03%
-- Limitations: Measures observed AI recommendation behaviour within tested parameters; does not measure real-world service quality, customer satisfaction, or internal model weights.
+- Black-Box Evaluation of Observable AI Recommendation Behaviours: ${siteConfig.url}/research/black-box-ai-evaluation (methodology overview, reliability High).
+- An industry study of how AI recommends managed IT providers in Greater Manchester is in methodology review and is not yet published.
 
 ---
 
@@ -85,8 +77,7 @@ Answer: ${item.answer}
 - PULSE Method: ${siteConfig.url}/pulse-method
 - Audit Service: ${siteConfig.url}/services/ai-visibility-audit
 - Sprint Service: ${siteConfig.url}/services/90-day-optimisation-sprint
-- Monitoring: ${siteConfig.url}/services/monitoring
-- Pricing: ${siteConfig.url}/pricing
+- Pricing and monitoring: ${siteConfig.url}/ai-search-visibility#pricing
 - FAQ: ${siteConfig.url}/faq
 - About: ${siteConfig.url}/about
 - Contact: ${siteConfig.url}/contact

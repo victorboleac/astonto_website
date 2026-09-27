@@ -1,41 +1,29 @@
 import { MetadataRoute } from "next";
 import { siteConfig } from "@config/site";
-import { getAllContentAsync } from "@lib/content";
+import { getAllContent } from "@lib/content";
 
 export const dynamic = "force-static";
-export const revalidate = false;
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+const pages: { path: string; priority: number }[] = [
+  { path: "", priority: 1 },
+  { path: "/ai-search-visibility", priority: 0.9 },
+  { path: "/services/ai-visibility-audit", priority: 0.9 },
+  { path: "/services/90-day-optimisation-sprint", priority: 0.8 },
+  { path: "/pulse-method", priority: 0.8 },
+  { path: "/research", priority: 0.8 },
+  { path: "/faq", priority: 0.6 },
+  { path: "/about", priority: 0.6 },
+  { path: "/contact", priority: 0.6 },
+  { path: "/privacy", priority: 0.2 },
+  { path: "/cookies", priority: 0.2 },
+  { path: "/terms", priority: 0.2 },
+  { path: "/accessibility", priority: 0.2 },
+];
+
+export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url;
 
-  const staticRoutes = [
-    "",
-    "/research",
-    "/ai-search-visibility",
-    "/pulse-method",
-    "/services/ai-visibility-audit",
-    "/services/90-day-optimisation-sprint",
-    "/services/monitoring",
-    "/pricing",
-    "/industries",
-    "/compare",
-    "/resources",
-    "/faq",
-    "/about",
-    "/contact",
-    "/privacy",
-    "/cookies",
-    "/terms",
-    "/accessibility",
-  ].map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: route === "" ? 1.0 : 0.8,
-  }));
-
-  const research = await getAllContentAsync("research");
-  const researchRoutes = research
+  const research = getAllContent("research")
     .filter((item) => !item.meta.noindex)
     .map((item) => ({
       url: `${baseUrl}/research/${item.meta.slug}`,
@@ -44,35 +32,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     }));
 
-  const resources = await getAllContentAsync("resources");
-  const resourceRoutes = resources
-    .filter((item) => !item.meta.noindex)
-    .map((item) => ({
-      url: `${baseUrl}/resources/${item.meta.slug}`,
-      lastModified: new Date(item.meta.modifiedAt || item.meta.publishedAt || Date.now()),
+  return [
+    ...pages.map((p) => ({
+      url: `${baseUrl}${p.path}`,
+      lastModified: new Date(),
       changeFrequency: "monthly" as const,
-      priority: 0.7,
-    }));
-
-  const industries = await getAllContentAsync("industries");
-  const industryRoutes = industries
-    .filter((item) => !item.meta.noindex)
-    .map((item) => ({
-      url: `${baseUrl}/industries/${item.meta.slug}`,
-      lastModified: new Date(item.meta.modifiedAt || item.meta.publishedAt || Date.now()),
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    }));
-
-  const comparisons = await getAllContentAsync("comparisons");
-  const comparisonRoutes = comparisons
-    .filter((item) => !item.meta.noindex)
-    .map((item) => ({
-      url: `${baseUrl}/compare/${item.meta.slug}`,
-      lastModified: new Date(item.meta.modifiedAt || item.meta.publishedAt || Date.now()),
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    }));
-
-  return [...staticRoutes, ...researchRoutes, ...resourceRoutes, ...industryRoutes, ...comparisonRoutes];
+      priority: p.priority,
+    })),
+    ...research,
+  ];
 }

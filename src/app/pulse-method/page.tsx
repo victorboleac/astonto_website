@@ -38,11 +38,23 @@ export default function PULSEMethodPage() {
         </p>
       </div>
 
+      <div className="p-6 rounded-2xl bg-surface-tint border border-cyan/30 space-y-2">
+        <h2 className="text-lg font-bold text-navy">What is a PULSE Score?</h2>
+        <p className="text-sm text-ink-soft leading-relaxed">
+          A PULSE Score summarises how visible and how strongly recommended a company is across AI platforms, for a
+          documented set of buyer questions, competitors, location and language. Each individual answer is scored as
+          Position × Recommendation × Sentiment; those results roll up into Platform Scores, a PULSE Benchmark Score
+          and a PULSE Market Score. Every published score states its method version, testing period, platforms,
+          prompt count, repeat runs and reliability rating.
+        </p>
+      </div>
+
       <PULSEDiagram />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div className="p-6 rounded-2xl bg-surface border border-line shadow-sm space-y-4">
+        <div id="classes" className="scroll-mt-24 p-6 rounded-2xl bg-surface border border-line shadow-sm space-y-4">
           <h2 className="text-xl font-bold text-navy">Recommendation Classes</h2>
+          <p className="text-xs text-ink-soft">Being mentioned is not the same as being recommended. Each appearance is classified:</p>
           <ul className="space-y-2.5 text-xs text-ink-soft">
             <li>
               <strong className="text-cyan-deep">Strong Recommendation:</strong> The AI engine explicitly names the entity as a top-recommended solution.
@@ -73,6 +85,16 @@ export default function PULSEMethodPage() {
             </li>
           </ul>
         </div>
+      </div>
+
+      <div id="variation" className="scroll-mt-24 p-6 rounded-2xl bg-surface border border-line shadow-sm space-y-3">
+        <h2 className="text-xl font-bold text-navy">Why results vary, and how we control for it</h2>
+        <ul className="space-y-2.5 text-sm text-ink-soft leading-relaxed">
+          <li><strong className="text-navy">Between runs:</strong> the same prompt can produce different answers, so every prompt is repeated and scored as a pattern.</li>
+          <li><strong className="text-navy">Between platforms:</strong> each assistant retrieves and weighs sources differently, so each gets its own Platform Score.</li>
+          <li><strong className="text-navy">By location and language:</strong> answers change with the buyer’s market, so each test fixes both and states them.</li>
+          <li><strong className="text-navy">Over time:</strong> models and their sources are updated, so scores carry a testing period and are re-measured rather than assumed.</li>
+        </ul>
       </div>
 
       {/* Scoring Matrix Table */}

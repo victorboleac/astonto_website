@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
 import { SectionLabel } from "@/components/SectionLabel";
 import { DarkCTA } from "@/components/DarkCTA";
-import { pricing as defaultPricing, formatPrice } from "@config/pricing";
-import { fetchPricingFromSupabase } from "@lib/supabase/client";
+import { pricing, formatPrice } from "@config/pricing";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
 
 export const metadata: Metadata = {
   title: "24-Hour AI Visibility Audit (£950 + VAT)",
@@ -32,23 +29,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function AuditServicePage() {
-  const supabaseTiers = await fetchPricingFromSupabase();
-  const dbMatch = supabaseTiers?.find((t: any) => t.id === "audit");
-
-  const auditTier = {
-    name: dbMatch?.name || defaultPricing.audit.name,
-    price: dbMatch?.price ?? defaultPricing.audit.price,
-    priceLabel: dbMatch?.price_label || defaultPricing.audit.priceLabel,
-    billingLabel: dbMatch?.billing_label || defaultPricing.audit.billingLabel,
-    description: dbMatch?.description || defaultPricing.audit.description,
-    included: dbMatch?.included || defaultPricing.audit.included,
-    commercialTerms: dbMatch?.commercial_terms || defaultPricing.audit.commercialTerms || [],
-    creditPolicy: dbMatch?.credit_policy || defaultPricing.audit.creditPolicy,
-    disclaimer: dbMatch?.disclaimer || defaultPricing.audit.disclaimer,
-    ctaText: dbMatch?.cta_text || defaultPricing.audit.ctaText,
-    ctaHref: dbMatch?.cta_href || defaultPricing.audit.ctaHref,
-  };
+export default function AuditServicePage() {
+  const auditTier = pricing.audit;
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 space-y-12">
@@ -67,7 +49,7 @@ export default async function AuditServicePage() {
         <div className="p-6 rounded-2xl bg-surface border border-line shadow-sm space-y-4">
           <h2 className="text-xl font-bold text-navy">What Is Included</h2>
           <ul className="space-y-2.5 text-xs sm:text-sm text-ink-soft">
-            {auditTier.included.map((item: string, idx: number) => (
+            {auditTier.included.map((item, idx) => (
               <li key={idx} className="flex items-start space-x-2">
                 <span className="text-cyan-deep font-bold">•</span>
                 <span>{item}</span>
@@ -79,7 +61,7 @@ export default async function AuditServicePage() {
         <div className="p-6 rounded-2xl bg-surface border border-line shadow-sm space-y-4">
           <h2 className="text-xl font-bold text-navy">Audit Commercial Terms</h2>
           <ul className="space-y-2.5 text-xs sm:text-sm text-ink-soft">
-            {auditTier.commercialTerms.map((term: string, idx: number) => (
+            {auditTier.commercialTerms.map((term, idx) => (
               <li key={idx} className="flex items-start space-x-2">
                 <span className="text-cyan-deep font-bold">•</span>
                 <span>{term}</span>
@@ -92,6 +74,46 @@ export default async function AuditServicePage() {
       <div className="p-4 rounded-xl bg-surface-tint border border-cyan/20 text-xs text-navy space-y-2 font-mono">
         <p><strong className="text-cyan-deep font-bold">Credit Policy:</strong> {auditTier.creditPolicy}</p>
         <p className="text-muted italic">{auditTier.disclaimer}</p>
+      </div>
+
+      <section id="self-check" className="scroll-mt-24 p-8 rounded-2xl bg-surface border border-line shadow-sm space-y-5">
+        <div className="space-y-2 max-w-3xl">
+          <SectionLabel>Before you book</SectionLabel>
+          <h2 className="text-2xl font-bold text-navy">Check it yourself first</h2>
+          <p className="text-sm text-ink-soft leading-relaxed">
+            You can get a rough picture in an hour. It will not be as controlled as an audit, but it shows whether a
+            full audit is worth paying for.
+          </p>
+        </div>
+        <ol className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-ink-soft">
+          {[
+            ["Write the questions buyers ask", "Five to ten real buyer questions, in their words: “Which managed IT providers in Leeds specialise in law firms?”, not your company name."],
+            ["Ask more than one assistant", "Put the same questions to ChatGPT, Perplexity, Gemini and Google (AI Overviews). Answers differ between platforms."],
+            ["Repeat on different days", "Answers change between runs. One screenshot proves very little; a pattern across repeats does."],
+            ["Record more than mentions", "Note whether you were recommended, merely listed, or described with caveats, and which competitors and sources appeared."],
+            ["Check the facts", "Look for wrong services, old locations or outdated claims about you. These are often the quickest fixes."],
+            ["Compare with four competitors", "AI answers are relative. Your position only means something next to the companies buyers compare you with."],
+          ].map(([title, body], i) => (
+            <li key={title} className="p-4 rounded-xl bg-surface-soft border border-line space-y-1">
+              <span className="font-mono text-xs text-cyan-deep font-bold">{String(i + 1).padStart(2, "0")}</span>
+              <p className="font-bold text-navy">{title}</p>
+              <p className="text-xs sm:text-sm leading-relaxed">{body}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="text-xs text-muted font-mono">
+          The audit does this under controlled conditions: documented prompts, repeated runs, a fixed location and
+          language, and preserved verbatim outputs.
+        </p>
+      </section>
+
+      <div className="p-6 rounded-2xl bg-surface-tint border border-cyan/20 space-y-2">
+        <h2 className="text-lg font-bold text-navy">How it differs from a website or SEO audit</h2>
+        <p className="text-sm text-ink-soft leading-relaxed">
+          A website audit checks your pages. An SEO audit checks how search engines rank them. This audit checks what
+          AI assistants actually say to buyers about you and your competitors, and which sources they rely on. It often
+          points back to website and SEO work, but it starts from the answer, not the page.
+        </p>
       </div>
 
       <DarkCTA

@@ -66,36 +66,53 @@ export default function AboutPage() {
         </div>
       </div>
 
-      <div className="p-8 rounded-3xl bg-surface border border-line shadow-sm space-y-4">
-        <h2 className="text-xl font-bold text-navy">Contact & Headquarters</h2>
-        <div className="text-xs text-ink-soft space-y-1">
-          <p className="font-bold text-navy">{siteConfig.name}</p>
-          <p>{siteConfig.address.fullAddress}</p>
-          <p className="pt-2">
-            Telephone:{" "}
-            <a href={`tel:${siteConfig.contact.telephoneClean}`} className="text-cyan-deep underline font-semibold">
-              {siteConfig.contact.telephone}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="p-8 rounded-3xl bg-surface border border-line shadow-sm space-y-4">
+          <h2 className="text-xl font-bold text-navy">Company facts</h2>
+          <dl className="text-sm divide-y divide-line">
+            {[
+              ["Legal name", siteConfig.legalName],
+              ["Company number", siteConfig.companyNumber],
+              ["Registered in", siteConfig.registeredIn],
+              ["Incorporated", "July 2026"],
+              ["Registered office", siteConfig.address.fullAddress],
+              ["Telephone", siteConfig.contact.telephone],
+            ].map(([term, detail]) => (
+              <div key={term} className="grid grid-cols-3 gap-3 py-2.5">
+                <dt className="text-muted font-mono text-xs pt-0.5">{term}</dt>
+                <dd className="col-span-2 text-navy">{detail}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="text-xs">
+            <a href={siteConfig.companiesHouseUrl} target="_blank" rel="noopener noreferrer" className="text-cyan-deep underline font-semibold">
+              View on Companies House
             </a>
-          </p>
-          <p className="pt-1">
-            LinkedIn:{" "}
-            <a
-              href={siteConfig.social.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-cyan-deep underline font-semibold"
-            >
-              linkedin.com/company/astonto
+            {" · "}
+            <a href={siteConfig.social.linkedin} target="_blank" rel="noopener noreferrer" className="text-cyan-deep underline font-semibold">
+              LinkedIn
             </a>
           </p>
         </div>
-        <div className="pt-2">
-          <Link
-            href="/contact"
-            className="inline-block px-6 py-3 rounded-lg bg-navy hover:bg-navy-deep text-white font-bold text-xs"
-          >
-            Contact ASTONTO Research Team
-          </Link>
+
+        <div className="p-8 rounded-3xl bg-surface border border-line shadow-sm space-y-4">
+          <h2 className="text-xl font-bold text-navy">Related companies</h2>
+          <p className="text-sm text-ink-soft leading-relaxed">
+            ASTONTO is independent. Together with{" "}
+            <a href={siteConfig.related.softgenix} target="_blank" rel="noopener" className="text-cyan-deep underline font-semibold">Softgenix LTD</a>
+            , a UK software company, it powers{" "}
+            <a href={siteConfig.related.groportune} target="_blank" rel="noopener" className="text-cyan-deep underline font-semibold">Groportune</a>
+            : ASTONTO contributes research on how AI systems recommend businesses, and Softgenix builds the technology.
+          </p>
+          <p className="text-sm text-ink-soft leading-relaxed">
+            Groportune applies that research for local and service businesses. ASTONTO works directly with B2B and
+            professional-services organisations. Neither arrangement influences what our research reports.
+          </p>
+          <div className="pt-2">
+            <Link href="/contact" className="inline-block px-6 py-3 rounded-lg bg-navy hover:bg-navy-deep text-white font-bold text-xs">
+              Contact ASTONTO
+            </Link>
+          </div>
         </div>
       </div>
     </div>
