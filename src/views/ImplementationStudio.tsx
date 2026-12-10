@@ -9,7 +9,6 @@ import { WorkflowBoard } from "@/components/Mocks";
 import { WorkflowGallery } from "@/components/Sections";
 import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
-import { Todo } from "@/components/Todo";
 
 export const implementationStudioInfo = (region: Region) => ({
   title: "AI Implementation Studio for Accounting Firms — Astonto",
@@ -81,9 +80,6 @@ export function ImplementationStudioView({ region }: { region: Region }) {
               </li>
             ))}
           </ol>
-          <p className="mt-5 text-[14px] text-slate">
-            <Todo>TODO: confirm how the 90 days split between these four stages</Todo>
-          </p>
         </div>
       </section>
 

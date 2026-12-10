@@ -1,6 +1,6 @@
 /**
  * Prices for the two services. The UK site shows pounds and the US site dollars.
- * A null price is not set yet: the page shows a [TODO] marker and the structured data leaves it out.
+ * A null price is quoted on request: the page says so and the structured data leaves it out.
  * Carried over from Victor's 9 December 2026 decisions: audit 500, single workflow from 1,500 (UK),
  * running cost per workflow per month. The stack report price is not decided.
  */
@@ -34,5 +34,5 @@ export const pricing: Record<Region, PriceLine[]> = { uk: ukPricing, us: usPrici
 
 export const priceOf = (region: Region, id: PriceLine["id"]) => pricing[region].find((p) => p.id === id)!;
 
-/** The visible price, or a [TODO] string the page renders as a marker. */
-export const priceLabel = (region: Region, id: PriceLine["id"]) => priceOf(region, id).label ?? "[TODO: price]";
+/** The visible price, or "On request" when it is quoted case by case. */
+export const priceLabel = (region: Region, id: PriceLine["id"]) => priceOf(region, id).label ?? "On request";

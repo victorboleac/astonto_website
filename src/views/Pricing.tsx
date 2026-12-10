@@ -46,7 +46,7 @@ export function PricingView({ region }: { region: Region }) {
                   <td className="px-6 py-4 text-slate">{l.service === "stack-shrinker" ? "Stack Shrinker" : "Implementation Studio"}</td>
                   <th scope="row" className="px-6 py-4 font-semibold text-ink">{l.item}</th>
                   <td className="whitespace-nowrap px-6 py-4 text-ink">
-                    <WithTodos text={l.label ?? "[TODO: price]"} /> <span className="text-[13px] text-slate">{l.unit}</span>
+                    <WithTodos text={l.label ?? "On request"} /> <span className="text-[13px] text-slate">{l.label ? l.unit : "after the audit"}</span>
                   </td>
                 </tr>
               ))}

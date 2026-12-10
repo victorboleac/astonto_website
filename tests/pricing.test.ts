@@ -14,8 +14,8 @@ describe("Pricing", () => {
     expect(priceLabel("us", "studio-run")).toBe("$400–$800");
   });
 
-  it("marks an undecided price as a TODO instead of inventing one", () => {
-    expect(priceLabel("uk", "stack-report")).toMatch(/^\[TODO/);
+  it("shows an undecided price as on request instead of inventing one", () => {
+    expect(priceLabel("uk", "stack-report")).toBe("On request");
   });
 
   it("never mixes currencies", () => {

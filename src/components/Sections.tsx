@@ -156,7 +156,7 @@ export function PricingCards({ region }: { region: Region }) {
       name: "Monthly stack report",
       for: "Keep the stack small.",
       price: priceLabel(region, "stack-report"),
-      per: "per month",
+      per: pricing[region].find((l) => l.id === "stack-report")?.label ? "per month" : "quoted after the audit",
       cta: "Ask about the report",
       points: ["What you run", "What it costs", "What to remove"],
       featured: false,

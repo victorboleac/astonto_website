@@ -76,7 +76,7 @@ export function StackShrinkerView({ region }: { region: Region }) {
                 <div key={l.id} className="flex items-baseline justify-between gap-4 px-5 py-4">
                   <dt className="text-[15px] font-semibold text-ink">{l.item}</dt>
                   <dd className="text-right text-[15px] text-ink">
-                    <WithTodos text={priceLabel(region, l.id)} /> <span className="text-[13px] text-slate">{l.unit}</span>
+                    <WithTodos text={priceLabel(region, l.id)} /> <span className="text-[13px] text-slate">{l.label ? l.unit : "after the audit"}</span>
                   </dd>
                 </div>
               ))}
