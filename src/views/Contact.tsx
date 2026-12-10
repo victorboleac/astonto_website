@@ -3,6 +3,7 @@ import { regionPath, type Region } from "@lib/region";
 import { getBreadcrumbSchema, getContactPageSchema } from "@lib/schema";
 import { siteConfig } from "@config/site";
 import { PageHero } from "@/components/Blocks";
+import { FOUNDER_OFFER, founderOffer } from "@config/offer";
 import { AuditForm } from "@/components/AuditForm";
 import { JsonLd } from "@/components/JsonLd";
 
@@ -23,7 +24,11 @@ export function ContactView({ region }: { region: Region }) {
   return (
     <>
       <JsonLd data={[getBreadcrumbSchema([{ name: "Home", item: regionPath(region, "/") }, { name: "Contact", item: regionPath(region, meta.path) }]), getContactPageSchema()]} />
-      <PageHero pill="Contact" title="Book a" accent="spend audit." lead="Tell us about your firm and what you want to fix. We reply within 24 hours." />
+      {FOUNDER_OFFER ? (
+        <PageHero pill={`Founder Offer · ends ${founderOffer.deadlineLabel}`} title="Claim a" accent="founder slot." lead="Tell us about your firm. We reply within 24 hours to book a 20-minute call. You only pay if the offer fits your firm." />
+      ) : (
+        <PageHero pill="Contact" title="Book a" accent="spend audit." lead="Tell us about your firm and what you want to fix. We reply within 24 hours." />
+      )}
       <section className="page grid gap-8 pb-10 lg:grid-cols-12">
         <div className="rounded-card border border-white/80 bg-white/80 p-6 shadow-float md:p-10 lg:col-span-8">
           {siteConfig.bookingUrl ? (

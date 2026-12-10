@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { siteConfig } from "@config/site";
 import { US_ENABLED } from "@lib/region";
+import { FOUNDER_OFFER } from "@config/offer";
 
 export const dynamic = "force-static";
 
@@ -20,7 +21,8 @@ export const publishedPaths: { path: string; priority: number }[] = [
 export const usPaths = publishedPaths.filter((p) => p.priority > 0.2).map((p) => ({ ...p, path: `/us${p.path}` }));
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [...publishedPaths, ...(US_ENABLED ? usPaths : [])].map((p) => ({
+  const hidden = FOUNDER_OFFER ? ["/stack-shrinker", "/implementation-studio", "/pricing"] : [];
+  return [...publishedPaths.filter((p) => !hidden.includes(p.path)), ...(US_ENABLED ? usPaths : [])].map((p) => ({
     url: `${siteConfig.url}${p.path}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,

@@ -86,7 +86,12 @@ const nextConfig = {
       { source: "/us", destination: "/", statusCode: 302 },
       { source: "/us/:path*", destination: "/:path*", statusCode: 302 },
     ];
-    return [...usOff, ...Object.entries(retired).map(([source, destination]) => ({
+    // While the Founder Offer runs (FOUNDER_OFFER in config/offer.ts) the site is one page. Keep the two flags in step.
+    const FOUNDER_OFFER = true;
+    const offerOnly = FOUNDER_OFFER
+      ? ["/stack-shrinker", "/implementation-studio", "/pricing"].map((source) => ({ source, destination: "/", statusCode: 302 }))
+      : [];
+    return [...offerOnly, ...usOff, ...Object.entries(retired).map(([source, destination]) => ({
       source,
       destination,
       // A literal 301 (Next's `permanent: true` sends 308).

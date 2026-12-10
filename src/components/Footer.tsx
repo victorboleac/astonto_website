@@ -3,9 +3,10 @@ import { RLink as Link } from "@/components/RLink";
 import { footerNav } from "@config/navigation";
 import { siteConfig } from "@config/site";
 import { Logo } from "@/components/Logo";
+import { FOUNDER_OFFER } from "@config/offer";
 
 const columns = [
-  { heading: "Services", items: footerNav.services },
+  { heading: FOUNDER_OFFER ? "The offer" : "Services", items: footerNav.services },
   { heading: "Company", items: footerNav.company },
   { heading: "Legal", items: footerNav.legal },
 ];

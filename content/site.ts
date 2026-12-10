@@ -4,6 +4,7 @@
  * A missing fact is written "[TODO: ...]" and rendered as a visible marker.
  */
 import type { Region } from "@config/pricing";
+import { FOUNDER_OFFER } from "@config/offer";
 
 export const audience: Record<Region, { line: string; revenue: string }> = {
   uk: { line: "Accounting and bookkeeping firms, 15–50 staff, £1m–£5m revenue.", revenue: "£1m–£5m" },
@@ -103,4 +104,6 @@ export const homeFaqs: { question: string; answer: string }[] = [
 ];
 
 export const staffSizes = ["Under 15", "15–50", "More than 50"];
-export const serviceChoices = ["AI Spend Audit", "AI Implementation Studio", "Not sure yet"];
+export const serviceChoices = FOUNDER_OFFER
+  ? ["Founder Offer (audit + first workflow, £1,000)", "Standard AI Spend Audit", "Not sure yet"]
+  : ["AI Spend Audit", "AI Implementation Studio", "Not sure yet"];

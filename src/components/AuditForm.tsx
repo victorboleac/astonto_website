@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { RLink as Link } from "@/components/RLink";
 import { useRouter } from "next/navigation";
 import { staffSizes, serviceChoices } from "@content/site";
+import { FOUNDER_OFFER } from "@config/offer";
 import { siteConfig } from "@config/site";
 
 const FORM_NAME = "astonto-enquiry";
@@ -88,7 +89,7 @@ export function AuditForm({ source, submitLabel = "Send" }: { source: "uk" | "us
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
           <label htmlFor="service" className="label">What are you interested in?</label>
-          <select id="service" name="service" required defaultValue="" className="field" {...describe("service")}>
+          <select id="service" name="service" required defaultValue={FOUNDER_OFFER ? serviceChoices[0] : ""} className="field" {...describe("service")}>
             <option value="" disabled>Choose one</option>
             {serviceChoices.map((c) => (
               <option key={c} value={c}>{c}</option>

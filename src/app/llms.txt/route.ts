@@ -2,6 +2,7 @@ import { siteConfig } from "@config/site";
 import { ukPricing, usPricing } from "@config/pricing";
 import { services, workflow, audience } from "@content/site";
 import { US_ENABLED } from "@lib/region";
+import { FOUNDER_OFFER, founderOffer as o } from "@config/offer";
 
 export const dynamic = "force-static";
 
@@ -10,6 +11,25 @@ const price = (l: (typeof ukPricing)[number]) => `${l.item}: ${l.label ?? "price
 /** A plain-text summary of the site for AI assistants. Built from the same content as the pages. */
 export function GET() {
   const url = siteConfig.url;
+  if (FOUNDER_OFFER) {
+    const offer = [
+      `# ${siteConfig.name}`,
+      "",
+      `> Founder Offer for UK accounting and bookkeeping firms: an AI Spend Audit plus a first workflow for ${o.total} in total. ${o.slots} slots. Payment must clear by ${o.deadlineLabel}.`,
+      "",
+      `- Audit: ${o.audit}, paid by ${o.deadlineLabel}, delivered in ${o.auditDelivery}. Credited in full against the first workflow.`,
+      `- First workflow: one small workflow with fixed scope. ${o.balance} balance when it goes live.`,
+      `- After the offer the audit is ${o.standardAudit}.`,
+      `- How it is built: ${siteConfig.promise}`,
+      `- Legal entity: ${siteConfig.legalName}, company number ${siteConfig.companyNumber}, registered in ${siteConfig.registeredIn}`,
+      `- Address: ${siteConfig.address.fullAddress}`,
+      `- Telephone: ${siteConfig.contact.telephone}`,
+      "",
+      `Claim a founder slot: ${url}/contact`,
+      "",
+    ];
+    return new Response(offer.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  }
   const lines = [
     `# ${siteConfig.name}`,
     "",
