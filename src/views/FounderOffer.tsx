@@ -183,16 +183,16 @@ export function FounderOfferView() {
       <section className="relative overflow-hidden">
         <div className="grid-bg pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="page relative grid gap-16 pb-24 pt-10 md:pt-16 lg:grid-cols-12 lg:items-center lg:gap-10">
-          <div className="rise relative z-10 lg:col-span-6">
-            <Pill>Founder Offer · {o.slots} slots · ends {o.deadlineLabel}</Pill>
+          <div className="rise relative z-10 lg:col-span-7">
+            <Pill>For UK accounting firms · Founder Offer · ends {o.deadlineLabel}</Pill>
             <h1 className="h1 mt-6">
-              Find the waste. Fix one workflow.
+              Paying for software you hardly use?
               <br />
-              <span className="accent">{o.total} in total.</span>
+              <span className="accent">We&apos;ll find it and fix it.</span>
             </h1>
             <p className="lead mt-6 max-w-xl">
-              For UK accounting and bookkeeping firms with 15 to 50 staff. We find the money you waste on software and
-              AI, map the hours your team loses to manual work, then fix your first workflow.
+              Tools that do the same job, seats nobody uses, AI subscriptions nobody owns. We go through every one, show
+              you what to cut, then fix one job your team still does by hand. {o.total} in total.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <PrimaryCta>Claim a founder slot</PrimaryCta>
@@ -202,7 +202,7 @@ export function FounderOfferView() {
               {o.audit} now, credited in full. {o.balance} when your workflow goes live. Payment must clear by {o.deadlineLabel}.
             </p>
           </div>
-          <div className="rise lg:col-span-6" style={{ animationDelay: "150ms" }}>
+          <div className="rise lg:col-span-5" style={{ animationDelay: "150ms" }}>
             <OfferCard />
           </div>
         </div>
@@ -211,7 +211,7 @@ export function FounderOfferView() {
       {/* PROBLEM */}
       <section id="problem" className="section scroll-mt-24 pt-4">
         <div className="page">
-          <SectionHead kicker="The problem" title="Your firm pays for software" accent="and still does the work by hand." />
+          <SectionHead kicker="The problem" title="Three places" accent="the money leaks." />
           <ol className="mt-12 grid gap-5 lg:grid-cols-3">
             {pains.map((p, i) => (
               <li key={p.title} className="rounded-card border border-white/80 bg-white/80 p-7 shadow-float">
