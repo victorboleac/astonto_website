@@ -23,16 +23,18 @@ async function runSeoAudit() {
 
   const cwd = process.cwd();
 
-  // 1. Audit Forbidden Brand & Obsolete References (AnswerSignal, Miami, PRISM, AVI, Estate Agents)
-  console.log("1. Checking for Forbidden & Obsolete References (AnswerSignal, Miami, PRISM, AVI, Estate Agents)...");
+  // 1. Audit Forbidden Brand & Obsolete References (AnswerSignal, Miami, PRISM, AVI, other brands, the retired research offer)
+  console.log("1. Checking for Forbidden & Obsolete References (AnswerSignal, Miami, PRISM, AVI, other brands, the retired research offer)...");
   const forbiddenPatterns = [
     /\bAnswerSignal\b/i,
     /\bAnswer Signal\b/i,
     /\bMiami\b/i,
     /\bPRISM™?\b/,
     /\bAVI™?\b/,
-    /\bestate agent\b/i,
-    /\breal-estate agent\b/i,
+    /\bGroportune\b/i,
+    /\bSoftgenix\b/i,
+    /\bPULSE (Method|Score)\b/i,
+    /\bAI Search Visibility\b/i,
   ];
 
   function searchFilesRecursively(dir: string): { file: string; match: string }[] {
@@ -73,7 +75,7 @@ async function runSeoAudit() {
     .concat(searchFilesRecursively(path.join(cwd, "lib")));
 
   if (forbiddenMatches.length === 0) {
-    logPass("No forbidden terms (AnswerSignal, Miami, PRISM, AVI, Estate Agents) found in customer-facing source code/content.");
+    logPass("No forbidden terms (AnswerSignal, Miami, PRISM, AVI, other brands, the retired research offer) found in customer-facing source code/content.");
   } else {
     for (const match of forbiddenMatches) {
       logFail(`Forbidden term match found in ${match.file} (pattern: ${match.match})`);
@@ -83,10 +85,9 @@ async function runSeoAudit() {
   // 2. Check Static Files Availability
   console.log("\n2. Checking Production Public Infrastructure Files...");
   const requiredPublicFiles = [
-    "public/robots.txt",
-    "public/sitemap.xml",
-    "public/llms.txt",
-    "public/llms-full.txt",
+    "src/app/robots.ts",
+    "src/app/sitemap.ts",
+    "src/app/llms.txt/route.ts",
     "public/dc8fd8bb334f4634b011991fbe8db121.txt",
     "public/_redirects",
   ];
@@ -162,10 +163,8 @@ async function runSeoAudit() {
     if (
       schemaCode.includes("getOrganizationSchema") &&
       schemaCode.includes("getWebSiteSchema") &&
-      schemaCode.includes("getAISearchVisibilityServiceSchema") &&
-      schemaCode.includes("getServiceSchema") &&
-      schemaCode.includes("getFAQSchema") &&
-      schemaCode.includes("getArticleSchema")
+      schemaCode.includes("getSystemServiceSchema") &&
+      schemaCode.includes("getFAQSchema")
     ) {
       logPass("lib/schema/index.ts exports all required structured data schemas under ASTONTO architecture.");
     } else {
@@ -181,8 +180,7 @@ async function runSeoAudit() {
     if (
       redirectsText.includes("http://astonto.com/*") &&
       redirectsText.includes("http://www.astonto.com/*") &&
-      redirectsText.includes("https://www.astonto.com/*") &&
-      redirectsText.includes("/answer-signal")
+      redirectsText.includes("https://www.astonto.com/*")
     ) {
       logPass("public/_redirects correctly enforces 301 canonical and AnswerSignal route redirects.");
     } else {

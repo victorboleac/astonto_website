@@ -1,33 +1,12 @@
 import { MetadataRoute } from "next";
 import { siteConfig } from "@config/site";
 
+// One wildcard rule on purpose: a list of named crawlers would shut out the
+// search and AI agents that are not on it.
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [
-      {
-        userAgent: "*",
-        allow: "/",
-        disallow: ["/api/"],
-      },
-      {
-        userAgent: [
-          "Googlebot",
-          "Bingbot",
-          "OAI-SearchBot",
-          "GPTBot",
-          "ChatGPT-User",
-          "PerplexityBot",
-          "Perplexity-User",
-          "ClaudeBot",
-          "Claude-User",
-          "Claude-SearchBot",
-          "Applebot",
-          "Applebot-Extended",
-          "Google-Extended",
-        ],
-        allow: "/",
-      },
-    ],
+    rules: [{ userAgent: "*", allow: "/", disallow: ["/api/"] }],
     sitemap: `${siteConfig.url}/sitemap.xml`,
+    host: siteConfig.url,
   };
 }

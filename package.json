@@ -5,12 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "tsx scripts/generate-llms-full.ts && next build",
+    "build": "next build",
     "start": "next start",
     "lint": "next lint",
     "type-check": "tsc --noEmit",
     "test": "vitest run",
-    "generate-llms": "tsx scripts/generate-llms-full.ts",
     "submit-indexnow": "tsx scripts/submit-indexnow.ts",
     "indexnow:submit": "tsx scripts/submit-indexnow.ts",
     "audit:seo": "tsx scripts/audit-seo.ts"

@@ -1,113 +1,107 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import Link from "next/link";
+import React, { useEffect, useState } from "react";
+import NextLink from "next/link";
+import { usePathname } from "next/navigation";
 import { headerNav, primaryCTA } from "@config/navigation";
-import { Menu, X } from "lucide-react";
+import { RLink as Link, useRegion } from "@/components/RLink";
+import { regionPath, regions, US_ENABLED, type Region } from "@lib/region";
+import { Logo } from "@/components/Logo";
 
+/** A floating bar: logo, pill nav, UK/US switch, one call to action. */
 export function Header() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+  const region = useRegion();
+  const here = region === "us" ? pathname.replace(/^\/us/, "") || "/" : pathname;
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && mobileMenuOpen) {
-        setMobileMenuOpen(false);
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [mobileMenuOpen]);
+  const switcher = (
+    <div className="flex rounded-full bg-panel p-0.5 font-mono text-[11px]" role="group" aria-label="Choose the UK or US site">
+      {(Object.keys(regions) as Region[]).map((r) => (
+        <NextLink
+          key={r}
+          href={regionPath(r, here)}
+          hrefLang={regions[r].hreflang}
+          aria-current={r === region ? "true" : undefined}
+          className="rounded-full px-2.5 py-1 text-slate transition hover:text-ink aria-[current=true]:bg-white aria-[current=true]:text-ink aria-[current=true]:shadow-sm"
+        >
+          {regions[r].label}
+        </NextLink>
+      ))}
+    </div>
+  );
 
   return (
-    <header
-      className={`sticky top-0 z-50 transition-all duration-200 bg-surface/95 backdrop-blur-md border-b border-line ${
-        scrolled ? "py-3 shadow-sm" : "py-5"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
-          <Link href="/" className="flex items-center space-x-3 group">
-            <div className="w-8 h-8 rounded bg-navy flex items-center justify-center group-hover:bg-navy-deep transition-colors">
-              <svg className="w-4 h-4" viewBox="0 0 32 32" fill="none">
-                <path d="M16 7L7.5 23.5H12L16 15.5L20 23.5H24.5L16 7Z" fill="#12C6DF" />
-              </svg>
-            </div>
-            <span className="text-lg font-extrabold tracking-widest text-navy">ASTONTO</span>
-          </Link>
+    <header className="sticky top-0 z-40 px-3 pt-3">
+      <div
+        className={`mx-auto flex h-[60px] max-w-page items-center justify-between gap-4 rounded-2xl px-4 transition duration-150 ${
+          scrolled || open ? "border border-white/80 bg-white/85 shadow-float backdrop-blur-md" : "border border-transparent"
+        }`}
+      >
+        <Link href="/" aria-label="Astonto home">
+          <Logo />
+        </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-7">
+        <nav aria-label="Main" className="hidden lg:block">
+          <ul className="flex items-center gap-1 rounded-full border border-white/80 bg-white/60 p-1 backdrop-blur">
             {headerNav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="text-xs font-semibold text-ink-soft hover:text-navy transition-colors relative group py-1"
-              >
-                {item.label}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-cyan transition-all group-hover:w-full" />
-              </Link>
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  aria-current={pathname === regionPath(region, item.href) ? "page" : undefined}
+                  className="block rounded-full px-3.5 py-1.5 text-[14px] text-slate transition hover:text-ink aria-[current=page]:bg-white aria-[current=page]:text-ink aria-[current=page]:shadow-sm"
+                >
+                  {item.label}
+                </Link>
+              </li>
             ))}
-          </nav>
+          </ul>
+        </nav>
 
-          {/* Navy Button CTA */}
-          <div className="hidden md:flex items-center">
-            <Link
-              href={primaryCTA.href}
-              className="px-5 py-2.5 rounded-lg bg-navy hover:bg-navy-deep text-white font-bold text-xs transition-all shadow-sm"
-            >
-              {primaryCTA.label}
-            </Link>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center">
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-navy hover:bg-surface-soft focus:outline-none"
-              aria-expanded={mobileMenuOpen}
-              aria-label="Toggle navigation menu"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
+        <div className="flex items-center gap-2.5">
+          {US_ENABLED ? switcher : null}
+          <Link href={primaryCTA.href} className="btn-ink hidden !min-h-[38px] !px-4 !text-[14px] sm:inline-flex">
+            {primaryCTA.label}
+          </Link>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-ink shadow-sm lg:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+          >
+            <svg className="h-5 w-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+              {open ? <path d="M5 5l10 10M15 5L5 15" strokeLinecap="round" /> : <path d="M4 7h12M4 13h12" strokeLinecap="round" />}
+            </svg>
+          </button>
         </div>
       </div>
 
-      {/* Mobile Menu */}
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-surface border-b border-line px-4 pt-4 pb-6 space-y-3 mt-3">
-          {headerNav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-sm font-semibold text-ink hover:text-cyan-deep px-3 py-2 rounded-md hover:bg-surface-soft"
-            >
-              {item.label}
-            </Link>
-          ))}
-          <div className="pt-4 border-t border-line">
-            <Link
-              href={primaryCTA.href}
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-center w-full px-5 py-3 rounded-lg bg-navy text-white font-bold text-sm"
-            >
-              {primaryCTA.label}
-            </Link>
-          </div>
-        </div>
-      )}
+      {open ? (
+        <nav id="mobile-menu" aria-label="Main" className="mx-auto mt-2 max-w-page rounded-2xl border border-white/80 bg-white p-3 shadow-float lg:hidden">
+          <ul>
+            {headerNav.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-3 text-lg font-medium text-ink hover:bg-panel">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link href={primaryCTA.href} onClick={() => setOpen(false)} className="btn-ink mt-2 w-full">
+            {primaryCTA.label}
+          </Link>
+        </nav>
+      ) : null}
     </header>
   );
 }

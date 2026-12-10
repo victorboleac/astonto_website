@@ -1,21 +1,33 @@
 import { describe, it, expect } from "vitest";
-import { pricing, formatPrice } from "../config/pricing";
+import { ukPricing, usPricing, priceLabel } from "../config/pricing";
 
-describe("Pricing Configuration & Formatter", () => {
-  it("should contain approved launch prices", () => {
-    expect(pricing.check.price).toBe(0);
-    expect(pricing.audit.price).toBe(950);
-    expect(pricing.sprint.price).toBe(6000);
-    expect(pricing.monitoring.priceFrom).toBe(350);
+describe("Pricing", () => {
+  it("keeps the audit, the entry point, at 500", () => {
+    expect(priceLabel("uk", "spend-audit")).toBe("£500");
+    expect(priceLabel("us", "spend-audit")).toBe("$500");
   });
 
-  it("should format Free price correctly", () => {
-    expect(formatPrice(0)).toBe("Free");
+  it("shows the Implementation Studio prices", () => {
+    expect(priceLabel("uk", "studio-build")).toBe("£1,500–£4,000");
+    expect(priceLabel("us", "studio-build")).toBe("$2,000–$5,000");
+    expect(priceLabel("uk", "studio-run")).toBe("£300–£600");
+    expect(priceLabel("us", "studio-run")).toBe("$400–$800");
   });
 
-  it("should format valid prices in GBP currency with VAT notice", () => {
-    expect(formatPrice(950)).toContain("£950 + VAT");
-    expect(formatPrice(6000)).toContain("£6,000 + VAT");
-    expect(formatPrice(350, "From")).toContain("From £350 + VAT");
+  it("marks an undecided price as a TODO instead of inventing one", () => {
+    expect(priceLabel("uk", "stack-report")).toMatch(/^\[TODO/);
+  });
+
+  it("never mixes currencies", () => {
+    expect(ukPricing.every((p) => !p.label || (p.label.includes("£") && !p.label.includes("$")))).toBe(true);
+    expect(usPricing.every((p) => !p.label || (p.label.includes("$") && !p.label.includes("£")))).toBe(true);
+  });
+
+  it("keeps the numbers behind each label in step with it", () => {
+    for (const p of [...ukPricing, ...usPricing].filter((l) => l.label)) {
+      const numbers = p.label!.match(/[\d,]+/g)!.map((n) => Number(n.replace(/,/g, "")));
+      expect(numbers[0]).toBe(p.low);
+      expect(numbers[numbers.length - 1]).toBe(p.high);
+    }
   });
 });

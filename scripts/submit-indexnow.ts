@@ -8,13 +8,9 @@ import { retired } from "../next.config.mjs";
 
 const staticPaths = [
   "",
-  "/research",
-  "/ai-search-visibility",
-  "/pulse-method",
-  "/services/ai-visibility-audit",
-  "/services/90-day-optimisation-sprint",
-  "/faq",
-  "/about",
+  "/stack-shrinker",
+  "/implementation-studio",
+  "/pricing",
   "/contact",
   "/privacy",
   "/cookies",
@@ -23,20 +19,7 @@ const staticPaths = [
 ];
 
 // Retired URLs are submitted too, so search engines re-crawl them and pick up the 301s.
-const retiredPaths = Object.keys(retired).filter((p) => !p.startsWith("/admin"));
-
-function getPublishedResearchSlugs(): string[] {
-  const dirPath = path.join(process.cwd(), "content", "research");
-  if (!fs.existsSync(dirPath)) return [];
-  return fs
-    .readdirSync(dirPath)
-    .filter((f) => f.endsWith(".md"))
-    .filter((f) => {
-      const raw = fs.readFileSync(path.join(dirPath, f), "utf8");
-      return /status:\s*"(approved|published)"/.test(raw) && !/noindex:\s*true/.test(raw);
-    })
-    .map((f) => f.replace(/\.md$/, ""));
-}
+const retiredPaths = Object.keys(retired).filter((p) => !p.startsWith("/admin") && !p.includes(":"));
 
 function isValidProductionUrl(urlStr: string): boolean {
   try {
@@ -54,9 +37,7 @@ async function submitForHost(host: string) {
   console.log(`\n--------------------------------------------------`);
   console.log(`🔍 Preparing IndexNow submission for host: ${host}`);
 
-  const articlePaths = getPublishedResearchSlugs().map((s) => `/research/${s}`);
-
-  const allPaths = Array.from(new Set([...staticPaths, ...articlePaths, ...retiredPaths]));
+  const allPaths = Array.from(new Set([...staticPaths, ...retiredPaths]));
   const rawUrls = allPaths.map((p) => `https://${host}${p}`);
   const urlList = rawUrls.filter(isValidProductionUrl);
 

@@ -1,76 +1,56 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { POST } from "../src/app/api/contact/route";
 
-describe("Contact Form API Route (/api/contact)", () => {
-  it("should process valid urlencoded form submissions successfully", async () => {
-    const params = new URLSearchParams({
-      "form-name": "astonto-contact",
-      fullName: "Test User",
-      workEmail: "test@example.com",
-      company: "Acme Corp",
-      companyWebsite: "https://example.com",
-      country: "United Kingdom",
-      serviceInterest: "20-minute AI visibility check",
-      mainQuestion: "How do we rank in ChatGPT?",
-      consent: "true",
-    });
-
-    const request = new Request("http://localhost:3000/api/contact", {
+const post = (fields: Record<string, string>) =>
+  POST(
+    new Request("http://localhost:3000/api/contact", {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: params.toString(),
-    });
+      body: new URLSearchParams(fields).toString(),
+    })
+  );
 
-    const response = await POST(request);
+const valid = {
+  "form-name": "astonto-enquiry",
+  service: "AI Spend Audit",
+  fullName: "Test User",
+  company: "Acme Accountants",
+  staffSize: "15–50",
+  manualWork: "We re-type every lead from email into the CRM.",
+  workEmail: "test@example.com",
+  telephone: "+44 20 7946 0000",
+  consent: "on",
+};
+
+describe("Audit form API route (/api/contact)", () => {
+  it("accepts a complete request", async () => {
+    const response = await post(valid);
     expect(response.status).toBe(200);
-
-    const json = await response.json();
-    expect(json.success).toBe(true);
-    expect(json.message).toContain("ASTONTO");
+    expect((await response.json()).success).toBe(true);
   });
 
-  it("should return HTTP 400 error when required fields are missing", async () => {
-    const params = new URLSearchParams({
-      fullName: "Test User",
-      // workEmail missing
-      company: "Acme Corp",
-    });
-
-    const request = new Request("http://localhost:3000/api/contact", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: params.toString(),
-    });
-
-    const response = await POST(request);
+  it("rejects missing fields and says which", async () => {
+    const response = await post({ fullName: "Test User", company: "Acme Accountants" });
     expect(response.status).toBe(400);
-
     const json = await response.json();
-    expect(json.error).toContain("Please complete all required fields");
+    expect(Object.keys(json.errors)).toEqual(expect.arrayContaining(["service", "staffSize", "manualWork", "workEmail", "consent"]));
   });
 
-  it("should silently handle honeypot spam bot submissions", async () => {
-    const params = new URLSearchParams({
-      fullName: "Spam Bot",
-      workEmail: "bot@spam.com",
-      company: "Spam LLC",
-      companyWebsite: "https://spam.com",
-      country: "Unknown",
-      mainQuestion: "Spam question",
-      consent: "true",
-      "bot-field": "I am a bot",
-    });
+  it("rejects a badly formed email", async () => {
+    const response = await post({ ...valid, workEmail: "not-an-email" });
+    expect(response.status).toBe(400);
+    expect((await response.json()).errors.workEmail).toBeTruthy();
+  });
 
-    const request = new Request("http://localhost:3000/api/contact", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: params.toString(),
-    });
-
-    const response = await POST(request);
+  it("silently drops honeypot submissions", async () => {
+    const response = await post({ ...valid, "bot-field": "I am a bot" });
     expect(response.status).toBe(200);
+  });
 
-    const json = await response.json();
-    expect(json.success).toBe(true);
+  it("writes no personal data to the console", async () => {
+    const spies = [vi.spyOn(console, "log"), vi.spyOn(console, "warn"), vi.spyOn(console, "error")];
+    await post(valid);
+    await post({ ...valid, "bot-field": "x" });
+    for (const spy of spies) expect(spy).not.toHaveBeenCalled();
   });
 });

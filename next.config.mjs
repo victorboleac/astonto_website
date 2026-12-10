@@ -1,50 +1,78 @@
-/** Retired URLs → the page that now carries their content. Keeps search equity and old links working. */
+/**
+ * Retired URLs. Every page of the earlier research site permanently (301) redirects to the homepage,
+ * in one hop, so old links and search results keep working. /services and /pricing are live pages
+ * again, so they are no longer redirected; the old pages under /services/ still are.
+ */
+const HOME = "/";
+
+/** Pages that existed until the December 2026 relaunch. */
+const researchSite = [
+  "/about",
+  "/faq",
+  "/research",
+  "/research/:path*",
+  "/ai-search-visibility",
+  "/pulse-method",
+  "/services/:path+",
+  "/feed.xml",
+  "/systems",
+  "/systems/:path*",
+];
+
+/** URLs retired in earlier consolidations. They used to point at pages that no longer exist. */
+const earlier = [
+  "/answer-signal",
+  "/answersignal",
+  "/answer_signal",
+  "/compare",
+  "/compare/answersignal-vs-traditional-seo-reporting",
+  "/compare/ai-search-visibility-vs-traditional-seo-reporting",
+  "/compare/ai-visibility-audit-vs-website-audit",
+  "/compare/independent-research-vs-generic-ai-ranking-claims",
+  "/compare/managed-optimisation-sprint-vs-one-off-recommendations",
+  "/compare/pulse-method-vs-mention-count-tracking",
+  "/industries",
+  "/industries/accountancy-firms",
+  "/industries/b2b-consultancies",
+  "/industries/legal-services",
+  "/industries/managed-it-services",
+  "/industries/professional-services",
+  "/industries/property-and-real-estate",
+  "/resources",
+  "/resources/ai-search-visibility-vs-seo",
+  "/resources/how-structured-data-supports-machine-understanding",
+  "/resources/how-to-create-answer-ready-service-and-comparison-pages",
+  "/resources/how-to-improve-company-visibility-in-ai-search",
+  "/resources/what-makes-a-company-citable-by-ai-systems",
+  "/resources/how-to-audit-chatgpt-ai-recommendations",
+  "/resources/how-to-compare-ai-visibility-with-competitors",
+  "/resources/what-should-an-ai-visibility-audit-include",
+  "/resources/how-to-choose-an-ai-search-visibility-company",
+  "/resources/what-is-a-pulse-score",
+  "/resources/why-ai-mentions-are-not-recommendations",
+  "/resources/why-ai-recommendations-vary-by-location-and-language",
+  "/compare/:path*",
+  "/industries/:path*",
+  "/resources/:path*",
+  "/admin",
+  "/admin/:path*",
+];
+
+/** Pages from the earlier drafts of this relaunch, each sent to the nearest new page, in UK and US form. */
+const drafts = {
+  "/services": "/",
+  "/audit": "/contact",
+  "/audit/thanks": "/thanks",
+  "/how-it-works": "/implementation-studio",
+  "/work": "/",
+  "/why-deterministic": "/implementation-studio",
+};
+
 export const retired = {
-  // Old brand
-  "/answer-signal": "/ai-search-visibility",
-  "/answersignal": "/ai-search-visibility",
-  "/answer_signal": "/ai-search-visibility",
-
-  // Pricing and monitoring now live on the service overview
-  "/pricing": "/ai-search-visibility#pricing",
-  "/services/monitoring": "/ai-search-visibility#monitoring",
-
-  // Comparison pages
-  "/compare": "/ai-search-visibility",
-  "/compare/answersignal-vs-traditional-seo-reporting": "/ai-search-visibility#seo",
-  "/compare/ai-search-visibility-vs-traditional-seo-reporting": "/ai-search-visibility#seo",
-  "/compare/ai-visibility-audit-vs-website-audit": "/services/ai-visibility-audit",
-  "/compare/independent-research-vs-generic-ai-ranking-claims": "/research#ethics",
-  "/compare/managed-optimisation-sprint-vs-one-off-recommendations": "/services/90-day-optimisation-sprint",
-  "/compare/pulse-method-vs-mention-count-tracking": "/pulse-method",
-
-  // Industry pages
-  "/industries": "/ai-search-visibility#sectors",
-  "/industries/accountancy-firms": "/ai-search-visibility#sectors",
-  "/industries/b2b-consultancies": "/ai-search-visibility#sectors",
-  "/industries/legal-services": "/ai-search-visibility#sectors",
-  "/industries/managed-it-services": "/ai-search-visibility#sectors",
-  "/industries/professional-services": "/ai-search-visibility#sectors",
-  "/industries/property-and-real-estate": "/ai-search-visibility#sectors",
-
-  // Resource notes, merged into the pages below
-  "/resources": "/faq",
-  "/resources/ai-search-visibility-vs-seo": "/ai-search-visibility#seo",
-  "/resources/how-structured-data-supports-machine-understanding": "/ai-search-visibility#factors",
-  "/resources/how-to-create-answer-ready-service-and-comparison-pages": "/ai-search-visibility#factors",
-  "/resources/how-to-improve-company-visibility-in-ai-search": "/ai-search-visibility#factors",
-  "/resources/what-makes-a-company-citable-by-ai-systems": "/ai-search-visibility#factors",
-  "/resources/how-to-audit-chatgpt-ai-recommendations": "/services/ai-visibility-audit#self-check",
-  "/resources/how-to-compare-ai-visibility-with-competitors": "/services/ai-visibility-audit#self-check",
-  "/resources/what-should-an-ai-visibility-audit-include": "/services/ai-visibility-audit",
-  "/resources/how-to-choose-an-ai-search-visibility-company": "/faq",
-  "/resources/what-is-a-pulse-score": "/pulse-method",
-  "/resources/why-ai-mentions-are-not-recommendations": "/pulse-method#classes",
-  "/resources/why-ai-recommendations-vary-by-location-and-language": "/pulse-method#variation",
-
-  // Removed CMS
-  "/admin": "/",
-  "/admin/login": "/",
+  ...Object.fromEntries([...researchSite, ...earlier].map((source) => [source, HOME])),
+  ...drafts,
+  ...Object.fromEntries(Object.entries(drafts).map(([from, to]) => [`/us${from}`, to === "/thanks" ? to : `/us${to === "/" ? "" : to}`])),
+  "/llms-full.txt": "/llms.txt",
 };
 
 /** @type {import('next').NextConfig} */
@@ -53,11 +81,17 @@ const nextConfig = {
   reactStrictMode: true,
   trailingSlash: false,
   async redirects() {
-    return Object.entries(retired).map(([source, destination]) => ({
+    // The US version is built but switched off (US_ENABLED in lib/region.ts). Keep these two in step.
+    const usOff = [
+      { source: "/us", destination: "/", statusCode: 302 },
+      { source: "/us/:path*", destination: "/:path*", statusCode: 302 },
+    ];
+    return [...usOff, ...Object.entries(retired).map(([source, destination]) => ({
       source,
       destination,
-      permanent: true,
-    }));
+      // A literal 301 (Next's `permanent: true` sends 308).
+      statusCode: 301,
+    }))];
   },
 };
 

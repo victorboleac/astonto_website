@@ -1,15 +1,20 @@
 import { siteConfig } from "@config/site";
-import { pricing, formatPrice } from "@config/pricing";
 
+const sameAs = () =>
+  [siteConfig.social.linkedin, siteConfig.companiesHouseUrl].filter(Boolean);
+
+/** The company, as both an Organization and a LocalBusiness, on every page. */
 export function getOrganizationSchema() {
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": ["Organization", "LocalBusiness"],
     "@id": `${siteConfig.url}/#organization`,
-    name: siteConfig.name,
+    name: "Astonto Ltd",
+    alternateName: siteConfig.name,
     legalName: siteConfig.legalName,
     url: siteConfig.url,
     logo: `${siteConfig.url}/favicon.svg`,
+    image: `${siteConfig.url}/opengraph-image`,
     description: siteConfig.description,
     address: {
       "@type": "PostalAddress",
@@ -19,19 +24,24 @@ export function getOrganizationSchema() {
       addressCountry: siteConfig.address.countryCode,
     },
     telephone: siteConfig.contact.telephone,
+    email: siteConfig.contact.email,
     foundingDate: siteConfig.incorporated,
+    founder: {
+      "@type": "Person",
+      "@id": `${siteConfig.url}/#founder`,
+      name: siteConfig.founder.name,
+      jobTitle: siteConfig.founder.jobTitle,
+    },
     identifier: {
       "@type": "PropertyValue",
       propertyID: "Companies House company number",
       value: siteConfig.companyNumber,
     },
-    sameAs: [siteConfig.social.linkedin, siteConfig.companiesHouseUrl].filter(Boolean),
-    contactPoint: {
-      "@type": "ContactPoint",
-      telephone: siteConfig.contact.telephone,
-      contactType: "customer service",
-      availableLanguage: ["English"],
-    },
+    areaServed: [
+      { "@type": "Country", name: "United Kingdom" },
+      { "@type": "Country", name: "United States" },
+    ],
+    sameAs: sameAs(),
   };
 }
 
@@ -43,27 +53,9 @@ export function getWebSiteSchema() {
     url: siteConfig.url,
     name: siteConfig.name,
     description: siteConfig.description,
+    inLanguage: "en-GB",
     publisher: {
       "@id": `${siteConfig.url}/#organization`,
-    },
-  };
-}
-
-export function getAISearchVisibilityServiceSchema() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "@id": `${siteConfig.url}/#service`,
-    name: "ASTONTO AI Search Visibility",
-    serviceType: "AI Search Visibility Audit, Optimisation and Monitoring",
-    provider: {
-      "@id": `${siteConfig.url}/#organization`,
-    },
-    description: "ASTONTO AI Search Visibility measures and improves corporate recommendations across AI platforms using the PULSE Method.",
-    url: `${siteConfig.url}/ai-search-visibility`,
-    areaServed: {
-      "@type": "AdministrativeArea",
-      name: "United Kingdom & European Union",
     },
   };
 }
@@ -73,10 +65,10 @@ export function getWebPageSchema(name: string, description: string, path: string
   return {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "@id": `${url}/#webpage`,
-    url: url,
-    name: name,
-    description: description,
+    "@id": `${url}#webpage`,
+    url,
+    name,
+    description,
     isPartOf: {
       "@id": `${siteConfig.url}/#website`,
     },
@@ -96,39 +88,43 @@ export function getBreadcrumbSchema(items: { name: string; item: string }[]) {
   };
 }
 
-export function getServiceSchema(
-  serviceName: string,
-  serviceDescription: string,
-  path: string,
-  priceAmount: number | null = null
-) {
-  const url = `${siteConfig.url}${path}`;
-  const schema: Record<string, any> = {
+interface PricedLine {
+  item: string;
+  low: number | null;
+  high: number | null;
+  unit: "one-off" | "per month";
+}
+
+const offer = (line: PricedLine, currency: "GBP" | "USD", country: string) => ({
+  "@type": line.low === line.high ? "Offer" : "AggregateOffer",
+  name: `${line.item} (${country})`,
+  priceCurrency: currency,
+  ...(line.low === line.high ? { price: line.low } : { lowPrice: line.low, highPrice: line.high }),
+  ...(line.unit === "per month" ? { description: "Per month" } : {}),
+  eligibleRegion: { "@type": "Country", name: country },
+});
+
+/** One Astonto service with its published prices for one region. Prices come from config/pricing.ts. */
+export function getServiceSchema(service: {
+  name: string;
+  description: string;
+  path: string;
+  lines: PricedLine[];
+  region: "uk" | "us";
+}) {
+  const url = `${siteConfig.url}${service.path}`;
+  const country = service.region === "us" ? "United States" : "United Kingdom";
+  return {
     "@context": "https://schema.org",
     "@type": "Service",
-    "@id": `${url}/#service`,
-    name: serviceName,
-    serviceType: "AI Search Visibility",
-    provider: {
-      "@id": `${siteConfig.url}/#organization`,
-    },
-    description: serviceDescription,
-    areaServed: {
-      "@type": "AdministrativeArea",
-      name: "United Kingdom & European Union",
-    },
+    "@id": `${url}#service`,
+    name: service.name,
+    description: service.description,
+    url,
+    provider: { "@id": `${siteConfig.url}/#organization` },
+    areaServed: { "@type": "Country", name: country },
+    offers: service.lines.filter((l) => l.low !== null).map((l) => offer(l, service.region === "us" ? "USD" : "GBP", country)),
   };
-
-  if (priceAmount !== null) {
-    schema.offers = {
-      "@type": "Offer",
-      price: priceAmount.toString(),
-      priceCurrency: pricing.currency,
-      availability: "https://schema.org/InStock",
-    };
-  }
-
-  return schema;
 }
 
 export function getFAQSchema(faqs: { question: string; answer: string }[]) {
@@ -146,120 +142,16 @@ export function getFAQSchema(faqs: { question: string; answer: string }[]) {
   };
 }
 
-export function getArticleSchema(article: {
-  title: string;
-  description: string;
-  url: string;
-  publishedAt: string;
-  modifiedAt?: string;
-  author: string;
-}) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: article.title,
-    description: article.description,
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": article.url,
-    },
-    author: {
-      "@type": "Organization",
-      name: article.author || siteConfig.name,
-    },
-    publisher: {
-      "@id": `${siteConfig.url}/#organization`,
-    },
-    datePublished: article.publishedAt,
-    dateModified: article.modifiedAt || article.publishedAt,
-  };
-}
-
 export function getContactPageSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "ContactPage",
-    "@id": `${siteConfig.url}/contact/#contactpage`,
+    "@id": `${siteConfig.url}/contact#webpage`,
     url: `${siteConfig.url}/contact`,
-    name: "Contact ASTONTO",
-    description: "Book an AI visibility check or submit a research inquiry to ASTONTO.",
+    name: "Contact Astonto",
+    description: "Book an AI Spend Audit or start a workflow with Astonto.",
     mainEntity: {
       "@id": `${siteConfig.url}/#organization`,
     },
   };
 }
-
-export function getReportSchema(report: {
-  title: string;
-  description: string;
-  url: string;
-  publishedAt: string;
-  modifiedAt?: string;
-  author: string;
-  spatialCoverage: string;
-  inLanguage: string;
-}) {
-  const fullUrl = report.url.startsWith("http") ? report.url : `${siteConfig.url}${report.url}`;
-  return {
-    "@context": "https://schema.org",
-    "@type": "Report",
-    "@id": `${fullUrl}/#report`,
-    headline: report.title,
-    description: report.description,
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": fullUrl,
-    },
-    author: {
-      "@type": "Organization",
-      name: report.author || siteConfig.name,
-      url: siteConfig.url,
-    },
-    publisher: {
-      "@id": `${siteConfig.url}/#organization`,
-    },
-    datePublished: report.publishedAt,
-    dateModified: report.modifiedAt || report.publishedAt,
-    about: [
-      { "@type": "Thing", name: "AI Search Visibility" },
-      { "@type": "Thing", name: "Managed IT services" },
-      { "@type": "Thing", name: "Greater Manchester" },
-      { "@type": "Thing", name: "Artificial intelligence recommendation systems" },
-    ],
-    spatialCoverage: {
-      "@type": "Place",
-      name: report.spatialCoverage,
-    },
-    inLanguage: report.inLanguage,
-  };
-}
-
-export function getDatasetSchema(dataset: {
-  name: string;
-  description: string;
-  temporalCoverage: string;
-  spatialCoverage: string;
-  creator: string;
-  variableMeasured: string[];
-  measurementTechnique: string;
-}) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Dataset",
-    name: dataset.name,
-    description: dataset.description,
-    creator: {
-      "@type": "Organization",
-      name: dataset.creator,
-      url: siteConfig.url,
-    },
-    temporalCoverage: dataset.temporalCoverage,
-    spatialCoverage: {
-      "@type": "Place",
-      name: dataset.spatialCoverage,
-    },
-    variableMeasured: dataset.variableMeasured,
-    measurementTechnique: dataset.measurementTechnique,
-  };
-}
-

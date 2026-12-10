@@ -30,7 +30,7 @@ export default function PrivacyPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 space-y-8">
       <div className="space-y-4 border-b border-line pb-6">
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-navy">Privacy Notice</h1>
+        <h1 className="text-3xl sm:text-4xl font-semibold text-navy">Privacy Notice</h1>
         <p className="text-xs font-mono text-muted">Last updated: August 2026</p>
       </div>
 
@@ -71,7 +71,7 @@ export default function PrivacyPage() {
             We process your personal data under the following legal bases pursuant to UK GDPR and EU GDPR Article 6:
           </p>
           <ul className="list-disc list-inside space-y-2 pl-2 text-ink-soft">
-            <li><strong>Legitimate Interests:</strong> To respond to commercial enquiries, provide AI Search Visibility checks, audits, and research communications requested by your organisation.</li>
+            <li><strong>Legitimate Interests:</strong> To respond to commercial enquiries and to arrange and provide the calls and services requested by your organisation.</li>
             <li><strong>Consent:</strong> Where you explicitly consent to communications or specific data processing routes.</li>
           </ul>
         </section>

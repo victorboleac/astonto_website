@@ -2,85 +2,49 @@ import { describe, it, expect } from "vitest";
 import {
   getOrganizationSchema,
   getWebSiteSchema,
-  getAISearchVisibilityServiceSchema,
-  getWebPageSchema,
+  getBreadcrumbSchema,
   getServiceSchema,
   getFAQSchema,
   getContactPageSchema,
-  getReportSchema,
-  getDatasetSchema,
 } from "../lib/schema";
+import { ukPricing, usPricing } from "../config/pricing";
+import { homeFaqs } from "../content/site";
 
-describe("JSON-LD Structured Data Generators", () => {
-  it("should generate valid Organization schema with required fields", () => {
+describe("JSON-LD structured data", () => {
+  it("describes the company as an Organization and LocalBusiness", () => {
     const schema = getOrganizationSchema();
-    const jsonStr = JSON.stringify(schema);
-    expect(() => JSON.parse(jsonStr)).not.toThrow();
-    expect(schema["@type"]).toBe("Organization");
-    expect(schema.name).toBe("ASTONTO");
+    expect(schema["@type"]).toEqual(["Organization", "LocalBusiness"]);
+    expect(schema.name).toBe("Astonto Ltd");
     expect(schema.address.streetAddress).toBe("66 Paul Street");
+    expect(schema.address.postalCode).toBe("EC2A 4NA");
     expect(schema.telephone).toBe("+44 7845 580266");
-    expect(schema.sameAs).toContain("https://www.linkedin.com/company/astonto/");
+    expect(schema.identifier.value).toBe("17320644");
   });
 
-  it("should generate valid WebSite schema", () => {
-    const schema = getWebSiteSchema();
-    expect(schema["@type"]).toBe("WebSite");
-    expect(schema.url).toContain("astonto");
+  it("does not mention the other brands or the retired research offer", () => {
+    const all = JSON.stringify([getOrganizationSchema(), getWebSiteSchema(), getContactPageSchema()]);
+    expect(all).not.toMatch(/groportune|softgenix|pulse|visibility/i);
   });
 
-  it("should generate valid AISearchVisibilityService schema", () => {
-    const schema = getAISearchVisibilityServiceSchema();
-    expect(schema["@type"]).toBe("Service");
-    expect(schema.name).toBe("ASTONTO AI Search Visibility");
-    expect(schema.url).toContain("/ai-search-visibility");
+  it("prices a Service in its region's currency and leaves out undecided prices", () => {
+    const uk = getServiceSchema({ name: "Astonto", description: "d", path: "/pricing", lines: ukPricing, region: "uk" });
+    expect(uk.offers).toHaveLength(3);
+    expect(uk.offers.every((o) => o.priceCurrency === "GBP")).toBe(true);
+    expect((uk.offers[0] as Record<string, unknown>).price).toBe(500);
+
+    const us = getServiceSchema({ name: "Astonto", description: "d", path: "/us/pricing", lines: usPricing, region: "us" });
+    expect(us.offers.every((o) => o.priceCurrency === "USD")).toBe(true);
+    expect((us.offers[1] as Record<string, unknown>).lowPrice).toBe(2000);
   });
 
-  it("should generate valid Service schema", () => {
-    const schema = getServiceSchema(
-      "24-Hour AI Visibility Audit",
-      "Fixed-scope empirical audit",
-      "/services/ai-visibility-audit"
-    );
-    expect(schema["@type"]).toBe("Service");
-    expect(schema.name).toBe("24-Hour AI Visibility Audit");
+  it("builds breadcrumbs with absolute URLs", () => {
+    const schema = getBreadcrumbSchema([{ name: "Home", item: "/" }, { name: "Pricing", item: "/pricing" }]);
+    expect(schema.itemListElement[1].item).toMatch(/^https?:\/\/.+\/pricing$/);
   });
 
-  it("should generate valid FAQPage schema", () => {
-    const faqs = [{ question: "What is ASTONTO?", answer: "An AI research company." }];
-    const schema = getFAQSchema(faqs);
+  it("builds the FAQ from the five homepage questions", () => {
+    const schema = getFAQSchema(homeFaqs);
     expect(schema["@type"]).toBe("FAQPage");
-    expect(schema.mainEntity).toHaveLength(1);
-    expect(schema.mainEntity[0].name).toBe("What is ASTONTO?");
-  });
-
-  it("should generate valid Report schema", () => {
-    const schema = getReportSchema({
-      title: "How AI Recommends Managed IT Providers in Greater Manchester",
-      description: "ASTONTO research analysing 144 AI-generated buyer answers",
-      url: "/research/ai-visibility-managed-it-greater-manchester",
-      publishedAt: "2026-08-01",
-      author: "ASTONTO Research",
-      spatialCoverage: "Greater Manchester, United Kingdom",
-      inLanguage: "en-GB",
-    });
-    expect(schema["@type"]).toBe("Report");
-    expect(schema.headline).toBe("How AI Recommends Managed IT Providers in Greater Manchester");
-    expect(schema.publisher["@id"]).toContain("#organization");
-  });
-
-  it("should generate valid Dataset schema", () => {
-    const schema = getDatasetSchema({
-      name: "ASTONTO Managed IT Greater Manchester AI Visibility Study 2026",
-      description: "144 observed AI responses",
-      temporalCoverage: "2026-07-31/2026-08-01",
-      spatialCoverage: "Greater Manchester, United Kingdom",
-      creator: "ASTONTO Research",
-      variableMeasured: ["PULSE Score", "Appearance Rate"],
-      measurementTechnique: "PULSE Method v1.0",
-    });
-    expect(schema["@type"]).toBe("Dataset");
-    expect(schema.name).toContain("ASTONTO Managed IT");
+    expect(schema.mainEntity).toHaveLength(5);
   });
 });
-
