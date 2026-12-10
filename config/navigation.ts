@@ -14,10 +14,10 @@ const standardNav: NavItem[] = [
 
 /** While the Founder Offer runs, the site is one page, so the menu jumps within it. */
 const offerNav: NavItem[] = [
+  { label: "The problem", href: "/#problem" },
   { label: "What you get", href: "/#what-you-get" },
-  { label: "How it works", href: "/#how-it-works" },
-  { label: "Terms", href: "/#terms" },
-  { label: "Contact", href: "/contact" },
+  { label: "The offer", href: "/#offer" },
+  { label: "FAQ", href: "/#faq" },
 ];
 
 export const headerNav: NavItem[] = FOUNDER_OFFER ? offerNav : standardNav;
@@ -30,6 +30,7 @@ export const footerNav = {
         { label: "Founder Offer", href: "/" },
         { label: "What you get", href: "/#what-you-get" },
         { label: "Terms", href: "/#terms" },
+        { label: "FAQ", href: "/#faq" },
       ]
     : [
         { label: "Stack Shrinker + AI Spend Audit", href: "/stack-shrinker" },
