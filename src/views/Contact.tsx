@@ -8,8 +8,8 @@ import { AuditForm } from "@/components/AuditForm";
 import { JsonLd } from "@/components/JsonLd";
 
 export const contactInfo = (_region: Region) => ({
-  title: FOUNDER_OFFER ? "Claim a Founder Slot — Astonto" : "Book a Spend Audit — Astonto",
-  description: FOUNDER_OFFER ? "Claim a Founder Offer slot: an audit of every tool and subscription you pay for, plus a first workflow, £1,000 in total. We reply within 24 hours." : "Book an AI Spend Audit or start a workflow with Astonto. Tell us about your firm and we reply within 24 hours.",
+  title: FOUNDER_OFFER ? "Book a Free Call — Astonto Founder Offer" : "Book a Spend Audit — Astonto",
+  description: FOUNDER_OFFER ? "Book a free 20-minute call about the Founder Offer: an audit of every tool and subscription you pay for, plus a first workflow, £1,000 in total. We reply within 24 hours." : "Book an AI Spend Audit or start a workflow with Astonto. Tell us about your firm and we reply within 24 hours.",
   path: "/contact",
 });
 
@@ -25,7 +25,7 @@ export function ContactView({ region }: { region: Region }) {
     <>
       <JsonLd data={[getBreadcrumbSchema([{ name: "Home", item: regionPath(region, "/") }, { name: "Contact", item: regionPath(region, meta.path) }]), getContactPageSchema()]} />
       {FOUNDER_OFFER ? (
-        <PageHero pill={`Founder Offer · ends ${founderOffer.deadlineLabel}`} title="Claim a" accent="founder slot." lead="Tell us about your firm. We reply within 24 hours to book a 20-minute call. You only pay if the offer fits your firm." />
+        <PageHero pill={`Founder Offer · ends ${founderOffer.deadlineLabel}`} title="Book a free" accent="20-minute call." lead="Tell us about your firm. We reply within 24 hours with times for the call. You only pay if the offer fits your firm." />
       ) : (
         <PageHero pill="Contact" title="Book a" accent="spend audit." lead="Tell us about your firm and what you want to fix. We reply within 24 hours." />
       )}
@@ -34,7 +34,7 @@ export function ContactView({ region }: { region: Region }) {
           {siteConfig.bookingUrl ? (
             <a href={siteConfig.bookingUrl} className="btn-blue">Choose a time</a>
           ) : (
-            <AuditForm source={region} />
+            <AuditForm source={region} submitLabel={FOUNDER_OFFER ? "Request my call" : "Send"} />
           )}
         </div>
         <aside className="lg:col-span-4">

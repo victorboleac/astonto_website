@@ -289,7 +289,7 @@ export function FounderOfferView() {
               what you don&apos;t need, and replace the part you still use with a simple workflow. {o.total} in total.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <PrimaryCta>Claim a founder slot</PrimaryCta>
+              <PrimaryCta>Book a free 20-minute call</PrimaryCta>
               <SecondaryCta href="#offer">See the offer</SecondaryCta>
             </div>
             <p className="mt-8 text-[14px] text-slate">
@@ -418,7 +418,7 @@ export function FounderOfferView() {
               <h3 className="h3">The terms</h3>
               <p className="mt-2 text-[16px] text-slate">Plain and short.</p>
               <div className="mt-6">
-                <PrimaryCta>Claim a founder slot</PrimaryCta>
+                <PrimaryCta>Book a free 20-minute call</PrimaryCta>
               </div>
               <Countdown deadline={o.deadline} className="mt-4 block font-mono text-[13px] text-slate" />
             </div>
@@ -446,7 +446,7 @@ export function FounderOfferView() {
       <section id="faq" className="section scroll-mt-24 pt-0">
         <div className="page grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHead kicker="Questions" title="Before you" accent="claim a slot." />
+            <SectionHead kicker="Questions" title="Before you" accent="book a call." />
           </div>
           <div className="lg:col-span-8">
             <Faq items={faqs} />
@@ -459,7 +459,7 @@ export function FounderOfferView() {
         title={`${o.slots} slots.`}
         accent={`Until ${o.deadlineLabel}.`}
         body={`Book a 20-minute call. If your firm fits, pay ${o.audit} by ${o.deadlineLabel} and your audit starts in January.`}
-        cta="Claim a founder slot"
+        cta="Book a free 20-minute call"
         note={`Or call ${siteConfig.contact.telephone}. We reply within 24 hours.`}
       />
     </>

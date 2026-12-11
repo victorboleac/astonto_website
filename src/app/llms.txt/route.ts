@@ -25,7 +25,7 @@ export function GET() {
       `- Address: ${siteConfig.address.fullAddress}`,
       `- Telephone: ${siteConfig.contact.telephone}`,
       "",
-      `Claim a founder slot: ${url}/contact`,
+      `Book a free 20-minute call: ${url}/contact`,
       "",
     ];
     return new Response(offer.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });

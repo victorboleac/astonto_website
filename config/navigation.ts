@@ -22,7 +22,7 @@ const offerNav: NavItem[] = [
 
 export const headerNav: NavItem[] = FOUNDER_OFFER ? offerNav : standardNav;
 
-export const primaryCTA = FOUNDER_OFFER ? { label: "Claim a founder slot", href: "/contact" } : { label: "Book a spend audit", href: "/contact" };
+export const primaryCTA = FOUNDER_OFFER ? { label: "Book a free call", href: "/contact" } : { label: "Book a spend audit", href: "/contact" };
 
 export const footerNav = {
   services: FOUNDER_OFFER
@@ -39,7 +39,7 @@ export const footerNav = {
       ],
   company: [
     { label: "Contact", href: "/contact" },
-    FOUNDER_OFFER ? { label: "Claim a founder slot", href: "/contact" } : { label: "Book a spend audit", href: "/contact" },
+    FOUNDER_OFFER ? { label: "Book a free call", href: "/contact" } : { label: "Book a spend audit", href: "/contact" },
   ],
   legal: [
     { label: "Privacy", href: "/privacy" },
