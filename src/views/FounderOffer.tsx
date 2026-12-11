@@ -240,18 +240,18 @@ function OfferCard() {
               <p className="mono">In total</p>
               <p className="mt-1 text-[56px] font-semibold leading-[1.1] text-ink" style={{ letterSpacing: "-0.05em" }}>{o.total}</p>
             </div>
-            <p className="pb-1 text-right text-[13px] text-slate">
-              Audit alone, after the offer:
+            <p className="pb-2 text-right text-[13px] text-slate">
+              From 1 January,
               <br />
-              <span className="font-mono text-ink line-through decoration-cut">{o.standardAudit}</span>
+              the audit alone is <span className="font-semibold text-ink">{o.standardAudit}</span>
             </p>
+          </div>
+          <div className="mt-5 flex items-center justify-between gap-3 rounded-xl bg-panel px-4 py-3">
+            <span className="font-mono text-[11px] text-slate">Time left</span>
+            <Countdown deadline={o.deadline} className="whitespace-nowrap text-right text-[13px] font-semibold text-ink" />
           </div>
         </div>
       </Window>
-      <div className="float-y relative mx-4 -mt-4 inline-block rounded-2xl border border-white/80 bg-white px-4 py-3 shadow-lift sm:-ml-6">
-        <p className="font-mono text-[11px] text-slate">Offer ends {o.deadlineLabel}</p>
-        <Countdown deadline={o.deadline} className="mt-0.5 block text-[14px] font-semibold text-ink" />
-      </div>
     </div>
   );
 }
