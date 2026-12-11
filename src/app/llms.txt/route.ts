@@ -15,7 +15,7 @@ export function GET() {
     const offer = [
       `# ${siteConfig.name}`,
       "",
-      `> Founder Offer for UK accounting and bookkeeping firms: an audit of their software and manual work plus a first workflow for ${o.total} in total. ${o.slots} slots. Payment must clear by ${o.deadlineLabel}.`,
+      `> Founder Offer for UK accounting and bookkeeping firms: an audit of every tool and subscription they pay for, finding where money leaks, plus a first workflow that replaces what they still use from a cut tool, for ${o.total} in total. ${o.slots} slots. Payment must clear by ${o.deadlineLabel}.`,
       "",
       `- Audit: ${o.audit}, paid by ${o.deadlineLabel}, delivered in ${o.auditDelivery}. Credited in full against the first workflow.`,
       `- First workflow: one small workflow with fixed scope. ${o.balance} balance when it goes live.`,

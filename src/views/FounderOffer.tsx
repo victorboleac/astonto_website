@@ -15,57 +15,53 @@ export const founderOfferInfo = () => ({
   path: "/",
 });
 
-const auditSoftware = [
-  "Every subscription, seat, renewal date and AI tool, in one table",
-  "What each tool is actually used for, and by whom",
-  "Keep, cut or replace for every tool, with the saving next to each one",
-];
-
-const auditManual = [
-  "Every job your team does by hand: chasing, re-typing, copying between systems",
-  "How many hours a week each one takes, and what that costs",
+const auditChecks = [
+  "Every subscription, seat, plan and renewal date, in one table",
+  "Every AI tool, who pays for it and who actually uses it",
+  "What each tool is really used for, feature by feature",
+  "Overlaps: two tools doing one job, seats nobody uses, features you pay for twice",
 ];
 
 const auditOutcome = [
-  "What to cancel and what you save a year",
-  "Which part of a cut tool you still need",
-  "Which manual job to fix first",
+  "Where the money leaks, in pounds a month and a year",
+  "Keep, cut or replace for every tool, with the saving next to each one",
+  "For every tool you cut, the part you still need",
   "A 30-minute call to walk you through it",
 ];
 
 const firstWorkflow = [
-  "The part of a cut tool you still need, rebuilt as a workflow, so the subscription can go",
-  "Or the manual job the audit priced highest, if that saves you more",
+  "The part of a cut tool you still use, rebuilt as a simple workflow",
+  "So you can cancel the subscription and stop paying for the rest",
   "Fixed scope, agreed in writing before work starts",
-  "Run alongside your team before anything switches over. Your staff approve anything that touches money or clients",
+  "Run alongside your team before the old tool is switched off. Your staff approve anything that touches money or clients",
 ];
 
 const timeline = [
   ["December", `Book a 20-minute call. If it fits, pay ${o.audit} by ${o.deadlineLabel} to hold your slot.`],
   [o.auditDelivery, "Your audit. A short intake only, because it is self-assessment season. Report and walkthrough within the month."],
-  ["After your audit", `We build your first workflow, in the order slots were sold: the part of a cut tool you still need, or your costliest manual job. You pay the ${o.balance} balance when it goes live.`],
+  ["After your audit", `We build your first workflow, in the order slots were sold: the part of a cut tool you still use. You pay the ${o.balance} balance when it goes live.`],
   ["Then", "Stop there, or have us run, monitor and improve it for a monthly fee agreed before go-live."],
 ];
 
 const pains = [
   {
-    title: "You pay for tools that do the same job",
-    body: "Two e-signature tools. A client portal built into software you already pay for. Seats for people who left last year. Each one renews on its own.",
+    title: "Tools that do the same job",
+    body: "Two e-signature tools. Seats for people who left last year. Features you already have in your practice software, paid for twice.",
   },
   {
     title: "AI bills nobody owns",
     body: "AI subscriptions added one seat at a time, on different cards, by different people. Nobody checks who uses them or what they replace.",
   },
   {
-    title: "Your team still chases and copies by hand",
-    body: "Chasing clients for records, re-typing data from one system into another, building the same report every month. Skilled people doing clerical work.",
+    title: "Big subscriptions for one small feature",
+    body: "A full client portal used only to request documents. A whole platform kept for one report. You pay for all of it and use a fraction.",
   },
 ];
 
 const costs = [
   ["Renewals nobody decided", "Subscriptions roll over every month and every year. Nothing gets cut unless someone sits down and goes through every one."],
-  ["Hours you cannot bill", "In self-assessment season every hour spent chasing missing records is an hour not spent on client work."],
-  ["Fixes you cannot see inside", "The answer on offer is often an AI agent that acts on its own. That is one more tool to pay for, and one more thing to watch."],
+  ["Price rises nobody notices", "Per-seat prices go up at renewal. A few pounds a seat, across every tool, every year, adds up quietly."],
+  ["More tools to fix the tools", "The answer on offer is usually another subscription, often an AI tool. One more bill, and one more thing to watch."],
 ];
 
 /** Social proof. A slot with no content shows as a dashed placeholder in the local preview and is left out of the live site. */
@@ -103,7 +99,7 @@ const principles = [
 const faqs = [
   {
     question: "What is the first workflow, exactly?",
-    answer: "Most tools you cut were bought for one or two features. The first workflow rebuilds the part you still need, so you can cancel the subscription. If the audit shows a manual job costs you more, such as chasing clients for records, we fix that instead. Either way it is one workflow with fixed scope, agreed in writing. Bigger builds are quoted separately.",
+    answer: "Most tools you cut were bought for one or two features. The first workflow rebuilds the part you still need, so you can cancel the subscription. Either way it is one workflow with fixed scope, agreed in writing. Bigger builds are quoted separately.",
   },
   {
     question: "Why pay in December for an audit in January?",
@@ -111,7 +107,7 @@ const faqs = [
   },
   {
     question: "What if the audit finds nothing worth cutting?",
-    answer: "Then the report says so plainly. You still get the map of manual work, which is where the first workflow comes from.",
+    answer: "Then the report says so plainly, and you know your stack is right. You will have paid for certainty, not for a sales pitch.",
   },
   {
     question: "Will AI contact our clients on its own?",
@@ -131,49 +127,51 @@ const decision = {
   cut: "bg-cut-soft text-cut",
   replace: "bg-blue-soft text-blue",
   keep: "bg-go-soft text-go",
-  fix: "bg-amber-tint text-amber",
-  next: "bg-panel text-slate",
 };
 
 /** The audit outcome, as a mock-up. Example figures, labelled as such. */
 function AuditOutcome() {
-  const software: [string, string, keyof typeof decision, string][] = [
-    ["Practice management", "Core system, used daily", "keep", "Keep"],
-    ["E-signature, tool B", "Same job as tool A", "cut", "Cut"],
-    ["Client portal", "Only used to request documents", "replace", "Replace"],
-    ["AI assistant seats", "7 of 12 seats unused", "cut", "Cut 7"],
+  const rows: [string, string, number, keyof typeof decision, string][] = [
+    ["Practice management", "Core system, used daily", 180, "keep", "Keep"],
+    ["E-signature, tool A", "Used daily", 45, "keep", "Keep"],
+    ["E-signature, tool B", "Same job as tool A", 60, "cut", "Cut"],
+    ["Client portal", "Only used to request documents", 75, "replace", "Replace"],
+    ["AI assistant, 12 seats", "7 seats never used", 240, "cut", "Cut 7"],
+    ["Reporting add-on", "Not opened since March", 50, "cut", "Cut"],
   ];
-  const manual: [string, string, keyof typeof decision, string][] = [
-    ["Chasing clients for records", "9 hours a week", "fix", "Fix first"],
-    ["Re-typing bank data", "4 hours a week", "next", "Next"],
-  ];
-  const Row = ({ r }: { r: [string, string, keyof typeof decision, string] }) => (
-    <li className="flex items-center justify-between gap-3 px-4 py-3">
-      <span className="min-w-0">
-        <span className="block truncate text-[14px] font-semibold text-ink">{r[0]}</span>
-        <span className="block truncate text-[12px] text-slate">{r[1]}</span>
-      </span>
-      <span className={`shrink-0 rounded-md px-2 py-0.5 font-mono text-[11px] ${decision[r[2]]}`}>{r[3]}</span>
-    </li>
-  );
   return (
-    <Window url="astonto.com/audit/outcome" badge="Example figures">
+    <Window url="astonto.com/audit/subscriptions" badge="Example figures">
       <div className="p-5">
-        <p className="mono">Audit outcome</p>
-        <p className="mt-1 text-[19px] font-semibold text-ink" style={{ letterSpacing: "-0.03em" }}>What to cut, replace and fix</p>
-        <p className="mt-5 font-mono text-[11px] text-slate">Software</p>
-        <ul className="mt-2 divide-y divide-line/70 rounded-xl border border-line/70">
-          {software.map((r) => <Row key={r[0]} r={r} />)}
-        </ul>
-        <p className="mt-5 font-mono text-[11px] text-slate">Manual work</p>
-        <ul className="mt-2 divide-y divide-line/70 rounded-xl border border-line/70">
-          {manual.map((r) => <Row key={r[0]} r={r} />)}
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <p className="mono">Subscription audit</p>
+            <p className="mt-1 text-[19px] font-semibold text-ink" style={{ letterSpacing: "-0.03em" }}>Where the money leaks</p>
+          </div>
+          <p className="text-right">
+            <span className="mono block">Leaking</span>
+            <span className="text-[24px] font-semibold text-cut" style={{ letterSpacing: "-0.04em" }}>£325</span>
+            <span className="text-[13px] text-slate">/mo</span>
+          </p>
+        </div>
+        <ul className="mt-5 divide-y divide-line/70 rounded-xl border border-line/70">
+          {rows.map((r) => (
+            <li key={r[0]} className="flex items-center justify-between gap-3 px-4 py-3">
+              <span className="min-w-0">
+                <span className={`block truncate text-[14px] font-semibold text-ink ${r[3] === "cut" ? "line-through decoration-cut" : ""}`}>{r[0]}</span>
+                <span className="block truncate text-[12px] text-slate">{r[1]}</span>
+              </span>
+              <span className="flex shrink-0 items-center gap-3">
+                <span className="font-mono text-[12px] text-ink">£{r[2]}</span>
+                <span className={`w-[92px] whitespace-nowrap rounded-md px-1.5 py-0.5 text-center font-mono text-[11px] ${decision[r[3]]}`}>{r[4]}</span>
+              </span>
+            </li>
+          ))}
         </ul>
         <div className="mt-5 grid grid-cols-3 gap-2 text-[12px]">
-          {[["Tools to cancel", "2"], ["Seats to cut", "7"], ["Hours back a week", "9"]].map(([k, v]) => (
+          {[["You pay a month", "£650"], ["Leaking a month", "£325"], ["Leaking a year", "£3,900"]].map(([k, v], i) => (
             <div key={k} className="rounded-xl bg-panel p-3">
               <p className="font-mono text-[10px] text-slate">{k}</p>
-              <p className="mt-1 text-[18px] font-semibold text-ink">{v}</p>
+              <p className={`mt-1 text-[18px] font-semibold ${i ? "text-cut" : "text-ink"}`}>{v}</p>
             </div>
           ))}
         </div>
@@ -221,7 +219,7 @@ function OfferCard() {
           <p className="mono">Founder Offer · accounting firms only</p>
           <dl className="mt-5 divide-y divide-line/70 rounded-2xl border border-line/70">
             {[
-              ["Software and manual work audit", `Paid by ${o.deadlineLabel}, delivered ${o.auditDelivery}`, o.audit],
+              ["Software and subscription audit", `Paid by ${o.deadlineLabel}, delivered ${o.auditDelivery}`, o.audit],
               ["First workflow", "Replaces what you cut. Paid when it goes live", o.balance],
             ].map(([k, sub, v]) => (
               <div key={k} className="flex items-center justify-between gap-4 px-5 py-4">
@@ -287,8 +285,8 @@ export function FounderOfferView() {
               <span className="accent">We&apos;ll find it and fix it.</span>
             </h1>
             <p className="lead mt-6 max-w-xl">
-              We audit every tool you pay for and every job your team does by hand. You get a clear outcome: what to cut,
-              and the part you still need, replaced with a workflow built for your firm. {o.total} in total.
+              We go through every tool and subscription your firm pays for and find where the money leaks. Then we cut
+              what you don&apos;t need, and replace the part you still use with a simple workflow. {o.total} in total.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <PrimaryCta>Claim a founder slot</PrimaryCta>
@@ -345,19 +343,17 @@ export function FounderOfferView() {
         <div className="page">
           <SectionHead
             kicker="The solution"
-            title="Audit everything."
-            accent="Cut it, then replace it."
-            lead="We audit your software and your manual work the same way: what it is, what it costs, what it is really used for. You get a clear outcome. Then we replace the part you still need with a workflow, so the tool can go."
+            title="Find the leaks."
+            accent="Cut them. Keep what you use."
+            lead="We audit every tool and subscription you pay for: what it costs, who uses it, and what it is really used for. You get a clear list of where the money leaks. Then we replace the small part you still need with a workflow, so the subscription can go."
           />
           <div className="mt-14 grid gap-12 lg:grid-cols-2 lg:items-center">
             <div className="min-w-0">
-              <h3 className="h3">1. The audit: software and manual work</h3>
+              <h3 className="h3">1. The software and subscription audit</h3>
               <p className="mt-2 text-[16px] text-slate">Delivered in {o.auditDelivery}.</p>
-              <p className="mt-6 font-mono text-[12px] text-blue">Your software</p>
-              <Ticks className="mt-3" items={auditSoftware} />
-              <p className="mt-6 font-mono text-[12px] text-blue">Your manual work</p>
-              <Ticks className="mt-3" items={auditManual} />
-              <p className="mt-6 font-mono text-[12px] text-blue">The outcome you get</p>
+              <p className="mt-6 font-mono text-[12px] text-blue">What we check</p>
+              <Ticks className="mt-3" items={auditChecks} />
+              <p className="mt-6 font-mono text-[12px] text-blue">What you get</p>
               <Ticks className="mt-3" items={auditOutcome} />
             </div>
             <div className="min-w-0">
@@ -367,7 +363,7 @@ export function FounderOfferView() {
           <div className="mt-20 grid gap-12 lg:grid-cols-2 lg:items-center">
             <div className="min-w-0 lg:order-2">
               <h3 className="h3">2. Your first workflow: replace what you cut</h3>
-              <p className="mt-2 text-[16px] text-slate">Most tools are bought for one or two features. We keep those, as a workflow built for your firm, and the subscription goes.</p>
+              <p className="mt-2 text-[16px] text-slate">Most firms use one or two features of a big subscription. We rebuild just those as a workflow for your firm, and the subscription goes.</p>
               <Ticks className="mt-6" items={firstWorkflow} />
             </div>
             <div className="min-w-0 lg:order-1">
