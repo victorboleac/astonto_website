@@ -221,7 +221,7 @@ function OfferCard() {
           <p className="mono">Founder Offer · accounting firms only</p>
           <dl className="mt-5 divide-y divide-line/70 rounded-2xl border border-line/70">
             {[
-              ["AI Spend Audit", `Paid by ${o.deadlineLabel}, delivered ${o.auditDelivery}`, o.audit],
+              ["Software and manual work audit", `Paid by ${o.deadlineLabel}, delivered ${o.auditDelivery}`, o.audit],
               ["First workflow", "Replaces what you cut. Paid when it goes live", o.balance],
             ].map(([k, sub, v]) => (
               <div key={k} className="flex items-center justify-between gap-4 px-5 py-4">

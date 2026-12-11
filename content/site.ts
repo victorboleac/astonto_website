@@ -105,5 +105,5 @@ export const homeFaqs: { question: string; answer: string }[] = [
 
 export const staffSizes = ["Under 15", "15–50", "More than 50"];
 export const serviceChoices = FOUNDER_OFFER
-  ? ["Founder Offer (audit + first workflow, £1,000)", "Standard AI Spend Audit", "Not sure yet"]
+  ? ["Founder Offer (audit + first workflow, £1,000)", "Standard audit", "Not sure yet"]
   : ["AI Spend Audit", "AI Implementation Studio", "Not sure yet"];

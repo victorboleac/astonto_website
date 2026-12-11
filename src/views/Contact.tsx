@@ -8,8 +8,8 @@ import { AuditForm } from "@/components/AuditForm";
 import { JsonLd } from "@/components/JsonLd";
 
 export const contactInfo = (_region: Region) => ({
-  title: "Book a Spend Audit — Astonto",
-  description: "Book an AI Spend Audit or start a workflow with Astonto. Tell us about your firm and we reply within 24 hours.",
+  title: FOUNDER_OFFER ? "Claim a Founder Slot — Astonto" : "Book a Spend Audit — Astonto",
+  description: FOUNDER_OFFER ? "Claim a Founder Offer slot: an audit of your software and manual work plus a first workflow, £1,000 in total. We reply within 24 hours." : "Book an AI Spend Audit or start a workflow with Astonto. Tell us about your firm and we reply within 24 hours.",
   path: "/contact",
 });
 
