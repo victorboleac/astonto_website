@@ -76,6 +76,38 @@
     @apply border-cut;
   }
 
+  /* Announcement bar: two copies side by side, moved by exactly one copy, so the loop has no seam. */
+  .ticker-track {
+    @apply flex w-max min-w-full;
+    animation: ticker 38s linear infinite;
+  }
+  .ticker-copy {
+    @apply flex min-w-[100vw] shrink-0 justify-around;
+  }
+  .ticker:hover .ticker-track,
+  .ticker[data-paused="true"] .ticker-track {
+    animation-play-state: paused;
+  }
+  @keyframes ticker {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-track {
+      animation: none;
+    }
+    .ticker-window {
+      overflow-x: auto;
+      padding-left: 20px;
+      scrollbar-width: none;
+    }
+    .ticker-copy[aria-hidden="true"],
+    .ticker-button {
+      display: none !important;
+    }
+  }
+
   /* Long-form pages: legal. */
   .prose-page {
     @apply max-w-[68ch] space-y-5;

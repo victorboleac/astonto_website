@@ -12,6 +12,8 @@ const config: Config = {
         slate: "#4D5460",
         line: { DEFAULT: "#D5D9E0", strong: "#868E9B" },
         blue: { DEFAULT: "#2450E0", deep: "#1B3FB8", tint: "#C9D5FF" },
+        /** Highlighter yellow, for the announcement bar and marked words. Always with ink text. */
+        sun: "#FFDA4A",
         cut: { DEFAULT: "#B42C23", soft: "#FCEBE9" },
       },
       fontFamily: { sans: ["var(--font-sans)", "system-ui", "sans-serif"] },
