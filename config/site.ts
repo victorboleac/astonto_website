@@ -7,8 +7,9 @@ export const siteConfig = {
   incorporated: "2026-07-04",
   companiesHouseUrl: "https://find-and-update.company-information.service.gov.uk/company/17320644",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://astonto.com",
+  /** The one description of the business, word for word the same on the homepage, in search and for AI assistants. */
   description:
-    "Astonto audits what your business pays for in software and AI tools, finds where your team loses hours to manual work, then builds the first fix for you.",
+    "Astonto audits what your business pays for in software and AI tools, where your team loses hours to manual copying and chasing, then builds the first fix for you.",
   address: {
     street: "66 Paul Street",
     city: "London",

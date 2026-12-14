@@ -6,7 +6,7 @@ import { retired } from "../next.config.mjs";
 import { publishedPaths } from "../src/app/sitemap";
 
 const base = (process.argv[2] || "http://localhost:3000").replace(/\/$/, "");
-const banned = [/stack shrinker/i, /ai spend audit/i, /testimonial/i, /clients include/i, /guaranteed/i, /implementation studio/i, /ai search visibility/i, /\bpulse\b/i, /answer ?signal/i, /softgenix/i, /groportune/i];
+const banned = [/stack shrinker/i, /ai spend audit/i, /testimonial/i, /clients include/i, /guaranteed/i, /trusted by/i, /implementation studio/i, /ai search visibility/i, /\bpulse\b/i, /answer ?signal/i, /softgenix/i, /groportune/i];
 const prices = new Set(["£500", "£1,000", "£1,500"]);
 const problems: string[] = [];
 
@@ -33,6 +33,10 @@ async function main() {
     for (const m of readable.match(/[£$€]\s?\d[\d,.]*\d|[£$€]\s?\d/g) || []) if (!prices.has(m)) problems.push(`${path}: price ${m}`);
     if (!(res.headers.get("content-type") || "").includes("text/html")) continue;
 
+    // Performance claims need real figures behind them, and there are none yet.
+    const text = raw.replace(/<(script|style)[\s\S]*?<\/\1>/g, "").replace(/<[^>]+>/g, " ");
+    for (const m of text.match(/\d\s?%|\d+x (faster|cheaper|more)/gi) || []) problems.push(`${path}: claim ${m}`);
+
     const h1 = (raw.match(/<h1[\s>]/g) || []).length;
     if (h1 !== 1) problems.push(`${path}: ${h1} h1 headings`);
     const title = raw.match(/<title>([^<]*)/)?.[1] || "";
@@ -41,6 +45,9 @@ async function main() {
     const canonical = raw.match(/rel="canonical" href="([^"]*)"/)?.[1];
     if (canonical?.replace(/^https:\/\/astonto\.com/, "").replace(/^$/, "/") !== path) problems.push(`${path}: canonical is ${canonical}`);
     if (!/name="description" content="[^"]{30,}/.test(raw)) problems.push(`${path}: no description`);
+    const description = raw.match(/name="description" content="([^"]*)"/)?.[1] || "";
+    if (title.length > 60) problems.push(`${path}: title is ${title.length} characters, search results cut it at about 60`);
+    if (description.length > 160) problems.push(`${path}: description is ${description.length} characters, search results cut it at about 160`);
 
     for (const [, href] of raw.matchAll(/<a [^>]*href="([^"]+)"/g)) {
       if (/^(tel:|mailto:|https?:)/.test(href)) continue;

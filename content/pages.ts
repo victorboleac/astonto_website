@@ -3,6 +3,7 @@
  * Nothing here is a client result, and nothing here may become one without a real client.
  */
 import { offer as o } from "@config/offer";
+import { siteConfig } from "@config/site";
 import { images, type ImageSlot } from "@config/images";
 
 export type NicheKey = "construction-recruitment" | "accountants" | "other";
@@ -26,7 +27,7 @@ export interface LandingContent {
   hero: ImageSlot;
   work: ImageSlot;
   /** Niche pages only. */
-  pains?: { heading: string; items: string[] };
+  pains?: { heading: string; lead: string; items: string[] };
   fixes?: { heading: string; lead: string; items: { name: string; does: string }[] };
   /** Who signs off, in this reader's words. */
   approval: string;
@@ -46,11 +47,11 @@ const wontEverywhere = [
 export const home: LandingContent = {
   path: "/",
   niche: null,
-  title: "Astonto | Find the waste, recover the hours, fix the first workflow",
-  description: `A ${o.audit} audit of what you pay for in software and AI tools and where your team loses hours, then the first workflow fixed. ${o.slots} founder slots until ${o.deadline}.`,
+  title: "Software and workflow audits for UK firms | Astonto",
+  description: `We audit your software, AI tools and manual work, then fix the first workflow. ${o.audit} audit, credited in full against it. ${o.slots} founder slots.`,
   eyebrow: "Software and workflow audits for UK firms",
   headline: "Find the waste. Recover the hours. Fix the first workflow.",
-  sub: "Astonto audits what your business pays for in software and AI tools, where your team loses hours to manual copying and chasing, then builds the first fix for you.",
+  sub: siteConfig.description,
   trust: "A person on your team approves anything that touches money or a customer.",
   hero: images.homeHero,
   work: images.homeWork,
@@ -64,8 +65,8 @@ export const home: LandingContent = {
 export const constructionRecruitment: LandingContent = {
   path: "/construction-recruitment",
   niche: "construction-recruitment",
-  title: "Less paper chasing for construction recruitment agencies | Astonto",
-  description: `CSCS cards, right-to-work documents, availability and timesheets chased by hand? A ${o.audit} audit finds the waste, then we fix the first workflow. ${o.slots} founder slots.`,
+  title: "Less paper chasing for construction recruiters | Astonto",
+  description: `CSCS cards, right-to-work documents and timesheets chased by hand? We audit the waste, then fix the first workflow. ${o.audit} audit, credited in full.`,
   eyebrow: "For construction recruitment agencies",
   headline: "Your consultants should be placing people, not chasing paper.",
   sub: "Astonto finds what your agency pays for twice and where consultants lose hours to documents, phone calls and re-typing, then builds the first fix for you.",
@@ -74,6 +75,7 @@ export const constructionRecruitment: LandingContent = {
   work: images.constructionWork,
   pains: {
     heading: "Where the hours and the money go",
+      lead: "You hired consultants to build relationships and place people. Copying, chasing and re-typing is not a good use of them.",
     items: [
       "CSCS and right-to-work documents chased by hand",
       "Availability checked by phone and spreadsheet",
@@ -88,7 +90,7 @@ export const constructionRecruitment: LandingContent = {
     items: [
       { name: "Compliance-document chasing", does: "See who is missing a CSCS card or right-to-work document, with the reminder drafted and ready to approve." },
       { name: "Availability checks", does: "Draft the message asking who is free, for a person to approve, then put the replies in one list." },
-      { name: "Timesheet to invoice", does: "Collect timesheets once and turn them into draft invoices, without re-typing." },
+      { name: "Timesheet to invoice", does: "Turn timesheets into draft invoices without re-typing them. A person approves each invoice before it goes out." },
       { name: "CV formatting", does: "Put a CV into your agency's template, ready for a consultant to check." },
     ],
   },
@@ -107,8 +109,8 @@ export const constructionRecruitment: LandingContent = {
 export const accountants: LandingContent = {
   path: "/accountants",
   niche: "accountants",
-  title: "Stop paying for tools twice: audits for accounting firms | Astonto",
-  description: `Overlapping practice tools, and a team that copies and chases? A ${o.audit} audit finds the waste, then we fix the first workflow. ${o.slots} founder slots until ${o.deadline}.`,
+  title: "Software and admin audits for accounting firms | Astonto",
+  description: `Paying for tools twice, while your team copies and chases? We audit the waste, then fix the first workflow. ${o.audit} audit, credited in full.`,
   eyebrow: "For accounting and bookkeeping firms",
   headline: "Paying for tools twice, while your team copies and chases?",
   sub: "Astonto finds the tools in your firm that do the same job and the hours lost to copying and chasing, then builds the first fix for you.",
@@ -117,6 +119,7 @@ export const accountants: LandingContent = {
   work: images.accountantsWork,
   pains: {
     heading: "Where the hours and the money go",
+      lead: "You hired people to look after clients and their numbers. Copying and chasing is not a good use of them.",
     items: [
       "Practice, payroll, signing and onboarding tools that overlap",
       "Client information chased by email",

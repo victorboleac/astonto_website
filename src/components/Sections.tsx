@@ -66,6 +66,7 @@ export function Offer() {
             One workflow means one named job from the audit, built for the tools you already use, with a person approving
             money and customer-facing steps. Work beyond that job is quoted separately.
           </p>
+          <BookButton className="mt-6 w-full" />
         </div>
       </div>
     </section>
@@ -96,7 +97,10 @@ export function Pains({ page }: { page: LandingContent }) {
   return (
     <section className="bg-panel">
       <div className="page section grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-        <h2 className="h2">{page.pains.heading}</h2>
+        <div>
+          <h2 className="h2">{page.pains.heading}</h2>
+          <p className="lead mt-5 max-w-[44ch]">{page.pains.lead}</p>
+        </div>
         <ul>
           {page.pains.items.map((item) => (
             <li key={item} className="border-b border-line-strong/50 py-4 text-[19px] font-medium leading-snug first:pt-0 last:border-0 md:text-[21px]">
@@ -123,6 +127,7 @@ export function Fixes({ page }: { page: LandingContent }) {
           </div>
         ))}
       </dl>
+      <BookButton className="mt-10 w-full sm:w-auto" />
     </section>
   );
 }
@@ -136,6 +141,7 @@ export function HowItWorks({ page }: { page: LandingContent }) {
   return (
     <section className="page section">
       <h2 className="h2">How it works</h2>
+      <p className="lead mt-4 max-w-[56ch]">It starts with a 15-minute call about the manual job that hurts most. Then there are three steps.</p>
       <ol className="mt-10 grid gap-8 md:grid-cols-3">
         {steps.map(([name, text], i) => (
           <li key={name}>
@@ -146,6 +152,7 @@ export function HowItWorks({ page }: { page: LandingContent }) {
         ))}
       </ol>
       <Photo slot={page.work} sizes="(min-width: 1160px) 1096px, 100vw" className="mt-12" />
+      {page.niche ? null : <BookButton className="mt-10 w-full sm:w-auto" />}
     </section>
   );
 }
@@ -174,7 +181,7 @@ export function WontDo({ page }: { page: LandingContent }) {
 export function Faq({ page }: { page: LandingContent }) {
   return (
     <section id="faq" className="page section grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-      <h2 className="h2">Questions</h2>
+      <h2 className="h2">Straight answers</h2>
       <div className="border-t border-line-strong/50">
         {faqsFor(page).map((f) => (
           <details key={f.question} className="group border-b border-line-strong/50">
@@ -199,6 +206,7 @@ export function Book({ page }: { page: LandingContent }) {
         <div>
           <h2 className="h2">{CTA}</h2>
           <ul className="mt-6 space-y-2 text-[18px]">
+            <li>We talk about the manual job you name in the form.</li>
             <li>15 minutes, no pitch deck.</li>
             <li>No obligation.</li>
             <li>Your slot is held only once Victor confirms it.</li>
