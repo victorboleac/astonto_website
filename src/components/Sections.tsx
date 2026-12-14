@@ -16,32 +16,50 @@ export function BookButton({ className = "" }: { className?: string }) {
 
 function Chevron() {
   return (
-    <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-blue transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-green transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M3 6l5 5 5-5" />
     </svg>
   );
 }
 
+/** The three things the £500 and the first workflow pay for, in one glance. */
+const covers = [
+  ["Software", "Find what you pay for twice"],
+  ["Manual work", "See where the hours go"],
+  ["First fix", "Build only what you need"],
+];
+
 export function Hero({ page }: { page: LandingContent }) {
   return (
-    <section className="page grid gap-8 pb-12 pt-8 md:pt-14 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-14 lg:pb-20">
-      <div>
-        <p className="text-[15px] font-semibold text-blue">{page.eyebrow}</p>
-        <h1 className="h1 mt-4">
-          {/* One sentence per line, so "Stop" never hangs at the end of one. */}
-          {sentences(page.headline).map((s) => (
-            <span key={s} className="block">{s} </span>
+    <>
+      <section className="on-dark bg-night text-white">
+        <div className="page pb-12 pt-9 md:pb-16 md:pt-16">
+          <p className="inline-block rounded-full bg-green-bright/15 px-3.5 py-1 text-[15px] font-semibold text-green-bright">{page.eyebrow}</p>
+          <h1 className="h1 mt-5 lg:text-[64px]">
+            {/* One sentence per line, so "Stop" never hangs at the end of one. */}
+            {sentences(page.headline).map((s) => (
+              <span key={s} className="block">{s} </span>
+            ))}
+          </h1>
+          <p className="mt-5 max-w-[60ch] text-[18px] leading-[1.55] text-night-mist md:text-[21px]">{page.sub}</p>
+          <BookButton className="mt-7 w-full sm:w-auto" />
+          <p className="mt-5 text-[16px] font-semibold">
+            {o.audit} founder audit. {o.slots} slots, until <span className="whitespace-nowrap">{o.deadline}</span>.
+          </p>
+          <p className="mt-1 text-[16px] text-night-mist">{page.trust}</p>
+        </div>
+      </section>
+      <div className="page py-6 md:py-8">
+        <dl className="grid gap-3 md:grid-cols-3 md:gap-8">
+          {covers.map(([name, text]) => (
+            <div key={name} className="flex gap-4 md:block">
+              <dt className="w-[104px] shrink-0 font-semibold md:w-auto md:text-[19px]">{name}</dt>
+              <dd className="text-slate">{text}</dd>
+            </div>
           ))}
-        </h1>
-        <p className="lead mt-5 max-w-[56ch]">{page.sub}</p>
-        <BookButton className="mt-7 w-full sm:w-auto" />
-        <p className="mt-5 text-[16px] font-semibold">
-          {o.audit} founder audit. {o.slots} slots, until <span className="whitespace-nowrap">{o.deadline}</span>.
-        </p>
-        <p className="mt-1 text-[16px] text-slate">{page.trust}</p>
+        </dl>
       </div>
-      <Photo slot={page.hero} sizes="(min-width: 1024px) 520px, 100vw" priority />
-    </section>
+    </>
   );
 }
 
@@ -52,7 +70,7 @@ export function Offer() {
     ["Your first workflow", `The audit fee is credited in full. You pay the balance when the workflow starts. Delivered in ${o.delivery}, in the order slots are booked.`, o.balance],
   ];
   return (
-    <section id="offer" className="on-dark bg-ink text-white">
+    <section id="offer" className="on-dark bg-night text-white">
       <div className="page section grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
         <div>
           <h2 className="h2">Founder offer: {o.audit} audit, {o.slots} slots</h2>
@@ -96,8 +114,8 @@ export function WhoItIsFor() {
           { page: constructionRecruitment, name: "Construction recruitment agencies", text: "Chasing CSCS cards, ringing round for availability, reformatting CVs and turning timesheets into invoices. See each one step by step." },
           { page: accountants, name: "Accounting and bookkeeping firms", text: "Collecting client records, onboarding new clients, chasing invoices and putting together reporting packs. See each one step by step." },
         ].map(({ page, name, text }) => (
-          <Link key={page.path} href={page.path} className="group block rounded-md border border-line-strong p-6 transition-colors hover:border-blue md:p-8">
-            <h3 className="h3 text-blue underline underline-offset-4 group-hover:text-blue-deep">{name}</h3>
+          <Link key={page.path} href={page.path} className="group block rounded-md border border-line-strong p-6 transition-colors hover:border-green md:p-8">
+            <h3 className="h3 text-green underline underline-offset-4 group-hover:text-green-deep">{name}</h3>
             <p className="mt-3 text-slate">{text}</p>
           </Link>
         ))}
@@ -114,6 +132,7 @@ export function Pains({ page }: { page: LandingContent }) {
         <div>
           <h2 className="h2">{page.pains.heading}</h2>
           <p className="lead mt-5 max-w-[44ch]">{page.pains.lead}</p>
+          <Photo slot={page.hero} sizes="(min-width: 1024px) 420px, 100vw" className="mt-8" />
         </div>
         <ul>
           {page.pains.items.map((item) => (
@@ -157,6 +176,7 @@ export function WhatWeDo({ page }: { page: LandingContent }) {
               Each part does one thing, the same way every time. AI reads messy input, such as a photo or an email, and drafts
               messages. It does not make the decisions. Your team approves anything that touches money or a customer.
             </p>
+            <Photo slot={page.hero} sizes="(min-width: 768px) 520px, 100vw" className="mt-6 aspect-[2/1]" />
           </div>
         </div>
       </div>
@@ -166,8 +186,8 @@ export function WhatWeDo({ page }: { page: LandingContent }) {
 
 const actorStyle: Record<Actor, string> = {
   System: "border-line-strong text-ink",
-  AI: "border-blue text-blue",
-  You: "border-blue bg-blue text-white",
+  AI: "border-green text-green",
+  You: "border-green bg-green text-white",
 };
 
 /** Each job opens to its exact steps and who does them. The first is open, the rest are one tap away. */
@@ -261,7 +281,7 @@ export function HowItWorks({ page }: { page: LandingContent }) {
       <ol className="mt-8 md:mt-10">
         {steps.map(([when, name, text], i) => (
           <li key={name} className="grid gap-1 border-t border-line-strong/50 py-5 md:grid-cols-[220px_1fr] md:gap-8">
-            <span className="text-[16px] font-semibold text-blue">{when}</span>
+            <span className="text-[16px] font-semibold text-green">{when}</span>
             <div>
               <h3 className="h3">{i + 1}. {name}</h3>
               <p className="mt-1 max-w-[66ch] text-slate">{text}</p>
