@@ -5,7 +5,7 @@ import { images } from "@config/images";
 import { siteConfig } from "@config/site";
 import { faqsFor, accountants, constructionRecruitment, sentences, type LandingContent } from "@content/pages";
 import { Backdrop, Photo } from "@/components/Photo";
-import { HeroLines } from "@/components/HeroLines";
+import { HeroPaper } from "@/components/paper/HeroPaper";
 import { BookingForm } from "@/components/BookingForm";
 import { ActorTag, Story } from "@/components/Story";
 
@@ -48,37 +48,40 @@ const covers = [
 export function Hero({ page }: { page: LandingContent }) {
   return (
     <>
-      <section className="page grid gap-8 pb-10 pt-8 md:pt-14 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:gap-14 lg:pb-14">
-        <div>
-          <p className="inline-block rounded-full bg-blue/10 px-3.5 py-1 text-[15px] font-semibold text-blue-deep">{page.eyebrow}</p>
-          <h1 className="h1 mt-4">
-            {/* One sentence per line, so "Stop" never hangs at the end of one. */}
-            {sentences(page.headline).map((s) => (
-              <span key={s} className="block">{marked(s)} </span>
-            ))}
-          </h1>
-          <p className="lead mt-5 max-w-[56ch]">{page.sub}</p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <a href="#book" className="btn group gap-3">
-              {CTA}
-              <Arrow />
-            </a>
-            {/* Stays on this page, so booking is still the only place to go next. */}
-            <a href="#examples" className="btn-quiet">See how it works</a>
+      <section className="relative overflow-hidden bg-mist">
+        <HeroPaper niche={page.niche} />
+        {/* On a phone the paper has its own room under the text. On a wide screen it stands beside it. */}
+        <div className="page relative pb-[340px] pt-8 md:pt-14 lg:flex lg:min-h-[640px] lg:flex-col lg:justify-center lg:py-16">
+          <div className="lg:max-w-[600px]">
+            <p className="inline-block rounded-full bg-white px-3.5 py-1 text-[15px] font-semibold text-blue-deep">{page.eyebrow}</p>
+            <h1 className="h1 mt-4">
+              {/* One sentence per line, so "Stop" never hangs at the end of one. */}
+              {sentences(page.headline).map((s) => (
+                <span key={s} className="block">{marked(s)} </span>
+              ))}
+            </h1>
+            <p className="lead mt-5 max-w-[56ch]">{page.sub}</p>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+              <a href="#book" className="btn group gap-3">
+                {CTA}
+                <Arrow />
+              </a>
+              {/* Stays on this page, so booking is still the only place to go next. */}
+              <a href="#examples" className="btn-quiet">See how it works</a>
+            </div>
+            <p className="mt-5 text-[16px] font-semibold">
+              {o.audit} founder audit. {o.slots} slots, until <span className="whitespace-nowrap">{o.deadline}</span>.
+            </p>
+            <ul className="mt-1 flex flex-wrap gap-x-2 text-[16px] text-slate">
+              {["No-obligation call", "No pitch deck", page.trust].map((t, n, all) => (
+                <li key={t}>
+                  {t}
+                  {n < all.length - 1 && <span aria-hidden="true"> ·</span>}
+                </li>
+              ))}
+            </ul>
           </div>
-          <p className="mt-5 text-[16px] font-semibold">
-            {o.audit} founder audit. {o.slots} slots, until <span className="whitespace-nowrap">{o.deadline}</span>.
-          </p>
-          <ul className="mt-1 flex flex-wrap gap-x-2 text-[16px] text-slate">
-            {["No-obligation call", "No pitch deck", page.trust].map((t, n, all) => (
-              <li key={t}>
-                {t}
-                {n < all.length - 1 && <span aria-hidden="true"> ·</span>}
-              </li>
-            ))}
-          </ul>
         </div>
-        <HeroLines niche={page.niche} />
       </section>
       <div className="border-t border-line">
         <dl className="page grid gap-3 py-6 md:grid-cols-3 md:gap-8 md:py-8">

@@ -8,6 +8,8 @@ const config: Config = {
       colors: {
         paper: "#FFFFFF",
         panel: "#F1F3F5",
+        /** The sky behind the paper in the hero. */
+        mist: "#E6ECFA",
         ink: "#0E1116",
         slate: "#4D5460",
         line: { DEFAULT: "#D5D9E0", strong: "#868E9B" },
