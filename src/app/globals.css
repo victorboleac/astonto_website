@@ -21,7 +21,7 @@
     text-wrap: balance;
   }
   :focus-visible {
-    @apply outline outline-[3px] outline-offset-[3px] outline-green;
+    @apply outline outline-[3px] outline-offset-[3px] outline-blue;
   }
   .on-dark :focus-visible {
     @apply outline-white;
@@ -51,16 +51,19 @@
     @apply text-[18px] leading-[1.55] text-slate md:text-[20px];
   }
   .btn {
-    @apply inline-flex min-h-[52px] items-center justify-center rounded-md bg-green px-6 text-[17px] font-semibold text-white transition-colors hover:bg-green-deep;
+    @apply inline-flex min-h-[52px] items-center justify-center rounded-md bg-blue px-6 text-[17px] font-semibold text-white transition-colors hover:bg-blue-deep;
+  }
+  .btn-quiet {
+    @apply inline-flex min-h-[52px] items-center justify-center rounded-md border border-line-strong px-6 text-[17px] font-semibold text-ink transition-colors hover:border-ink;
   }
   .link {
-    @apply font-medium text-green underline underline-offset-4 hover:text-green-deep;
+    @apply font-medium text-blue underline underline-offset-4 hover:text-blue-deep;
   }
   .label {
     @apply block text-[16px] font-semibold;
   }
   .field {
-    @apply mt-2 block min-h-[52px] w-full rounded-md border border-line-strong bg-white px-4 text-[17px] text-ink focus:border-green focus:outline focus:outline-[3px] focus:outline-offset-0 focus:outline-green/30;
+    @apply mt-2 block min-h-[52px] w-full rounded-md border border-line-strong bg-white px-4 text-[17px] text-ink focus:border-blue focus:outline focus:outline-[3px] focus:outline-offset-0 focus:outline-blue/30;
   }
   /* Safari ignores height and padding on a native select, so draw it ourselves. */
   select.field {

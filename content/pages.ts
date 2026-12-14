@@ -91,7 +91,7 @@ export const home: LandingContent = {
   eyebrow: "Software and workflow audits for UK firms",
   headline: "Stop paying for tools twice. Stop typing things twice.",
   sub: "We find the software you don't need and the hours your team loses to copying and chasing. Then we build the first fix, around the tools you keep.",
-  trust: "A person on your team approves anything that touches money or a customer.",
+  trust: "You approve money and messages",
   hero: images.homeHero,
   work: images.homeWork,
   fixes: {
@@ -131,7 +131,7 @@ export const constructionRecruitment: LandingContent = {
   eyebrow: "For construction recruitment agencies",
   headline: "Stop paying for tools twice. Stop chasing paper by hand.",
   sub: "We find the software your agency doesn't need and the hours consultants lose to documents, phone calls and re-typing. Then we build the first fix, around the tools you keep.",
-  trust: "A person approves every message to a candidate or a client.",
+  trust: "You approve every message",
   hero: images.constructionHero,
   work: images.constructionWork,
   pains: {
@@ -218,7 +218,7 @@ export const accountants: LandingContent = {
   eyebrow: "For accounting and bookkeeping firms",
   headline: "Stop paying for tools twice. Stop chasing records by hand.",
   sub: "We find the software your firm doesn't need and the hours your team loses to copying and chasing. Then we build the first fix, around the tools you keep.",
-  trust: "A person approves every client message and anything that touches money.",
+  trust: "You approve money and messages",
   hero: images.accountantsHero,
   work: images.accountantsWork,
   pains: {

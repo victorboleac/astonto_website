@@ -11,17 +11,10 @@ export function LogoMark({ className = "h-5 w-5" }: { className?: string }) {
   );
 }
 
-/** On dark, the mark sits on a white tile, the same as the favicon. */
-export function Logo({ onDark = false }: { onDark?: boolean }) {
+export function Logo() {
   return (
-    <span className={`inline-flex items-center gap-2 text-[17px] font-semibold ${onDark ? "text-white" : "text-ink"}`} style={{ letterSpacing: "-0.03em" }}>
-      {onDark ? (
-        <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-white">
-          <LogoMark />
-        </span>
-      ) : (
-        <LogoMark />
-      )}
+    <span className="inline-flex items-center gap-2 text-[17px] font-semibold text-ink" style={{ letterSpacing: "-0.03em" }}>
+      <LogoMark />
       Astonto
     </span>
   );
