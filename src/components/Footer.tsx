@@ -17,6 +17,7 @@ export function Footer() {
       <div className="page grid gap-6 py-10 md:grid-cols-2">
         <div>
           <Logo />
+          <p className="mt-3 font-semibold">{siteConfig.tagline}</p>
           <address className="mt-4 space-y-1 text-[16px] not-italic text-slate">
             <p className="font-semibold text-ink">{siteConfig.legalName}</p>
             <p>{siteConfig.address.fullAddress}</p>

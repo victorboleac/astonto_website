@@ -10,7 +10,7 @@ export function GET() {
   const lines = [
     `# ${siteConfig.name}`,
     "",
-    `> ${home.sub}`,
+    `> ${siteConfig.tagline} ${siteConfig.description}`,
     "",
     "## Founder offer",
     `- ${o.slots} slots. Audit ${o.audit}, paid and cleared by ${o.deadline}, credited in full against the first workflow.`,

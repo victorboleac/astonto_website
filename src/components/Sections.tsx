@@ -1,7 +1,8 @@
 import React from "react";
 import Link from "next/link";
 import { CTA, offer as o } from "@config/offer";
-import { faqsFor, accountants, constructionRecruitment, type Actor, type LandingContent } from "@content/pages";
+import { siteConfig } from "@config/site";
+import { faqsFor, accountants, constructionRecruitment, sentences, type Actor, type LandingContent } from "@content/pages";
 import { Photo } from "@/components/Photo";
 import { BookingForm } from "@/components/BookingForm";
 
@@ -26,7 +27,12 @@ export function Hero({ page }: { page: LandingContent }) {
     <section className="page grid gap-8 pb-12 pt-8 md:pt-14 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-14 lg:pb-20">
       <div>
         <p className="text-[15px] font-semibold text-blue">{page.eyebrow}</p>
-        <h1 className="h1 mt-4">{page.headline}</h1>
+        <h1 className="h1 mt-4">
+          {/* One sentence per line, so "Stop" never hangs at the end of one. */}
+          {sentences(page.headline).map((s) => (
+            <span key={s} className="block">{s} </span>
+          ))}
+        </h1>
         <p className="lead mt-5 max-w-[56ch]">{page.sub}</p>
         <BookButton className="mt-7 w-full sm:w-auto" />
         <p className="mt-5 text-[16px] font-semibold">
@@ -127,10 +133,9 @@ export function WhatWeDo({ page }: { page: LandingContent }) {
   return (
     <section className="bg-panel">
       <div className="page section">
-        <h2 className="h2">What Astonto does</h2>
+        <h2 className="h2">{siteConfig.tagline}</h2>
         <p className="lead mt-4 max-w-[62ch]">
-          Firms often buy a tool for each problem. Over time the tools overlap, and people still copy between them. We find
-          what that costs you, then remove one of the manual jobs.
+          {siteConfig.description}
         </p>
         <div className="mt-8 grid gap-8 md:mt-10 md:grid-cols-2 md:gap-14">
           <div>
