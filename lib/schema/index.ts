@@ -1,4 +1,5 @@
 import { siteConfig } from "@config/site";
+import { offer } from "@config/offer";
 
 const sameAs = () =>
   [siteConfig.social.linkedin, siteConfig.companiesHouseUrl].filter(Boolean);
@@ -9,7 +10,7 @@ export function getOrganizationSchema() {
     "@context": "https://schema.org",
     "@type": ["Organization", "LocalBusiness"],
     "@id": `${siteConfig.url}/#organization`,
-    name: "Astonto Ltd",
+    name: siteConfig.legalName,
     alternateName: siteConfig.name,
     legalName: siteConfig.legalName,
     url: siteConfig.url,
@@ -37,10 +38,7 @@ export function getOrganizationSchema() {
       propertyID: "Companies House company number",
       value: siteConfig.companyNumber,
     },
-    areaServed: [
-      { "@type": "Country", name: "United Kingdom" },
-      { "@type": "Country", name: "United States" },
-    ],
+    areaServed: { "@type": "Country", name: "United Kingdom" },
     sameAs: sameAs(),
   };
 }
@@ -88,42 +86,23 @@ export function getBreadcrumbSchema(items: { name: string; item: string }[]) {
   };
 }
 
-interface PricedLine {
-  item: string;
-  low: number | null;
-  high: number | null;
-  unit: "one-off" | "per month";
-}
-
-const offer = (line: PricedLine, currency: "GBP" | "USD", country: string) => ({
-  "@type": line.low === line.high ? "Offer" : "AggregateOffer",
-  name: `${line.item} (${country})`,
-  priceCurrency: currency,
-  ...(line.low === line.high ? { price: line.low } : { lowPrice: line.low, highPrice: line.high }),
-  ...(line.unit === "per month" ? { description: "Per month" } : {}),
-  eligibleRegion: { "@type": "Country", name: country },
-});
-
-/** One Astonto service with its published prices for one region. Prices come from config/pricing.ts. */
-export function getServiceSchema(service: {
-  name: string;
-  description: string;
-  path: string;
-  lines: PricedLine[];
-  region: "uk" | "us";
-}) {
-  const url = `${siteConfig.url}${service.path}`;
-  const country = service.region === "us" ? "United States" : "United Kingdom";
+/** The audit at its founder price, as one page offers it. */
+export function getAuditServiceSchema(page: { path: string; description: string }) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    "@id": `${url}#service`,
-    name: service.name,
-    description: service.description,
-    url,
+    "@id": `${siteConfig.url}${page.path}#service`,
+    name: "Software and workflow audit",
+    description: page.description,
+    url: `${siteConfig.url}${page.path}`,
     provider: { "@id": `${siteConfig.url}/#organization` },
-    areaServed: { "@type": "Country", name: country },
-    offers: service.lines.filter((l) => l.low !== null).map((l) => offer(l, service.region === "us" ? "USD" : "GBP", country)),
+    areaServed: { "@type": "Country", name: "United Kingdom" },
+    offers: {
+      "@type": "Offer",
+      price: Number(offer.audit.replace(/\D/g, "")),
+      priceCurrency: "GBP",
+      priceValidUntil: offer.deadlineISO,
+    },
   };
 }
 
@@ -139,19 +118,5 @@ export function getFAQSchema(faqs: { question: string; answer: string }[]) {
         text: faq.answer,
       },
     })),
-  };
-}
-
-export function getContactPageSchema() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "ContactPage",
-    "@id": `${siteConfig.url}/contact#webpage`,
-    url: `${siteConfig.url}/contact`,
-    name: "Contact Astonto",
-    description: "Book an AI Spend Audit or start a workflow with Astonto.",
-    mainEntity: {
-      "@id": `${siteConfig.url}/#organization`,
-    },
   };
 }

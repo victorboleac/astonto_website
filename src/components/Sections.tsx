@@ -1,209 +1,211 @@
 import React from "react";
-import type { Region } from "@config/pricing";
-import { pricing, priceLabel } from "@config/pricing";
-import { toolKinds, workflow } from "@content/site";
-import { RLink as Link } from "@/components/RLink";
-import { Ticks, ArrowRight } from "@/components/Icons";
-import { WithTodos } from "@/components/Todo";
+import Link from "next/link";
+import { CTA, offer as o } from "@config/offer";
+import { faqsFor, accountants, constructionRecruitment, type LandingContent } from "@content/pages";
+import { Photo } from "@/components/Photo";
+import { BookingForm } from "@/components/BookingForm";
 
-/** A tiny abstract picture for each workflow card, drawn with blocks. */
-function MiniScene({ kind }: { kind: string }) {
-  const bar = (w: string, c = "bg-line-strong") => <span className={`block h-2 rounded-full ${c}`} style={{ width: w }} />;
-  const box = (children: React.ReactNode, extra = "") => <div className={`rounded-xl bg-white p-3 shadow-sm ${extra}`}>{children}</div>;
-  switch (kind) {
-    case "onboarding":
-      return (
-        <div className="grid grid-cols-3 gap-2">
-          {[0, 1, 2].map((c) => (
-            <div key={c} className="space-y-2">
-              {bar("60%", "bg-ink/70")}
-              {[0, 1].map((r) => <React.Fragment key={r}>{box(<div className="space-y-1.5">{bar("80%")}{bar("50%")}</div>, c === 1 && r === 0 ? "!bg-blue [&_span]:!bg-white/70" : "")}</React.Fragment>)}
-            </div>
-          ))}
-        </div>
-      );
-    case "bookkeeping":
-      return (
-        <div className="flex h-full items-end gap-2">
-          {[40, 55, 35, 70, 60, 85, 75].map((h, i) => (
-            <span key={i} className={`flex-1 rounded-md ${i === 5 ? "bg-blue" : i === 6 ? "bg-go-dot" : "bg-blue-tint"}`} style={{ height: `${h}%` }} />
-          ))}
-        </div>
-      );
-    case "invoice":
-      return box(
-        <div className="space-y-2">
-          {bar("40%", "bg-ink/70")}
-          {[0, 1, 2].map((r) => (
-            <div key={r} className="flex justify-between">{bar("45%")}{bar("18%")}</div>
-          ))}
-          <div className="flex justify-end pt-1"><span className="h-5 w-16 rounded-full bg-blue" /></div>
-        </div>
-      );
-    case "chase":
-      return (
-        <div className="space-y-2">
-          {[0, 1, 2].map((r) => (
-            <React.Fragment key={r}>{box(
-              <div className="flex items-center justify-between">
-                <div className="w-2/3 space-y-1.5">{bar("70%")}{bar("40%")}</div>
-                <span className={`h-2.5 w-2.5 rounded-full ${r === 0 ? "bg-go-dot" : r === 1 ? "bg-amber" : "bg-line-strong"}`} />
-              </div>
-            )}</React.Fragment>
-          ))}
-        </div>
-      );
-    case "report":
-      return box(
-        <div className="flex items-center gap-4">
-          <svg viewBox="0 0 36 36" className="h-16 w-16 -rotate-90" aria-hidden="true">
-            <circle cx="18" cy="18" r="14" fill="none" stroke="#E7ECFF" strokeWidth="6" />
-            <circle cx="18" cy="18" r="14" fill="none" stroke="#2E5BFF" strokeWidth="6" strokeDasharray="60 88" />
-          </svg>
-          <div className="flex-1 space-y-1.5">{bar("80%", "bg-ink/70")}{bar("60%")}{bar("70%")}</div>
-        </div>
-      );
-    default:
-      return (
-        <div className="grid h-full grid-cols-4 gap-2">
-          {Array.from({ length: 8 }, (_, i) => (
-            <span key={i} className={`rounded-lg border-2 border-dashed ${i === 5 ? "border-blue bg-blue-soft" : "border-line-strong"}`} />
-          ))}
-        </div>
-      );
-  }
-}
-
-/** Workflow gallery, one card per step of the accounting workflow, plus "your workflow". */
-export function WorkflowGallery() {
-  const cards = [...workflow, { key: "yours", title: "Your workflow", does: "Something else eats your team's week? We map it in the first weeks and build that instead." }];
+export function BookButton({ className = "" }: { className?: string }) {
   return (
-    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {cards.map((c, i) => (
-        <li key={c.key} className="group flex flex-col overflow-hidden rounded-card border border-white/80 bg-white/70 shadow-float transition duration-150 hover:-translate-y-0.5 hover:shadow-lift">
-          <div className="h-44 bg-panel p-5">
-            <MiniScene kind={c.key} />
-          </div>
-          <div className="flex flex-1 flex-col p-5">
-            <div className="flex items-start justify-between gap-3">
-              <h3 className="text-[18px] font-semibold text-ink" style={{ letterSpacing: "-0.03em" }}>{c.title}</h3>
-              <span className="chip shrink-0 uppercase">{c.key === "yours" ? "Custom" : `Step ${String(i + 1).padStart(2, "0")}`}</span>
-            </div>
-            <p className="mt-2 flex-1 text-[15px] text-slate">{c.does}</p>
-            <div className="mt-5 flex items-center justify-between border-t border-line/70 pt-4">
-              <span className="mono">90 days</span>
-              <Link href="/implementation-studio" className="inline-flex items-center gap-1 text-[14px] font-semibold text-blue">
-                Build this <ArrowRight />
-              </Link>
-            </div>
-          </div>
-        </li>
-      ))}
-    </ul>
+    <a href="#book" className={`btn ${className}`}>
+      {CTA}
+    </a>
   );
 }
 
-/** The kinds of software the audit covers, as a grid of tiles. Some are flagged, as in a real audit. */
-export function ToolGrid() {
-  const flagged = new Set(["Es", "Ai", "Cp"]);
+export function Hero({ page }: { page: LandingContent }) {
   return (
-    <div className="rounded-card border border-white/80 bg-white/70 p-5 shadow-float">
-      <div className="flex items-center justify-between font-mono text-[11px] text-slate">
-        <span className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-go-dot" /> audit: in progress</span>
-        <span>example</span>
+    <section className="page grid gap-10 pb-14 pt-8 md:pt-14 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-14 lg:pb-20">
+      <div>
+        <p className="text-[15px] font-semibold text-blue">{page.eyebrow}</p>
+        <h1 className="h1 mt-4">{page.headline}</h1>
+        <p className="lead mt-5 max-w-[56ch]">{page.sub}</p>
+        <BookButton className="mt-7 w-full sm:w-auto" />
+        <p className="mt-5 text-[16px] font-medium">{page.trust}</p>
       </div>
-      <ul className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-        {toolKinds.map(([code, name]) => {
-          const f = flagged.has(code);
-          return (
-            <li key={code} className="relative rounded-xl border border-line/70 bg-white p-3">
-              <span className={`flex h-8 w-8 items-center justify-center rounded-lg font-mono text-[12px] ${f ? "bg-cut-soft text-cut" : "bg-panel text-ink"}`}>{code}</span>
-              <p className="mt-3 text-[13px] font-semibold leading-tight text-ink">{name}</p>
-              <p className={`mt-0.5 font-mono text-[10px] ${f ? "text-cut" : "text-slate"}`}>{f ? "overlap" : "checked"}</p>
-              {f ? <span className="absolute right-3 top-3 h-1.5 w-1.5 rounded-full bg-cut" aria-hidden="true" /> : null}
-            </li>
-          );
-        })}
-      </ul>
-    </div>
+      <Photo slot={page.hero} sizes="(min-width: 1024px) 520px, 100vw" priority />
+    </section>
   );
 }
 
-/** Three price cards. The middle one is the build, on blue. */
-export function PricingCards({ region }: { region: Region }) {
-  const p = pricing[region];
-  const run = p.find((l) => l.id === "studio-run")!;
-  const cards = [
-    {
-      name: "AI Spend Audit",
-      for: "Find out what your stack really costs.",
-      price: priceLabel(region, "spend-audit"),
-      per: "one-off",
-      cta: "Book a spend audit",
-      points: ["Every tool, seat and AI subscription listed", "Overlaps and unused seats marked", "A plan for the cheaper stack"],
-      featured: false,
-    },
-    {
-      name: "AI Implementation Studio",
-      for: "One workflow, built in 90 days.",
-      price: priceLabel(region, "studio-build"),
-      per: "per workflow",
-      cta: "Start a workflow",
-      points: ["Workflow chosen with you", "AI reads and drafts, your team approves", "Every step logged", `Running it after launch: ${run.label} a month`],
-      featured: true,
-    },
-    {
-      name: "Monthly stack report",
-      for: "Keep the stack small.",
-      price: priceLabel(region, "stack-report"),
-      per: pricing[region].find((l) => l.id === "stack-report")?.label ? "per month" : "quoted after the audit",
-      cta: "Ask about the report",
-      points: ["What you run", "What it costs", "What to remove"],
-      featured: false,
-    },
+/** Set out like a statement of account: what you pay, when, and what it adds up to. */
+export function Offer() {
+  const lines = [
+    ["Audit", `Paid and cleared by ${o.deadline}. Delivered in ${o.auditDelivery}, in weekly batches.`, o.audit],
+    ["Your first workflow", `The audit fee is credited in full. You pay the balance when the workflow starts.`, o.balance],
   ];
   return (
-    <div className="grid gap-5 lg:grid-cols-3 lg:items-stretch">
-      {cards.map((c) => (
-        <div
-          key={c.name}
-          className={`relative flex flex-col rounded-card p-7 ${c.featured ? "bg-blue text-white shadow-blue lg:-my-4 lg:py-11" : "border border-white/80 bg-white/80 shadow-float"}`}
-        >
-          {c.featured ? (
-            <span className="absolute right-5 top-5 rounded-md bg-go-dot px-2 py-0.5 font-mono text-[10px] uppercase text-ink">90 days</span>
-          ) : null}
-          <h3 className="text-[20px] font-semibold" style={{ letterSpacing: "-0.03em" }}>{c.name}</h3>
-          <p className={`mt-1 text-[15px] ${c.featured ? "text-white/80" : "text-slate"}`}>{c.for}</p>
-          <p className="mt-6 flex flex-wrap items-baseline gap-x-2">
-            <span className="text-[40px] font-semibold leading-none" style={{ letterSpacing: "-0.05em" }}>
-              <WithTodos text={c.price} />
-            </span>
-            <span className={`text-[13px] ${c.featured ? "text-white/70" : "text-slate"}`}>{c.per}</span>
+    <section id="offer" className="on-dark bg-ink text-white">
+      <div className="page section grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+        <div>
+          <h2 className="h2">The founder offer: {o.slots} slots</h2>
+          <p className="mt-5 max-w-[46ch] text-[18px] text-white/80">
+            An audit of your software, AI tools and manual work, then one job from it fixed for you.
           </p>
-          <Link
-            href="/contact"
-            className={`btn mt-6 justify-between !px-5 ${c.featured ? "bg-white text-ink hover:bg-mist" : "border border-line bg-white text-ink hover:border-line-strong"}`}
-          >
-            {c.cta}
-            <span className={`btn-icon ${c.featured ? "!bg-blue text-white" : "!bg-panel"}`}>
-              <ArrowRight className="h-3 w-3" />
-            </span>
-          </Link>
-          <div className={`my-6 h-px ${c.featured ? "bg-white/20" : "bg-line/70"}`} />
-          <ul className={`space-y-2.5 text-[14px] ${c.featured ? "[&_.tick]:bg-white/20 [&_.tick]:text-white" : ""}`}>
-            {c.points.map((pt) => (
-              <li key={pt} className="flex gap-3">
-                <span className="tick" aria-hidden="true">
-                  <svg viewBox="0 0 12 12" className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth="2"><path d="M2.5 6.2l2.3 2.3L9.5 3.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                </span>
-                {pt}
-              </li>
-            ))}
-          </ul>
+          <p className="mt-5 max-w-[46ch] text-[18px] text-white/80">
+            After {o.deadline}, or once the {o.slots} slots are gone, the audit is {o.standardAudit}.
+          </p>
         </div>
-      ))}
-    </div>
+        <div className="rounded-md bg-white p-6 text-ink md:p-8">
+          <dl>
+            {lines.map(([name, detail, price]) => (
+              <div key={name} className="flex items-start justify-between gap-6 border-b border-line py-5 first:pt-0">
+                <dt>
+                  <span className="h3 block">{name}</span>
+                  <span className="mt-1 block text-[16px] text-slate">{detail}</span>
+                </dt>
+                <dd className="text-[22px] font-semibold tabular-nums">{price}</dd>
+              </div>
+            ))}
+            <div className="flex items-baseline justify-between gap-6 pt-5">
+              <dt className="h3">Total, audit and first workflow</dt>
+              <dd className="text-[34px] font-semibold tabular-nums" style={{ letterSpacing: "-0.03em" }}>{o.total}</dd>
+            </div>
+          </dl>
+          <p className="mt-6 border-t border-line pt-5 text-[16px] text-slate">
+            One workflow means one named job from the audit, built for the tools you already use, with a person approving
+            money and customer-facing steps. Work beyond that job is quoted separately.
+          </p>
+        </div>
+      </div>
+    </section>
   );
 }
 
-export { Ticks };
+export function WhoItIsFor() {
+  return (
+    <section className="page section">
+      <h2 className="h2">Who it is for</h2>
+      <div className="mt-10 grid gap-6 md:grid-cols-2">
+        {[
+          { page: constructionRecruitment, name: "Construction recruitment agencies", text: "Documents, availability, CVs and timesheets handled by hand, and job boards paid for twice." },
+          { page: accountants, name: "Accounting and bookkeeping firms", text: "Tools that overlap, client records chased by email, and the same data copied between systems." },
+        ].map(({ page, name, text }) => (
+          <Link key={page.path} href={page.path} className="group block rounded-md border border-line-strong p-6 transition-colors hover:border-blue md:p-8">
+            <h3 className="h3 text-blue underline underline-offset-4 group-hover:text-blue-deep">{name}</h3>
+            <p className="mt-3 text-slate">{text}</p>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function Pains({ page }: { page: LandingContent }) {
+  if (!page.pains) return null;
+  return (
+    <section className="bg-panel">
+      <div className="page section grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+        <h2 className="h2">{page.pains.heading}</h2>
+        <ul>
+          {page.pains.items.map((item) => (
+            <li key={item} className="border-b border-line-strong/50 py-4 text-[19px] font-medium leading-snug first:pt-0 last:border-0 md:text-[21px]">
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+export function Fixes({ page }: { page: LandingContent }) {
+  if (!page.fixes) return null;
+  return (
+    <section className="page section">
+      <h2 className="h2">{page.fixes.heading}</h2>
+      <p className="lead mt-4 max-w-[56ch]">{page.fixes.lead}</p>
+      <dl className="mt-10 grid gap-x-14 gap-y-8 md:grid-cols-2">
+        {page.fixes.items.map((f) => (
+          <div key={f.name} className="border-t-2 border-ink pt-4">
+            <dt className="h3">{f.name}</dt>
+            <dd className="mt-2 text-slate">{f.does}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+export function HowItWorks({ page }: { page: LandingContent }) {
+  const steps = [
+    ["Audit", page.january],
+    ["First fix built", `You pick one named job from the audit. We build it for the tools you already use, in slot order, running into ${o.workflowsUntil}.`],
+    ["Human approval", page.approval],
+  ];
+  return (
+    <section className="page section">
+      <h2 className="h2">How it works</h2>
+      <ol className="mt-10 grid gap-8 md:grid-cols-3">
+        {steps.map(([name, text], i) => (
+          <li key={name}>
+            <span className="text-[17px] font-semibold text-blue">Step {i + 1}</span>
+            <h3 className="h3 mt-1">{name}</h3>
+            <p className="mt-2 text-slate">{text}</p>
+          </li>
+        ))}
+      </ol>
+      <Photo slot={page.work} sizes="(min-width: 1160px) 1096px, 100vw" className="mt-12" />
+    </section>
+  );
+}
+
+export function WontDo({ page }: { page: LandingContent }) {
+  return (
+    <section className="bg-panel">
+      <div className="page section grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+        <h2 className="h2">What Astonto will not do</h2>
+        <ul className="space-y-4">
+          {page.wont.map((item) => (
+            <li key={item} className="flex gap-4 text-[18px] leading-snug">
+              <svg viewBox="0 0 16 16" className="mt-1 h-4 w-4 shrink-0 text-cut" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+                <path d="M3 3l10 10M13 3L3 13" />
+              </svg>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/** Native disclosure: works by keyboard and without JavaScript. */
+export function Faq({ page }: { page: LandingContent }) {
+  return (
+    <section id="faq" className="page section grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+      <h2 className="h2">Questions</h2>
+      <div className="border-t border-line-strong/50">
+        {faqsFor(page).map((f) => (
+          <details key={f.question} className="group border-b border-line-strong/50">
+            <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-6 py-4 text-[18px] font-semibold [&::-webkit-details-marker]:hidden">
+              <h3>{f.question}</h3>
+              <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-blue transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M3 6l5 5 5-5" />
+              </svg>
+            </summary>
+            <p className="max-w-[62ch] pb-6 text-slate">{f.answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function Book({ page }: { page: LandingContent }) {
+  return (
+    <section id="book" className="border-t border-line bg-panel">
+      <div className="page section grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+        <div>
+          <h2 className="h2">{CTA}</h2>
+          <ul className="mt-6 space-y-2 text-[18px]">
+            <li>15 minutes, no pitch deck.</li>
+            <li>No obligation.</li>
+            <li>Your slot is held only once Victor confirms it.</li>
+          </ul>
+        </div>
+        <BookingForm page={page.path} niche={page.niche} example={page.jobExample} />
+      </div>
+    </section>
+  );
+}

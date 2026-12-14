@@ -1,108 +1,44 @@
-import type { Metadata } from "next";
 import { siteConfig } from "@config/site";
+import { pageMeta } from "@lib/page-meta";
 
-export const metadata: Metadata = {
-  title: "Privacy Notice",
-  description: "ASTONTO Privacy Notice describing data processing, UK/EU GDPR compliance, Netlify Form data handling, and data subject rights.",
-  alternates: {
-    canonical: "/privacy",
-  },
-  openGraph: {
-    title: "Privacy Notice",
-    description: "ASTONTO Privacy Notice describing data processing, UK/EU GDPR compliance, Netlify Form data handling, and data subject rights.",
-    url: "/privacy",
-    siteName: "ASTONTO",
-    locale: "en_GB",
-    type: "website",
-  },
-  twitter: {
-    card: "summary",
-    title: "Privacy Notice",
-    description: "ASTONTO Privacy Notice describing data processing, UK/EU GDPR compliance, Netlify Form data handling, and data subject rights.",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+export const metadata = pageMeta({
+  title: "Privacy notice | Astonto",
+  description: "What Astonto Ltd collects when you ask for a call, why, who processes it, and your rights.",
+  path: "/privacy",
+});
+
+const mail = <a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a>;
 
 export default function PrivacyPage() {
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 space-y-8">
-      <div className="space-y-4 border-b border-line pb-6">
-        <h1 className="text-3xl sm:text-4xl font-semibold text-navy">Privacy Notice</h1>
-        <p className="text-xs font-mono text-muted">Last updated: August 2026</p>
-      </div>
+    <div className="page section">
+      <h1 className="h1">Privacy notice</h1>
+      <div className="prose-page mt-8">
+        <p className="text-slate">Last updated: December 2026</p>
+        <h2>Who is responsible</h2>
+        <p>{siteConfig.legalName}, registered in {siteConfig.registeredIn}, company number {siteConfig.companyNumber}. Address: {siteConfig.address.fullAddress}. Questions about your data: {mail} or {siteConfig.contact.telephone}.</p>
 
-      <div className="space-y-8 text-sm sm:text-base text-ink leading-relaxed">
-        <section className="space-y-3">
-          <h2 className="text-xl font-bold text-navy">1. Data Controller</h2>
-          <p>
-            {siteConfig.legalName} (trading as <strong>{siteConfig.name}</strong>), registered in England and Wales.
-          </p>
-          <p>
-            <strong>Registered Address:</strong> {siteConfig.address.fullAddress}
-          </p>
-          <p>
-            <strong>Data Enquiries:</strong> {siteConfig.contact.notificationEmail} | {siteConfig.contact.telephone}
-          </p>
-        </section>
+        <h2>What we collect</h2>
+        <p>Only what you send in the booking form or tell us directly:</p>
+        <ul>
+          <li>Your name and your firm</li>
+          <li>An email address or a phone number</li>
+          <li>The type of firm, and the manual job you describe</li>
+          <li>The page you sent the form from, the first page you visited, the site that linked to us, and any campaign tags in that link</li>
+        </ul>
+        <p>Please do not put bank details, passwords or other people&apos;s personal information in the form.</p>
 
-        <section className="space-y-3">
-          <h2 className="text-xl font-bold text-navy">2. Personal Data We Collect</h2>
-          <p>
-            We collect personal information that you voluntarily provide when submitting an enquiry through our website forms or contacting us directly:
-          </p>
-          <ul className="list-disc list-inside space-y-2 pl-2 text-ink-soft">
-            <li>Full Name</li>
-            <li>Work Email Address</li>
-            <li>Company Name &amp; Website URL</li>
-            <li>Job Title (Optional)</li>
-            <li>Country / Target Market</li>
-            <li>Telephone Number (Optional)</li>
-            <li>Enquiry details and primary service of interest</li>
-            <li>Campaign attribution data (UTM parameters, landing URL, referrer)</li>
-          </ul>
-        </section>
+        <h2>Why, and on what basis</h2>
+        <p>To reply to you, arrange the call and provide any service you ask for, and to know which of our messages led to an enquiry. Our legal basis under UK GDPR is legitimate interests.</p>
 
-        <section className="space-y-3">
-          <h2 className="text-xl font-bold text-navy">3. Purpose and Legal Basis for Processing</h2>
-          <p>
-            We process your personal data under the following legal bases pursuant to UK GDPR and EU GDPR Article 6:
-          </p>
-          <ul className="list-disc list-inside space-y-2 pl-2 text-ink-soft">
-            <li><strong>Legitimate Interests:</strong> To respond to commercial enquiries and to arrange and provide the calls and services requested by your organisation.</li>
-            <li><strong>Consent:</strong> Where you explicitly consent to communications or specific data processing routes.</li>
-          </ul>
-        </section>
+        <h2>Who processes it</h2>
+        <p>Netlify hosts this website and stores form submissions for us.</p>
 
-        <section className="space-y-3">
-          <h2 className="text-xl font-bold text-navy">4. Third-Party Processors &amp; Infrastructure</h2>
-          <p>
-            We process data using secure, reputable third-party infrastructure providers:
-          </p>
-          <ul className="list-disc list-inside space-y-2 pl-2 text-ink-soft">
-            <li><strong>Netlify Inc.:</strong> Web hosting and Netlify Forms processing. Form data is transmitted securely via TLS encryption.</li>
-            <li><strong>Supabase Inc.:</strong> Cloud database storage for authorized content management.</li>
-          </ul>
-        </section>
+        <h2>How long we keep it</h2>
+        <p>Only as long as we need it for your enquiry or our work with you. After that we archive it securely or erase it.</p>
 
-        <section className="space-y-3">
-          <h2 className="text-xl font-bold text-navy">5. Data Retention</h2>
-          <p>
-            Commercial enquiry data is retained only for as long as necessary to fulfill the commercial request or business relationship, after which it is securely archived or erased.
-          </p>
-        </section>
-
-        <section className="space-y-3">
-          <h2 className="text-xl font-bold text-navy">6. Your Data Subject Rights</h2>
-          <p>
-            Under UK GDPR and EU GDPR, you have the right to request access to, rectification of, or erasure of your personal data, as well as the right to restrict or object to processing. To exercise your rights, please email{" "}
-            <a href={`mailto:${siteConfig.contact.notificationEmail}`} className="text-cyan-deep font-semibold hover:underline">
-              {siteConfig.contact.notificationEmail}
-            </a>.
-          </p>
-        </section>
+        <h2>Your rights</h2>
+        <p>You can ask to see, correct or erase your data, and you can object to or restrict how we use it. Email {mail}. You can also complain to the Information Commissioner&apos;s Office.</p>
       </div>
     </div>
   );

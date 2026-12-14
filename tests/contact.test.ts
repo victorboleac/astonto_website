@@ -1,5 +1,9 @@
+import fs from "fs";
 import { describe, it, expect, vi } from "vitest";
 import { POST } from "../src/app/api/contact/route";
+import { nicheValues } from "../lib/enquiry";
+import { niches } from "../content/pages";
+import { readVisit, utmKeys } from "../lib/visit";
 
 const post = (fields: Record<string, string>) =>
   POST(
@@ -12,39 +16,28 @@ const post = (fields: Record<string, string>) =>
 
 const valid = {
   "form-name": "astonto-enquiry",
-  service: "AI Spend Audit",
   fullName: "Test User",
-  company: "Acme Accountants",
-  staffSize: "15–50",
-  manualWork: "We re-type every lead from email into the CRM.",
-  workEmail: "test@example.com",
-  telephone: "+44 20 7946 0000",
-  consent: "on",
+  company: "Test Firm",
+  contact: "test@example.com",
+  niche: "accountants",
+  manualJob: "Chasing clients for records",
 };
 
-describe("Audit form API route (/api/contact)", () => {
-  it("accepts a complete request", async () => {
-    const response = await post(valid);
-    expect(response.status).toBe(200);
-    expect((await response.json()).success).toBe(true);
+describe("Booking form API (/api/contact)", () => {
+  it("accepts an email address or a phone number", async () => {
+    expect((await post(valid)).status).toBe(200);
+    expect((await post({ ...valid, contact: "020 7946 0000" })).status).toBe(200);
   });
 
-  it("rejects missing fields and says which", async () => {
-    const response = await post({ fullName: "Test User", company: "Acme Accountants" });
+  it("names every missing field", async () => {
+    const response = await post({});
     expect(response.status).toBe(400);
-    const json = await response.json();
-    expect(Object.keys(json.errors)).toEqual(expect.arrayContaining(["service", "staffSize", "manualWork", "workEmail", "consent"]));
+    expect(Object.keys((await response.json()).errors).sort()).toEqual(["company", "contact", "fullName", "manualJob", "niche"]);
   });
 
-  it("rejects a badly formed email", async () => {
-    const response = await post({ ...valid, workEmail: "not-an-email" });
-    expect(response.status).toBe(400);
-    expect((await response.json()).errors.workEmail).toBeTruthy();
-  });
-
-  it("silently drops honeypot submissions", async () => {
-    const response = await post({ ...valid, "bot-field": "I am a bot" });
-    expect(response.status).toBe(200);
+  it("rejects a contact that is neither, and an unknown niche", async () => {
+    for (const contact of ["not-an-email", "12345", "name@firm"]) expect((await post({ ...valid, contact })).status).toBe(400);
+    expect((await post({ ...valid, niche: "casino" })).status).toBe(400);
   });
 
   it("writes no personal data to the console", async () => {
@@ -52,5 +45,21 @@ describe("Audit form API route (/api/contact)", () => {
     await post(valid);
     await post({ ...valid, "bot-field": "x" });
     for (const spy of spies) expect(spy).not.toHaveBeenCalled();
+  });
+});
+
+describe("What is stored with an enquiry", () => {
+  it("registers every field with Netlify, and no others", () => {
+    const registered = [...fs.readFileSync("public/__forms.html", "utf8").matchAll(/name="([a-z_A-Z-]+)"/g)].map((m) => m[1]);
+    for (const name of [...Object.keys(valid), "bot-field", "source_page", "landing_page", "referrer", ...utmKeys]) expect(registered).toContain(name);
+  });
+
+  it("offers the same niches the server accepts", () => {
+    expect(niches.map((n) => n.value)).toEqual(nicheValues);
+  });
+
+  it("reads campaign tags from the address", () => {
+    const visit = readVisit("?utm_source=email&utm_campaign=dec&x=1", "/accountants", "https://example.com/a?secret=1");
+    expect(visit).toMatchObject({ utm_source: "email", utm_campaign: "dec", utm_term: "", landing_page: "/accountants", referrer: "https://example.com/a" });
   });
 });

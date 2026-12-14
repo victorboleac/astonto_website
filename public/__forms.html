@@ -2,22 +2,27 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
   <title>Astonto form processing</title>
 </head>
 <body>
-  <!-- Hidden static form so Netlify registers the enquiry form at build time -->
+  <!-- Hidden static form so Netlify registers the booking form at build time. Keep the fields in step with BookingForm.tsx. -->
   <form name="astonto-enquiry" netlify netlify-honeypot="bot-field" hidden>
     <input type="hidden" name="form-name" value="astonto-enquiry" />
-    <input type="hidden" name="source" />
     <input type="text" name="bot-field" />
     <input type="text" name="fullName" />
     <input type="text" name="company" />
-    <input type="text" name="service" />
-    <input type="text" name="staffSize" />
-    <textarea name="manualWork"></textarea>
-    <input type="email" name="workEmail" />
-    <input type="tel" name="telephone" />
-    <input type="checkbox" name="consent" />
+    <input type="text" name="contact" />
+    <input type="text" name="niche" />
+    <input type="text" name="manualJob" />
+    <input type="hidden" name="source_page" />
+    <input type="hidden" name="landing_page" />
+    <input type="hidden" name="referrer" />
+    <input type="hidden" name="utm_source" />
+    <input type="hidden" name="utm_medium" />
+    <input type="hidden" name="utm_campaign" />
+    <input type="hidden" name="utm_content" />
+    <input type="hidden" name="utm_term" />
   </form>
 </body>
 </html>

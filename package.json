@@ -12,7 +12,7 @@
     "test": "vitest run",
     "submit-indexnow": "tsx scripts/submit-indexnow.ts",
     "indexnow:submit": "tsx scripts/submit-indexnow.ts",
-    "audit:seo": "tsx scripts/audit-seo.ts"
+    "check:site": "tsx scripts/check-site.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",

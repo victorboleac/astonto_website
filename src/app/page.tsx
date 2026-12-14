@@ -1,10 +1,9 @@
-import { HomeView, homeInfo } from "@/views/Home";
-import { FounderOfferView, founderOfferInfo } from "@/views/FounderOffer";
-import { FOUNDER_OFFER } from "@config/offer";
-import { regionMeta } from "@lib/region";
+import { home } from "@content/pages";
+import { pageMeta } from "@lib/page-meta";
+import { LandingPage } from "@/components/LandingPage";
 
-export const metadata = regionMeta("uk", FOUNDER_OFFER ? founderOfferInfo() : homeInfo("uk"));
+export const metadata = pageMeta(home);
 
 export default function Page() {
-  return FOUNDER_OFFER ? <FounderOfferView /> : <HomeView region="uk" />;
+  return <LandingPage page={home} />;
 }

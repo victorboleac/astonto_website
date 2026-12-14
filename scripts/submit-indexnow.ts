@@ -5,18 +5,9 @@ const KEY = "dc8fd8bb334f4634b011991fbe8db121";
 const isDryRun = process.argv.includes("--dry-run");
 
 import { retired } from "../next.config.mjs";
+import { publishedPaths } from "../src/app/sitemap";
 
-const staticPaths = [
-  "",
-  "/stack-shrinker",
-  "/implementation-studio",
-  "/pricing",
-  "/contact",
-  "/privacy",
-  "/cookies",
-  "/terms",
-  "/accessibility",
-];
+const staticPaths = publishedPaths.map((p) => p.path);
 
 // Retired URLs are submitted too, so search engines re-crawl them and pick up the 301s.
 const retiredPaths = Object.keys(retired).filter((p) => !p.startsWith("/admin") && !p.includes(":"));

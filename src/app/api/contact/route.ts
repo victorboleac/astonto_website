@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { parseEnquiry } from "@lib/enquiry";
 
 /**
- * Server-side validation for the audit and contact forms.
+ * Server-side validation for the booking form.
  * The enquiry itself is stored by Netlify Forms. Nothing personal is written to the logs here.
  */
 export async function POST(request: Request) {
