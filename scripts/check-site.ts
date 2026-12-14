@@ -4,6 +4,7 @@
  */
 import { retired } from "../next.config.mjs";
 import { publishedPaths } from "../src/app/sitemap";
+import { landingPages } from "../content/pages";
 
 const base = (process.argv[2] || "http://localhost:3000").replace(/\/$/, "");
 const banned = [/stack shrinker/i, /ai spend audit/i, /testimonial/i, /clients include/i, /guaranteed/i, /trusted by/i, /implementation studio/i, /ai search visibility/i, /\bpulse\b/i, /answer ?signal/i, /softgenix/i, /groportune/i];
@@ -44,6 +45,9 @@ async function main() {
     titles.set(title, path);
     const canonical = raw.match(/rel="canonical" href="([^"]*)"/)?.[1];
     if (canonical?.replace(/^https:\/\/astonto\.com/, "").replace(/^$/, "/") !== path) problems.push(`${path}: canonical is ${canonical}`);
+    const share = raw.match(/property="og:image" content="([^"?]*)/)?.[1];
+    if (!share) problems.push(`${path}: no share image`);
+    if (landingPages.some((p) => p.path === path && p.niche) && !share?.includes(path)) problems.push(`${path}: shares another page's image`);
     if (!/name="description" content="[^"]{30,}/.test(raw)) problems.push(`${path}: no description`);
     const description = raw.match(/name="description" content="([^"]*)"/)?.[1] || "";
     if (title.length > 60) problems.push(`${path}: title is ${title.length} characters, search results cut it at about 60`);

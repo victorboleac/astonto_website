@@ -63,7 +63,7 @@ export function BookingForm({ page, niche, example }: { page: string; niche: Nic
     ) : null;
 
   return (
-    <form name={FORM_NAME} method="POST" action="/__forms.html" onSubmit={onSubmit} noValidate className="space-y-6" aria-label={CTA}>
+    <form name={FORM_NAME} method="POST" action="/__forms.html" onSubmit={onSubmit} noValidate className="space-y-5" aria-label={CTA}>
       <input type="hidden" name="form-name" value={FORM_NAME} />
       <input type="hidden" name="source_page" value={page} />
       <p className="hidden" aria-hidden="true">
@@ -73,7 +73,7 @@ export function BookingForm({ page, niche, example }: { page: string; niche: Nic
         </label>
       </p>
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="fullName" className="label">Name</label>
           <input id="fullName" name="fullName" type="text" autoComplete="name" required maxLength={120} className="field" {...invalid("fullName")} />

@@ -14,7 +14,7 @@ const links = [
 export function Footer() {
   return (
     <footer className="border-t border-line">
-      <div className="page grid gap-10 py-12 md:grid-cols-2">
+      <div className="page grid gap-6 py-10 md:grid-cols-2">
         <div>
           <Logo />
           <address className="mt-4 space-y-1 text-[16px] not-italic text-slate">
@@ -27,7 +27,7 @@ export function Footer() {
           </address>
         </div>
         <nav aria-label="Footer">
-          <ul className="grid gap-x-8 text-[16px] sm:grid-cols-2">
+          <ul className="grid grid-cols-2 gap-x-6 text-[16px]">
             {links.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="inline-flex min-h-[44px] items-center hover:underline">{l.label}</Link>

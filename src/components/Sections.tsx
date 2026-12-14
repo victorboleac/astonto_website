@@ -15,13 +15,16 @@ export function BookButton({ className = "" }: { className?: string }) {
 
 export function Hero({ page }: { page: LandingContent }) {
   return (
-    <section className="page grid gap-10 pb-14 pt-8 md:pt-14 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-14 lg:pb-20">
+    <section className="page grid gap-8 pb-12 pt-8 md:pt-14 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-14 lg:pb-20">
       <div>
         <p className="text-[15px] font-semibold text-blue">{page.eyebrow}</p>
         <h1 className="h1 mt-4">{page.headline}</h1>
         <p className="lead mt-5 max-w-[56ch]">{page.sub}</p>
         <BookButton className="mt-7 w-full sm:w-auto" />
-        <p className="mt-5 text-[16px] font-medium">{page.trust}</p>
+        <p className="mt-5 text-[16px] font-semibold">
+          {o.audit} founder audit. {o.slots} slots, until <span className="whitespace-nowrap">{o.deadline}</span>.
+        </p>
+        <p className="mt-1 text-[16px] text-slate">{page.trust}</p>
       </div>
       <Photo slot={page.hero} sizes="(min-width: 1024px) 520px, 100vw" priority />
     </section>
@@ -36,12 +39,9 @@ export function Offer() {
   ];
   return (
     <section id="offer" className="on-dark bg-ink text-white">
-      <div className="page section grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+      <div className="page section grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
         <div>
-          <h2 className="h2">The founder offer: {o.slots} slots</h2>
-          <p className="mt-5 max-w-[46ch] text-[18px] text-white/80">
-            An audit of your software, AI tools and manual work, then one job from it fixed for you.
-          </p>
+          <h2 className="h2">Founder offer: {o.audit} audit, {o.slots} slots</h2>
           <p className="mt-5 max-w-[46ch] text-[18px] text-white/80">
             After {o.deadline}, or once the {o.slots} slots are gone, the audit is {o.standardAudit}.
           </p>
@@ -103,7 +103,7 @@ export function Pains({ page }: { page: LandingContent }) {
         </div>
         <ul>
           {page.pains.items.map((item) => (
-            <li key={item} className="border-b border-line-strong/50 py-4 text-[19px] font-medium leading-snug first:pt-0 last:border-0 md:text-[21px]">
+            <li key={item} className="border-b border-line-strong/50 py-3 text-[18px] font-medium leading-snug first:pt-0 last:border-0 md:text-[21px]">
               {item}
             </li>
           ))}
@@ -119,15 +119,15 @@ export function Fixes({ page }: { page: LandingContent }) {
     <section className="page section">
       <h2 className="h2">{page.fixes.heading}</h2>
       <p className="lead mt-4 max-w-[56ch]">{page.fixes.lead}</p>
-      <dl className="mt-10 grid gap-x-14 gap-y-8 md:grid-cols-2">
+      <ul className="mt-8 grid gap-x-14 gap-y-6 md:mt-10 md:gap-y-8 md:grid-cols-2">
         {page.fixes.items.map((f) => (
-          <div key={f.name} className="border-t-2 border-ink pt-4">
-            <dt className="h3">{f.name}</dt>
-            <dd className="mt-2 text-slate">{f.does}</dd>
-          </div>
+          <li key={f.name} className="border-t-2 border-ink pt-4">
+            <h3 className="h3">{f.name}</h3>
+            <p className="mt-1 text-slate md:mt-2">{f.does}</p>
+          </li>
         ))}
-      </dl>
-      <BookButton className="mt-10 w-full sm:w-auto" />
+      </ul>
+      <BookButton className="mt-8 md:mt-10 w-full sm:w-auto" />
     </section>
   );
 }
@@ -139,10 +139,10 @@ export function HowItWorks({ page }: { page: LandingContent }) {
     ["Human approval", page.approval],
   ];
   return (
-    <section className="page section">
-      <h2 className="h2">How it works</h2>
+    <section className={`page section ${page.niche ? "!pt-0" : ""}`}>
+      <h2 className="h2">How the audit and first fix work</h2>
       <p className="lead mt-4 max-w-[56ch]">It starts with a 15-minute call about the manual job that hurts most. Then there are three steps.</p>
-      <ol className="mt-10 grid gap-8 md:grid-cols-3">
+      <ol className="mt-8 grid gap-6 md:mt-10 md:gap-8 md:grid-cols-3">
         {steps.map(([name, text], i) => (
           <li key={name}>
             <span className="text-[17px] font-semibold text-blue">Step {i + 1}</span>
@@ -151,7 +151,7 @@ export function HowItWorks({ page }: { page: LandingContent }) {
           </li>
         ))}
       </ol>
-      <Photo slot={page.work} sizes="(min-width: 1160px) 1096px, 100vw" className="mt-12" />
+      <Photo slot={page.work} sizes="(min-width: 1160px) 1096px, 100vw" className={`mt-8 md:mt-12 ${page.niche ? "hidden md:block" : ""}`} />
       {page.niche ? null : <BookButton className="mt-10 w-full sm:w-auto" />}
     </section>
   );
@@ -181,11 +181,11 @@ export function WontDo({ page }: { page: LandingContent }) {
 export function Faq({ page }: { page: LandingContent }) {
   return (
     <section id="faq" className="page section grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-      <h2 className="h2">Straight answers</h2>
+      <h2 className="h2">Questions about the {o.audit} audit</h2>
       <div className="border-t border-line-strong/50">
         {faqsFor(page).map((f) => (
           <details key={f.question} className="group border-b border-line-strong/50">
-            <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-6 py-4 text-[18px] font-semibold [&::-webkit-details-marker]:hidden">
+            <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-6 py-3 text-[18px] font-semibold [&::-webkit-details-marker]:hidden">
               <h3>{f.question}</h3>
               <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-blue transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M3 6l5 5 5-5" />
@@ -207,8 +207,7 @@ export function Book({ page }: { page: LandingContent }) {
           <h2 className="h2">{CTA}</h2>
           <ul className="mt-6 space-y-2 text-[18px]">
             <li>We talk about the manual job you name in the form.</li>
-            <li>15 minutes, no pitch deck.</li>
-            <li>No obligation.</li>
+            <li>15 minutes, no pitch deck, no obligation.</li>
             <li>Your slot is held only once Victor confirms it.</li>
           </ul>
         </div>

@@ -40,8 +40,7 @@ export interface LandingContent {
 const wontEverywhere = [
   "Sell you a chatbot or an AI receptionist.",
   "Let AI run your operations. Fixed rules do the work, the same way every time. AI reads messy input and drafts.",
-  "Let the system guess. If it does not understand something, it asks.",
-  "Do anything off the record. Every action is logged.",
+  "Guess, or act off the record. If the system does not understand something, it asks. Every action is logged.",
 ];
 
 export const home: LandingContent = {
@@ -74,7 +73,7 @@ export const constructionRecruitment: LandingContent = {
   hero: images.constructionHero,
   work: images.constructionWork,
   pains: {
-    heading: "Where the hours and the money go",
+    heading: "Where recruitment agencies lose hours and money",
       lead: "You hired consultants to build relationships and place people. Copying, chasing and re-typing is not a good use of them.",
     items: [
       "CSCS and right-to-work documents chased by hand",
@@ -85,8 +84,8 @@ export const constructionRecruitment: LandingContent = {
     ],
   },
   fixes: {
-    heading: "What the first fix could be",
-    lead: "The audit names the job that costs you most. These are the kind of jobs we mean.",
+    heading: "First fixes for recruitment agencies",
+    lead: "The audit names the job that costs you most. It could be one of these.",
     items: [
       { name: "Compliance-document chasing", does: "See who is missing a CSCS card or right-to-work document, with the reminder drafted and ready to approve." },
       { name: "Availability checks", does: "Draft the message asking who is free, for a person to approve, then put the replies in one list." },
@@ -98,7 +97,6 @@ export const constructionRecruitment: LandingContent = {
   wont: [
     "Rank or reject candidates. Your consultants make those decisions.",
     "Promise placements, fill rates or a supply of candidates.",
-    "Message a candidate or a client without a person approving it.",
     ...wontEverywhere,
   ],
   tools: "The CRM, job boards, spreadsheets and invoicing you already use. The workflow is built around them. Tell us what you run on the call and we will say if something cannot be connected.",
@@ -118,7 +116,7 @@ export const accountants: LandingContent = {
   hero: images.accountantsHero,
   work: images.accountantsWork,
   pains: {
-    heading: "Where the hours and the money go",
+    heading: "Where accounting firms lose hours and money",
       lead: "You hired people to look after clients and their numbers. Copying and chasing is not a good use of them.",
     items: [
       "Practice, payroll, signing and onboarding tools that overlap",
@@ -128,8 +126,8 @@ export const accountants: LandingContent = {
     ],
   },
   fixes: {
-    heading: "What the first fix could be",
-    lead: "The audit names the job that costs you most. These are the kind of jobs we mean.",
+    heading: "First fixes for accounting firms",
+    lead: "The audit names the job that costs you most. It could be one of these.",
     items: [
       { name: "Client onboarding chasing", does: "See what each new client still owes you, with the reminder drafted and ready to approve." },
       { name: "Document collection", does: "Draft the request for records, for a person to approve, then track what has arrived and what has not." },
@@ -138,7 +136,7 @@ export const accountants: LandingContent = {
     ],
   },
   approval: "A person at your firm approves every client message and anything that touches money.",
-  wont: ["Message a client or move money without a person approving it.", ...wontEverywhere],
+  wont: wontEverywhere,
   tools: "The practice, payroll, signing and onboarding tools you already use. The workflow is built around them. Tell us what you run on the call and we will say if something cannot be connected.",
   january: `We know what January is like for you. The audit is our work, not yours. We need one short intake call from your firm, then audits are delivered in ${o.auditDelivery} in weekly batches.`,
   jobExample: "For example: chasing clients for records",
