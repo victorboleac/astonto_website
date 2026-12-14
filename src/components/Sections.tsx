@@ -42,8 +42,8 @@ export function Hero({ page }: { page: LandingContent }) {
 /** Set out like a statement of account: what you pay, when, and what it adds up to. */
 export function Offer() {
   const lines = [
-    ["Audit", `Paid and cleared by ${o.deadline}. Delivered in ${o.auditDelivery}, in weekly batches.`, o.audit],
-    ["Your first workflow", `The audit fee is credited in full. You pay the balance when the workflow starts.`, o.balance],
+    ["Audit", `Paid and cleared by ${o.deadline}. Delivered in ${o.delivery}, in weekly batches.`, o.audit],
+    ["Your first workflow", `The audit fee is credited in full. You pay the balance when the workflow starts. Delivered in ${o.delivery}, in the order slots are booked.`, o.balance],
   ];
   return (
     <section id="offer" className="on-dark bg-ink text-white">
@@ -246,8 +246,8 @@ export function HowItWorks({ page }: { page: LandingContent }) {
   const steps = [
     ["Now", CTA, "You tell us the manual job that hurts most, and what tools you use. We tell you if it sounds like something we can fix."],
     [`By ${o.deadline}`, "Take a slot", `Victor confirms your slot. It is held at the founder price when your ${o.audit} is paid and cleared by the deadline.`],
-    [o.auditDelivery, "Audit", page.january],
-    [`Into ${o.workflowsUntil}`, "First fix built", `You pick one named job from the audit. The ${o.balance} balance is due when the workflow starts. We build it for the tools you already use, in slot order.`],
+    [o.delivery, "Audit", page.january],
+    [o.delivery, "First fix built", `You pick one named job from the audit. The ${o.balance} balance is due when the workflow starts. We build it for the tools you already use and deliver it in ${o.delivery}, in the order slots are booked.`],
     ["Once it runs", "Human approval", `${page.approval} Every action is logged, so you can see what was done and who approved it.`],
   ];
   return (

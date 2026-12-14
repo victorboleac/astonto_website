@@ -11,8 +11,8 @@ export const offer = {
   deadline: "31 December 2026",
   /** ISO date, for structured data. */
   deadlineISO: "2026-12-31",
-  auditDelivery: "January 2027",
-  workflowsUntil: "February 2027",
+  /** Both the audit and the first workflow, in the order slots are booked. */
+  delivery: "January 2027",
 };
 
 /** The only call to action on the site. */

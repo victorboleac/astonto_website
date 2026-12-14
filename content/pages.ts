@@ -119,7 +119,7 @@ export const home: LandingContent = {
   approval: "Someone on your team approves anything that touches money or a customer before it happens.",
   wont: ["Move money or message a customer without a person approving it.", ...wontEverywhere],
   tools: "The ones you already use, such as your inbox, spreadsheets, CRM and accounts software. The workflow is built around them. Tell us what you run on the call and we will say if something cannot be connected.",
-  january: `The audit is our work, not yours. We need one short intake call from you, then audits are delivered in ${o.auditDelivery} in weekly batches.`,
+  january: `The audit is our work, not yours. We need one short intake call from you, then audits are delivered in ${o.delivery} in weekly batches, in the order slots are booked.`,
   jobExample: "For example: copying orders from email into our system",
 };
 
@@ -160,7 +160,7 @@ export const constructionRecruitment: LandingContent = {
           ["You", "Do the card check and the right-to-work check yourself. The system does not decide who can work."],
           ["System", "Files the copy with the date of your check, and sets the next reminder."],
         ],
-        draft: "Hi Dan, your CSCS card runs out on 12 February. Please send a photo of the new one, front and back, before then.",
+        draft: "Hi Dan, your CSCS card runs out on 12 March. Please send a photo of the new one, front and back, before then.",
       },
       {
         name: "Availability checks",
@@ -172,7 +172,7 @@ export const constructionRecruitment: LandingContent = {
           ["AI", "Reads the replies, such as \"yes but not till Wednesday\", and notes the date."],
           ["System", "Puts every answer in one list, so you ring the people you want to place."],
         ],
-        draft: "Hi Dan, we have drylining work at Mill Lane from Monday 1 February. Are you free? Reply yes, no, or the date you could start.",
+        draft: "Hi Dan, we have drylining work at Mill Lane from Monday 1 March. Are you free? Reply yes, no, or the date you could start.",
       },
       {
         name: "CV formatting",
@@ -206,7 +206,7 @@ export const constructionRecruitment: LandingContent = {
     ...wontEverywhere,
   ],
   tools: "The CRM, job boards, spreadsheets and accounts software you already use. The workflow is built around them. Tell us what you run on the call, for example Bullhorn, Vincere, Xero or Sage, and we will say if something cannot be connected.",
-  january: `The audit is our work, not your consultants'. We need one short intake call from you, then audits are delivered in ${o.auditDelivery} in weekly batches.`,
+  january: `The audit is our work, not your consultants'. We need one short intake call from you, then audits are delivered in ${o.delivery} in weekly batches, in the order slots are booked.`,
   jobExample: "For example: chasing timesheets every Monday",
 };
 
@@ -288,7 +288,7 @@ export const accountants: LandingContent = {
   approval: "A person at your firm approves every client message and anything that touches money.",
   wont: wontEverywhere,
   tools: "The practice, payroll, signing and onboarding tools you already use. The workflow is built around them. Tell us what you run on the call, for example Xero, Sage, IRIS or Dext, and we will say if something cannot be connected.",
-  january: `We know what January is like for you. The audit is our work, not yours. We need one short intake call from your firm, then audits are delivered in ${o.auditDelivery} in weekly batches.`,
+  january: `We know what January is like for you. The audit is our work, not yours. We need one short intake call from your firm, then audits are delivered in ${o.delivery} in weekly batches, in the order slots are booked.`,
   jobExample: "For example: chasing clients for records",
 };
 
@@ -302,7 +302,7 @@ export const faqsFor = (page: LandingContent): { question: string; answer: strin
   },
   {
     question: "What happens after the audit?",
-    answer: `You pick one named job from it, and we build that workflow for the tools you already use. Workflows start in slot order, running into ${o.workflowsUntil}. Work beyond that one job is quoted separately.`,
+    answer: `You pick one named job from it, and we build that workflow for the tools you already use. The audit and the workflow are both delivered in ${o.delivery}, in the order slots are booked. Work beyond that one job is quoted separately.`,
   },
   {
     question: "What if we do not proceed?",
@@ -323,7 +323,7 @@ export const faqsFor = (page: LandingContent): { question: string; answer: strin
   },
   {
     question: `Why ${o.slots} slots?`,
-    answer: "Audits are delivered in weekly batches and workflows are built in slot order, so we limit how many we take on.",
+    answer: `Audits are delivered in weekly batches and workflows are built in the order slots are booked, all in ${o.delivery}, so we limit how many we take on.`,
   },
   {
     question: "What happens after 31 December?",

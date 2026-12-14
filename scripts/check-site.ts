@@ -7,7 +7,7 @@ import { publishedPaths } from "../src/app/sitemap";
 import { landingPages } from "../content/pages";
 
 const base = (process.argv[2] || "http://localhost:3000").replace(/\/$/, "");
-const banned = [/stack shrinker/i, /ai spend audit/i, /testimonial/i, /clients include/i, /guaranteed/i, /trusted by/i, /implementation studio/i, /ai search visibility/i, /\bpulse\b/i, /answer ?signal/i, /softgenix/i, /groportune/i];
+const banned = [/stack shrinker/i, /ai spend audit/i, /testimonial/i, /clients include/i, /guaranteed/i, /february/i, /trusted by/i, /implementation studio/i, /ai search visibility/i, /\bpulse\b/i, /answer ?signal/i, /softgenix/i, /groportune/i];
 const prices = new Set(["£500", "£1,000", "£1,500"]);
 const problems: string[] = [];
 
