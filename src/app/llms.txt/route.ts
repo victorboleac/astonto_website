@@ -22,7 +22,6 @@ export function GET() {
     `- [Home](${url}/)`,
     `- [Construction recruitment agencies](${url}${constructionRecruitment.path})`,
     `- [Accounting and bookkeeping firms](${url}${accountants.path})`,
-    `- [Independent AI research](${url}/research)`,
     "",
     "## Questions",
     ...faqsFor(home).map((f) => `- ${f.question} ${f.answer}`),

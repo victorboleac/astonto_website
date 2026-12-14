@@ -2,8 +2,9 @@
  * Retired addresses. Each one redirects (301) in a single hop to the page that replaced it,
  * so old links and search results keep working. Campaign tags are passed on by Next.
  */
-/** Addresses of the earlier research site. Its subject now lives on one page, /research. */
+/** Addresses of the earlier research site, which was removed. They go to the homepage. */
 const research = [
+  "/research",
   "/research/:path+",
   "/ai-search-visibility",
   "/pulse-method",
@@ -47,7 +48,7 @@ const research = [
 const pages = {
   "/about": "/",
   "/faq": "/#faq",
-  "/feed.xml": "/research",
+  "/feed.xml": "/",
   "/systems": "/",
   "/systems/:path*": "/",
   "/services": "/",
@@ -68,7 +69,7 @@ const pages = {
   "/llms-full.txt": "/llms.txt",
 };
 
-export const retired = { ...Object.fromEntries(research.map((source) => [source, "/research"])), ...pages };
+export const retired = { ...Object.fromEntries(research.map((source) => [source, "/"])), ...pages };
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
