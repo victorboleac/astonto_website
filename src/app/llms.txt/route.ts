@@ -23,6 +23,11 @@ export function GET() {
     `- [Construction recruitment agencies](${url}${constructionRecruitment.path})`,
     `- [Accounting and bookkeeping firms](${url}${accountants.path})`,
     "",
+    "## Example workflows (how one is built, not client results)",
+    ...[constructionRecruitment, accountants].flatMap((page) =>
+      page.fixes.items.map((f) => `- ${f.name}: ${f.steps.map(([who, text]) => `${who}: ${text}`).join(" ")}`)
+    ),
+    "",
     "## Questions",
     ...faqsFor(home).map((f) => `- ${f.question} ${f.answer}`),
     "",

@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { CTA, offer as o } from "@config/offer";
-import { faqsFor, accountants, constructionRecruitment, type LandingContent } from "@content/pages";
+import { faqsFor, accountants, constructionRecruitment, type Actor, type LandingContent } from "@content/pages";
 import { Photo } from "@/components/Photo";
 import { BookingForm } from "@/components/BookingForm";
 
@@ -10,6 +10,14 @@ export function BookButton({ className = "" }: { className?: string }) {
     <a href="#book" className={`btn ${className}`}>
       {CTA}
     </a>
+  );
+}
+
+function Chevron() {
+  return (
+    <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-blue transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 6l5 5 5-5" />
+    </svg>
   );
 }
 
@@ -79,8 +87,8 @@ export function WhoItIsFor() {
       <h2 className="h2">Who it is for</h2>
       <div className="mt-10 grid gap-6 md:grid-cols-2">
         {[
-          { page: constructionRecruitment, name: "Construction recruitment agencies", text: "Documents, availability, CVs and timesheets handled by hand, and job boards paid for twice." },
-          { page: accountants, name: "Accounting and bookkeeping firms", text: "Tools that overlap, client records chased by email, and the same data copied between systems." },
+          { page: constructionRecruitment, name: "Construction recruitment agencies", text: "Chasing CSCS cards, ringing round for availability, reformatting CVs and turning timesheets into invoices. See each one step by step." },
+          { page: accountants, name: "Accounting and bookkeeping firms", text: "Collecting client records, onboarding new clients, chasing invoices and putting together reporting packs. See each one step by step." },
         ].map(({ page, name, text }) => (
           <Link key={page.path} href={page.path} className="group block rounded-md border border-line-strong p-6 transition-colors hover:border-blue md:p-8">
             <h3 className="h3 text-blue underline underline-offset-4 group-hover:text-blue-deep">{name}</h3>
@@ -103,8 +111,9 @@ export function Pains({ page }: { page: LandingContent }) {
         </div>
         <ul>
           {page.pains.items.map((item) => (
-            <li key={item} className="border-b border-line-strong/50 py-3 text-[18px] font-medium leading-snug first:pt-0 last:border-0 md:text-[21px]">
-              {item}
+            <li key={item.name} className="border-b border-line-strong/50 py-4 first:pt-0 last:border-0">
+              <h3 className="h3">{item.name}</h3>
+              <p className="mt-1 text-slate">{item.detail}</p>
             </li>
           ))}
         </ul>
@@ -113,45 +122,149 @@ export function Pains({ page }: { page: LandingContent }) {
   );
 }
 
-export function Fixes({ page }: { page: LandingContent }) {
-  if (!page.fixes) return null;
+/** Homepage only: what the company does, in two parts. */
+export function WhatWeDo({ page }: { page: LandingContent }) {
   return (
-    <section className="page section">
+    <section className="bg-panel">
+      <div className="page section">
+        <h2 className="h2">What Astonto does</h2>
+        <p className="lead mt-4 max-w-[62ch]">
+          Firms often buy a tool for each problem. Over time the tools overlap, and people still copy between them. We find
+          what that costs you, then remove one of the manual jobs.
+        </p>
+        <div className="mt-8 grid gap-8 md:mt-10 md:grid-cols-2 md:gap-14">
+          <div>
+            <h3 className="h3">1. {page.audit.heading}</h3>
+            <p className="mt-2 text-slate">We go through what you pay for and how work moves through your firm. We look for:</p>
+            <ul className="mt-3 list-disc space-y-1 pl-5">
+              {[...page.audit.pay, ...page.audit.walk].map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="h3">2. The first fix removes one manual job</h3>
+            <p className="mt-2 text-slate">
+              You choose one job from the audit, such as turning timesheets into invoices. We build a small system for it,
+              around the tools you already have.
+            </p>
+            <p className="mt-3 text-slate">
+              Each part does one thing, the same way every time. AI reads messy input, such as a photo or an email, and drafts
+              messages. It does not make the decisions. Your team approves anything that touches money or a customer.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const actorStyle: Record<Actor, string> = {
+  System: "border-line-strong text-ink",
+  AI: "border-blue text-blue",
+  You: "border-blue bg-blue text-white",
+};
+
+/** Each job opens to its exact steps and who does them. The first is open, the rest are one tap away. */
+export function Fixes({ page }: { page: LandingContent }) {
+  return (
+    <section id="examples" className="page section">
       <h2 className="h2">{page.fixes.heading}</h2>
-      <p className="lead mt-4 max-w-[56ch]">{page.fixes.lead}</p>
-      <ul className="mt-8 grid gap-x-14 gap-y-6 md:mt-10 md:gap-y-8 md:grid-cols-2">
-        {page.fixes.items.map((f) => (
-          <li key={f.name} className="border-t-2 border-ink pt-4">
-            <h3 className="h3">{f.name}</h3>
-            <p className="mt-1 text-slate md:mt-2">{f.does}</p>
-          </li>
+      <p className="lead mt-4 max-w-[62ch]">{page.fixes.lead}</p>
+      <p className="mt-4 max-w-[70ch] text-[16px] text-slate">
+        <strong className="text-ink">System</strong> is fixed rules that work the same way every time.{" "}
+        <strong className="text-ink">AI</strong> only reads and drafts. <strong className="text-ink">You</strong> is a person at
+        your firm.
+      </p>
+      <div className="mt-8 border-t-2 border-ink">
+        {page.fixes.items.map((f, i) => (
+          <details key={f.name} open={i === 0} className="group border-b border-line-strong/50">
+            <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-6 py-4 [&::-webkit-details-marker]:hidden">
+              <h3 className="h3">{f.name}</h3>
+              <Chevron />
+            </summary>
+            <div className="grid gap-6 pb-8 lg:grid-cols-[1.5fr_1fr] lg:gap-14">
+              <ol className="space-y-4">
+                {f.steps.map(([who, text]) => (
+                  <li key={text} className="grid grid-cols-[72px_1fr] items-start gap-4">
+                    <span className={`rounded border px-1 py-0.5 text-center text-[14px] font-semibold ${actorStyle[who]}`}>{who}</span>
+                    <span>{text}</span>
+                  </li>
+                ))}
+              </ol>
+              {f.draft ? (
+                <figure className="self-start rounded-md bg-panel p-5">
+                  <figcaption className="text-[15px] font-semibold">Example of a message waiting for your approval</figcaption>
+                  <blockquote className="mt-2 text-slate">{f.draft}</blockquote>
+                </figure>
+              ) : null}
+            </div>
+          </details>
         ))}
-      </ul>
-      <BookButton className="mt-8 md:mt-10 w-full sm:w-auto" />
+      </div>
+      <p className="mt-5 max-w-[70ch] text-[16px] text-slate">
+        These are examples of how a workflow is built, not client results. Yours follows the tools and rules you already have.
+      </p>
+      <BookButton className="mt-6 w-full sm:w-auto" />
+    </section>
+  );
+}
+
+export function AuditChecks({ page }: { page: LandingContent }) {
+  return (
+    <section className="bg-panel">
+      <div className="page section">
+        <h2 className="h2 max-w-[20ch]">{page.audit.heading}</h2>
+        <div className="mt-8 grid gap-8 md:mt-10 md:grid-cols-2 md:gap-14">
+          <div>
+            <h3 className="h3">What you pay for</h3>
+            <ul className="mt-3 list-disc space-y-2 pl-5">
+              {page.audit.pay.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="h3">Where the hours go</h3>
+            <p className="mt-2 text-slate">On the intake call you talk us through how these really happen:</p>
+            <ul className="mt-3 list-disc space-y-2 pl-5">
+              {page.audit.walk.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <p className="mt-8 max-w-[70ch] border-t border-line-strong/50 pt-6 text-[18px] font-medium">
+          You get back what you pay for twice or do not use, which manual jobs cost you most, and the one to fix first.
+        </p>
+      </div>
     </section>
   );
 }
 
 export function HowItWorks({ page }: { page: LandingContent }) {
   const steps = [
-    ["Audit", page.january],
-    ["First fix built", `You pick one named job from the audit. We build it for the tools you already use, in slot order, running into ${o.workflowsUntil}.`],
-    ["Human approval", page.approval],
+    ["Now", CTA, "You tell us the manual job that hurts most, and what tools you use. We tell you if it sounds like something we can fix."],
+    [`By ${o.deadline}`, "Take a slot", `Victor confirms your slot. It is held at the founder price when your ${o.audit} is paid and cleared by the deadline.`],
+    [o.auditDelivery, "Audit", page.january],
+    [`Into ${o.workflowsUntil}`, "First fix built", `You pick one named job from the audit. The ${o.balance} balance is due when the workflow starts. We build it for the tools you already use, in slot order.`],
+    ["Once it runs", "Human approval", `${page.approval} Every action is logged, so you can see what was done and who approved it.`],
   ];
   return (
-    <section className={`page section ${page.niche ? "!pt-0" : ""}`}>
-      <h2 className="h2">How the audit and first fix work</h2>
-      <p className="lead mt-4 max-w-[56ch]">It starts with a 15-minute call about the manual job that hurts most. Then there are three steps.</p>
-      <ol className="mt-8 grid gap-6 md:mt-10 md:gap-8 md:grid-cols-3">
-        {steps.map(([name, text], i) => (
-          <li key={name}>
-            <span className="text-[17px] font-semibold text-blue">Step {i + 1}</span>
-            <h3 className="h3 mt-1">{name}</h3>
-            <p className="mt-2 text-slate">{text}</p>
+    <section className={`page section ${page.niche ? "" : "!pt-0"}`}>
+      <h2 className="h2">How it works, from call to first fix</h2>
+      <ol className="mt-8 md:mt-10">
+        {steps.map(([when, name, text], i) => (
+          <li key={name} className="grid gap-1 border-t border-line-strong/50 py-5 md:grid-cols-[220px_1fr] md:gap-8">
+            <span className="text-[16px] font-semibold text-blue">{when}</span>
+            <div>
+              <h3 className="h3">{i + 1}. {name}</h3>
+              <p className="mt-1 max-w-[66ch] text-slate">{text}</p>
+            </div>
           </li>
         ))}
       </ol>
-      <Photo slot={page.work} sizes="(min-width: 1160px) 1096px, 100vw" className={`mt-8 md:mt-12 ${page.niche ? "hidden md:block" : ""}`} />
+      <Photo slot={page.work} sizes="(min-width: 1160px) 1096px, 100vw" className="mt-8 hidden md:mt-12 md:block" />
       {page.niche ? null : <BookButton className="mt-10 w-full sm:w-auto" />}
     </section>
   );
@@ -187,9 +300,7 @@ export function Faq({ page }: { page: LandingContent }) {
           <details key={f.question} className="group border-b border-line-strong/50">
             <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-6 py-3 text-[18px] font-semibold [&::-webkit-details-marker]:hidden">
               <h3>{f.question}</h3>
-              <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-blue transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M3 6l5 5 5-5" />
-              </svg>
+              <Chevron />
             </summary>
             <p className="max-w-[62ch] pb-6 text-slate">{f.answer}</p>
           </details>
