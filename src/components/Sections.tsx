@@ -1,7 +1,6 @@
 import React from "react";
 import Link from "next/link";
 import { CTA, offer as o } from "@config/offer";
-import { siteConfig } from "@config/site";
 import { faqsFor, accountants, constructionRecruitment, type LandingContent } from "@content/pages";
 import { Photo } from "@/components/Photo";
 import { BookingForm } from "@/components/BookingForm";
@@ -206,7 +205,6 @@ export function Book({ page }: { page: LandingContent }) {
       <div className="page section grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
         <div>
           <h2 className="h2">{CTA}</h2>
-          <p className="lead mt-5">{siteConfig.founder.name} runs Astonto. {siteConfig.founder.firstName} is a software developer based in London.</p>
           <ul className="mt-6 space-y-2 text-[18px]">
             <li>We talk about the manual job you name in the form.</li>
             <li>15 minutes, no pitch deck.</li>
