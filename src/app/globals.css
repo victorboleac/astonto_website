@@ -93,6 +93,14 @@
     }
   }
 
+  /* Under the text on a phone, sheets fade in as they fall so they never cross the words. See HeroPaper.tsx. */
+  @media (max-width: 1023px) {
+    .hero-paper {
+      -webkit-mask-image: linear-gradient(to top, #000 300px, transparent 345px);
+      mask-image: linear-gradient(to top, #000 300px, transparent 345px);
+    }
+  }
+
   /* Sections move in as they are reached. See Reveal.tsx. */
   .reveal {
     transition: opacity 500ms ease-out, transform 600ms cubic-bezier(0.2, 0.9, 0.3, 1.15);
