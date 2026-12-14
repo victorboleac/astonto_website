@@ -33,7 +33,7 @@
     @apply py-12 md:py-20;
   }
   .h1 {
-    @apply text-[34px] font-semibold leading-[1.08] sm:text-[46px] lg:text-[40px] xl:text-[46px];
+    @apply text-[34px] font-semibold leading-[1.08] sm:text-[46px];
     letter-spacing: -0.035em;
   }
   .h2 {
@@ -90,14 +90,6 @@
   @keyframes marker {
     from {
       background-size: 0% 42%;
-    }
-  }
-
-  /* Under the text on a phone, sheets fade in as they fall so they never cross the words. See HeroPaper.tsx. */
-  @media (max-width: 1023px) {
-    .hero-paper {
-      -webkit-mask-image: linear-gradient(to top, #000 300px, transparent 345px);
-      mask-image: linear-gradient(to top, #000 300px, transparent 345px);
     }
   }
 
