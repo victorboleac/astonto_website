@@ -48,8 +48,8 @@ export function Hero({ page }: { page: LandingContent }) {
   return (
     <>
       <section className="relative isolate overflow-hidden">
-        <HeroPhoto slot={page.heroPhoto} />
-        <div className="page flex flex-col pb-[270px] pt-8 md:pb-[340px] md:pt-14 xl:min-h-[600px] xl:justify-center xl:pb-16">
+        <HeroPhoto wide={page.heroPhoto} tall={page.heroPhotoTall} />
+        <div className="page flex flex-col pb-60 pt-8 md:pb-52 md:pt-14 xl:min-h-[600px] xl:justify-center xl:pb-16">
           <p className="self-start rounded-full border border-line bg-white px-3.5 py-1 text-[15px] font-semibold text-blue-deep">{page.eyebrow}</p>
           <h1 className="h1 mt-4">
             {/* One sentence per line, so "Stop" never hangs at the end of one. */}
@@ -64,7 +64,7 @@ export function Hero({ page }: { page: LandingContent }) {
               <Arrow />
             </a>
             {/* Stays on this page, so booking is still the only place to go next. */}
-            <a href="#examples" className="btn-quiet">See how it works</a>
+            <a href="#examples" className="btn-quiet bg-white">See how it works</a>
           </div>
           <p className="mt-5 text-[16px] font-semibold">
             {o.audit} founder audit. {o.slots} slots, until <span className="whitespace-nowrap">{o.deadline}</span>.

@@ -47,6 +47,7 @@ export interface LandingContent {
   work: ImageSlot;
   /** Photo behind the founder offer. */
   heroPhoto: ImageSlot;
+  heroPhotoTall: ImageSlot;
   offerPhoto: ImageSlot;
   /** Niche pages only. */
   pains?: { heading: string; lead: string; items: { name: string; detail: string }[] };
@@ -123,6 +124,7 @@ export const home: LandingContent = {
   trust: "You approve money and messages",
   work: images.homeWork,
   heroPhoto: images.homeHero,
+  heroPhotoTall: images.homeHeroTall,
   offerPhoto: images.homeOffer,
   fixes: {
     heading: "What a first fix looks like, step by step",
@@ -164,6 +166,7 @@ export const constructionRecruitment: LandingContent = {
   trust: "You approve every message",
   work: images.constructionWork,
   heroPhoto: images.constructionHero,
+  heroPhotoTall: images.constructionHeroTall,
   offerPhoto: images.constructionOffer,
   pains: {
     heading: "Where recruitment agencies lose hours and money",
@@ -252,6 +255,7 @@ export const accountants: LandingContent = {
   trust: "You approve money and messages",
   work: images.accountantsWork,
   heroPhoto: images.accountantsHero,
+  heroPhotoTall: images.accountantsHeroTall,
   offerPhoto: images.accountantsOffer,
   pains: {
     heading: "Where accounting firms lose hours and money",
