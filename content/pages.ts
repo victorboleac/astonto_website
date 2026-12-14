@@ -18,11 +18,21 @@ export const niches: { value: NicheKey; label: string }[] = [
 /** Who does a step: fixed rules, AI at the edge (reading and drafting only), or a person at the customer's firm. */
 export type Actor = "System" | "AI" | "You";
 
+/** A drawing of one step, shown as the reader scrolls. Names and files are made up. */
+export interface Scene {
+  title: string;
+  message?: string;
+  rows?: [string, ("done" | "missing" | "stop")?][];
+  stamp?: string;
+}
+
 export interface Fix {
   name: string;
   steps: [Actor, string][];
   /** A message the system would draft, with made-up names. */
   draft?: string;
+  /** One for each step. Only the first example on a page is told this way. */
+  scenes?: Scene[];
 }
 
 export interface LandingContent {
@@ -67,6 +77,14 @@ const timesheets: Fix = {
     ["You", "Check the invoice and send it."],
   ],
   draft: "Hi Dan, we have no timesheet from you yet for last week at Mill Lane. Please reply with a photo of the signed sheet by 12 today.",
+  scenes: [
+    { title: "Monday morning: who has sent a timesheet?", rows: [["Priya, Dock Road", "done"], ["Tom, Mill Lane", "done"], ["Dan, Mill Lane", "missing"]] },
+    { title: "Reminder to Dan", message: "Hi Dan, we have no timesheet from you yet for last week at Mill Lane. Please reply with a photo of the signed sheet by 12 today.", stamp: "Approved by you" },
+    { title: "Photo from Dan", rows: [["Name: Dan", "done"], ["Site: Mill Lane", "done"], ["Dates: Monday to Friday", "done"], ["Hours: 52", "done"]] },
+    { title: "Does it match the booking?", rows: [["Signed by the site", "done"], ["Rate as agreed", "done"], ["Sheet says 52 hours, booking says 45", "stop"]], stamp: "Stopped. Asking you" },
+    { title: "Draft invoice: Mill Lane", rows: [["Worker: Dan", "done"], ["Hours: the number you confirmed", "done"], ["Rate: from the booking", "done"]], stamp: "Draft" },
+    { title: "Invoice: Mill Lane", rows: [["Checked by you", "done"], ["Sent by you", "done"], ["Every step logged", "done"]], stamp: "Done" },
+  ],
 };
 
 const records: Fix = {
@@ -81,6 +99,15 @@ const records: Fix = {
     ["You", "Approve that one too. Nothing goes to a client on its own."],
   ],
   draft: "Hi Sarah, thanks for the bank statements. We still need two things for your tax return: your dividend vouchers and the interest certificate for your savings. Could you reply with them by Friday?",
+  scenes: [
+    { title: "Your list for a tax return", rows: [["Bank statements", "missing"], ["Dividend vouchers", "missing"], ["Interest certificates", "missing"]] },
+    { title: "First request to Sarah", message: "Hi Sarah, for your tax return we need three things: your bank statements, dividend vouchers and interest certificates." },
+    { title: "First request to Sarah", rows: [["Read by you", "done"], ["Sent to Sarah", "done"]], stamp: "Approved by you" },
+    { title: "New file from Sarah: scan_004.pdf", rows: [["Looks like: bank statements", "done"], ["Client: Sarah", "done"]] },
+    { title: "Sarah's checklist", rows: [["Bank statements, filed", "done"], ["Dividend vouchers", "missing"], ["Interest certificates", "missing"]] },
+    { title: "Next reminder to Sarah", message: "Hi Sarah, thanks for the bank statements. We still need two things for your tax return: your dividend vouchers and the interest certificate for your savings. Could you reply with them by Friday?" },
+    { title: "Next reminder to Sarah", rows: [["Lists only what is missing", "done"], ["Every step logged", "done"]], stamp: "Approved by you" },
+  ],
 };
 
 export const home: LandingContent = {

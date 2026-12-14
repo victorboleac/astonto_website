@@ -32,3 +32,9 @@ describe("Copy", () => {
     for (const price of all.match(/[£$]\s?[\d,]*\d/g) || []) expect(["£500", "£1,000", "£1,500"]).toContain(price);
   });
 });
+
+describe("Scroll story", () => {
+  it("has one drawing for every step of the first example", () => {
+    for (const page of landingPages) expect(page.fixes.items[0].scenes).toHaveLength(page.fixes.items[0].steps.length);
+  });
+});

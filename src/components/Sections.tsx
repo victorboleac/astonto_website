@@ -2,9 +2,10 @@ import React from "react";
 import Link from "next/link";
 import { CTA, offer as o } from "@config/offer";
 import { siteConfig } from "@config/site";
-import { faqsFor, accountants, constructionRecruitment, sentences, type Actor, type LandingContent } from "@content/pages";
+import { faqsFor, accountants, constructionRecruitment, sentences, type LandingContent } from "@content/pages";
 import { Photo } from "@/components/Photo";
 import { BookingForm } from "@/components/BookingForm";
+import { ActorTag, Story } from "@/components/Story";
 
 export function BookButton({ className = "" }: { className?: string }) {
   return (
@@ -16,7 +17,7 @@ export function BookButton({ className = "" }: { className?: string }) {
 
 function Arrow() {
   return (
-    <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M2 8h12M9 3l5 5-5 5" />
     </svg>
   );
@@ -28,6 +29,11 @@ function Chevron() {
       <path d="M3 6l5 5 5-5" />
     </svg>
   );
+}
+
+/** Runs a highlighter over the words that hurt. */
+function marked(sentence: string) {
+  return sentence.split(/(twice|by hand)/).map((part, i) => (i % 2 ? <mark key={part} className="marker">{part}</mark> : part));
 }
 
 /** What Astonto covers, in one glance. */
@@ -46,12 +52,12 @@ export function Hero({ page }: { page: LandingContent }) {
           <h1 className="h1 mt-4">
             {/* One sentence per line, so "Stop" never hangs at the end of one. */}
             {sentences(page.headline).map((s) => (
-              <span key={s} className="block">{s} </span>
+              <span key={s} className="block">{marked(s)} </span>
             ))}
           </h1>
           <p className="lead mt-5 max-w-[56ch]">{page.sub}</p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <a href="#book" className="btn gap-3">
+            <a href="#book" className="btn group gap-3">
               {CTA}
               <Arrow />
             </a>
@@ -75,7 +81,7 @@ export function Hero({ page }: { page: LandingContent }) {
       <div className="border-t border-line">
         <dl className="page grid gap-3 py-6 md:grid-cols-3 md:gap-8 md:py-8">
           {covers.map(([name, text]) => (
-            <div key={name} className="flex gap-4 md:block">
+            <div key={name} data-reveal className="flex gap-4 md:block">
               <dt className="w-[96px] shrink-0 font-semibold md:w-auto md:text-[20px]">{name}</dt>
               <dd className="text-slate">{text}</dd>
             </div>
@@ -101,7 +107,7 @@ export function Offer() {
             After {o.deadline}, or once the {o.slots} slots are gone, the audit is {o.standardAudit}.
           </p>
         </div>
-        <div className="rounded-md bg-white p-6 text-ink md:p-8">
+        <div data-reveal className="rounded-md bg-white p-6 text-ink md:p-8">
           <dl>
             {lines.map(([name, detail, price]) => (
               <div key={name} className="flex items-start justify-between gap-6 border-b border-line py-5 first:pt-0">
@@ -158,7 +164,7 @@ export function Pains({ page }: { page: LandingContent }) {
         </div>
         <ul>
           {page.pains.items.map((item) => (
-            <li key={item.name} className="border-b border-line-strong/50 py-4 first:pt-0 last:border-0">
+            <li key={item.name} data-reveal className="border-b border-line-strong/50 py-4 first:pt-0 last:border-0">
               <h3 className="h3">{item.name}</h3>
               <p className="mt-1 text-slate">{item.detail}</p>
             </li>
@@ -205,26 +211,25 @@ export function WhatWeDo({ page }: { page: LandingContent }) {
   );
 }
 
-const actorStyle: Record<Actor, string> = {
-  System: "border-line-strong text-ink",
-  AI: "border-blue text-blue",
-  You: "border-blue bg-blue text-white",
-};
-
-/** Each job opens to its exact steps and who does them. The first is open, the rest are one tap away. */
+/** The first job is told step by step as the reader scrolls. The others open on a tap. */
 export function Fixes({ page }: { page: LandingContent }) {
+  const [first, ...rest] = page.fixes.items;
   return (
     <section id="examples" className="page section">
-      <h2 className="h2">{page.fixes.heading}</h2>
-      <p className="lead mt-4 max-w-[62ch]">{page.fixes.lead}</p>
-      <p className="mt-4 max-w-[70ch] text-[16px] text-slate">
-        <strong className="text-ink">System</strong> is fixed rules that work the same way every time.{" "}
-        <strong className="text-ink">AI</strong> only reads and drafts. <strong className="text-ink">You</strong> is a person at
-        your firm.
-      </p>
-      <div className="mt-8 border-t-2 border-ink">
-        {page.fixes.items.map((f, i) => (
-          <details key={f.name} open={i === 0} className="group border-b border-line-strong/50">
+      <div data-reveal>
+        <h2 className="h2">{page.fixes.heading}</h2>
+        <p className="lead mt-4 max-w-[62ch]">{page.fixes.lead}</p>
+        <p className="mt-4 max-w-[70ch] text-[16px] text-slate">
+          <strong className="text-ink">System</strong> is fixed rules that work the same way every time.{" "}
+          <strong className="text-ink">AI</strong> only reads and drafts. <strong className="text-ink">You</strong> is a person at
+          your firm.
+        </p>
+      </div>
+      <h3 className="h3 mb-6 mt-10 md:text-[24px]">{first.name}</h3>
+      <Story fix={first} />
+      <div className="mt-12 border-t-2 border-ink">
+        {rest.map((f) => (
+          <details key={f.name} className="group border-b border-line-strong/50">
             <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-6 py-4 [&::-webkit-details-marker]:hidden">
               <h3 className="h3">{f.name}</h3>
               <Chevron />
@@ -233,7 +238,7 @@ export function Fixes({ page }: { page: LandingContent }) {
               <ol className="space-y-4">
                 {f.steps.map(([who, text]) => (
                   <li key={text} className="grid grid-cols-[72px_1fr] items-start gap-4">
-                    <span className={`rounded border px-1 py-0.5 text-center text-[14px] font-semibold ${actorStyle[who]}`}>{who}</span>
+                    <ActorTag who={who} />
                     <span>{text}</span>
                   </li>
                 ))}
@@ -301,7 +306,7 @@ export function HowItWorks({ page }: { page: LandingContent }) {
       <h2 className="h2">How it works, from call to first fix</h2>
       <ol className="mt-8 md:mt-10">
         {steps.map(([when, name, text], i) => (
-          <li key={name} className="grid gap-1 border-t border-line-strong/50 py-5 md:grid-cols-[220px_1fr] md:gap-8">
+          <li key={name} data-reveal className="grid gap-1 border-t border-line-strong/50 py-5 md:grid-cols-[220px_1fr] md:gap-8">
             <span className="text-[16px] font-semibold text-blue">{when}</span>
             <div>
               <h3 className="h3">{i + 1}. {name}</h3>
@@ -323,7 +328,7 @@ export function WontDo({ page }: { page: LandingContent }) {
         <h2 className="h2">What Astonto will not do</h2>
         <ul className="space-y-4">
           {page.wont.map((item) => (
-            <li key={item} className="flex gap-4 text-[18px] leading-snug">
+            <li key={item} data-reveal className="flex gap-4 text-[18px] leading-snug">
               <svg viewBox="0 0 16 16" className="mt-1 h-4 w-4 shrink-0 text-cut" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
                 <path d="M3 3l10 10M13 3L3 13" />
               </svg>

@@ -76,7 +76,77 @@
     @apply border-cut;
   }
 
+  /* Highlighter on the headline. The words are readable from the first frame; only the yellow moves. */
+  .marker {
+    @apply bg-transparent text-ink;
+    padding: 0 0.06em;
+    margin: 0 -0.06em;
+    background-image: linear-gradient(#ffda4a, #ffda4a);
+    background-repeat: no-repeat;
+    background-position: 0 78%;
+    background-size: 100% 42%;
+    animation: marker 600ms 350ms ease-out backwards;
+  }
+  .block + .block .marker {
+    animation-delay: 850ms;
+  }
+  @keyframes marker {
+    from {
+      background-size: 0% 42%;
+    }
+  }
+
+  /* Sections move in as they are reached. See Reveal.tsx. */
+  .reveal {
+    transition: opacity 500ms ease-out, transform 600ms cubic-bezier(0.2, 0.9, 0.3, 1.15);
+  }
+  .reveal-wait {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  /* The drawing beside the story. */
+  .scene {
+    animation: scene-in 420ms cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+  }
+  .scene-line {
+    animation: scene-in 360ms ease-out backwards;
+  }
+  /* On a phone the drawing plays when it is reached, not while it is still below the screen. */
+  .reveal-wait .scene,
+  .reveal-wait .scene-line,
+  .reveal-wait .scene-stamp {
+    animation: none !important;
+  }
+  .scene-stamp {
+    animation: stamp 420ms 620ms cubic-bezier(0.2, 0.9, 0.3, 1.5) backwards;
+  }
+  @keyframes scene-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+  @keyframes stamp {
+    from {
+      opacity: 0;
+      transform: scale(1.7) rotate(6deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marker,
+    .scene,
+    .scene-line,
+    .scene-stamp {
+      animation: none;
+    }
+  }
+
   /* Announcement bar: two copies side by side, moved by exactly one copy, so the loop has no seam. */
+  .ticker-window {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+  }
   .ticker-track {
     @apply flex w-max min-w-full;
     animation: ticker 38s linear infinite;
@@ -99,7 +169,6 @@
     }
     .ticker-window {
       overflow-x: auto;
-      padding-left: 20px;
       scrollbar-width: none;
     }
     .ticker-copy[aria-hidden="true"],

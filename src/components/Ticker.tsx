@@ -20,8 +20,8 @@ export function Ticker({ className = "" }: { className?: string }) {
     <ul aria-hidden={hidden || undefined} className="ticker-copy">
       {news.map((n) => (
         <li key={n} className="flex items-center whitespace-nowrap">
-          {n}
           <span aria-hidden="true" className="mx-5 h-1.5 w-1.5 rounded-full bg-ink" />
+          {n}
         </li>
       ))}
     </ul>
