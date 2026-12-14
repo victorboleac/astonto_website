@@ -46,6 +46,7 @@ export interface LandingContent {
   trust: string;
   work: ImageSlot;
   /** Photo behind the founder offer. */
+  heroPhoto: ImageSlot;
   offerPhoto: ImageSlot;
   /** Niche pages only. */
   pains?: { heading: string; lead: string; items: { name: string; detail: string }[] };
@@ -121,6 +122,7 @@ export const home: LandingContent = {
   sub: "We find the software you don't need and the hours your team loses to copying and chasing. Then we build the first fix, around the tools you keep.",
   trust: "You approve money and messages",
   work: images.homeWork,
+  heroPhoto: images.homeHero,
   offerPhoto: images.homeOffer,
   fixes: {
     heading: "What a first fix looks like, step by step",
@@ -161,6 +163,7 @@ export const constructionRecruitment: LandingContent = {
   sub: "We find the software your agency doesn't need and the hours consultants lose to documents, phone calls and re-typing. Then we build the first fix, around the tools you keep.",
   trust: "You approve every message",
   work: images.constructionWork,
+  heroPhoto: images.constructionHero,
   offerPhoto: images.constructionOffer,
   pains: {
     heading: "Where recruitment agencies lose hours and money",
@@ -248,6 +251,7 @@ export const accountants: LandingContent = {
   sub: "We find the software your firm doesn't need and the hours your team loses to copying and chasing. Then we build the first fix, around the tools you keep.",
   trust: "You approve money and messages",
   work: images.accountantsWork,
+  heroPhoto: images.accountantsHero,
   offerPhoto: images.accountantsOffer,
   pains: {
     heading: "Where accounting firms lose hours and money",

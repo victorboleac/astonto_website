@@ -34,3 +34,17 @@ export function Backdrop({ slot, tone }: { slot: ImageSlot; tone: "dark" | "ligh
     </div>
   );
 }
+
+/**
+ * The photo behind the hero. Its subject is on the right, beside the text on a wide screen.
+ * A white layer keeps the text side plain. On a phone the photo has its own room under the text and fades into it.
+ */
+export function HeroPhoto({ slot }: { slot: ImageSlot }) {
+  if (!slot.src) return null;
+  return (
+    <div className="absolute inset-x-0 bottom-0 -z-10 h-[260px] md:h-[340px] xl:h-full" aria-hidden="true">
+      <Image src={slot.src} alt="" fill priority sizes="(min-width: 768px) 100vw, 640px" quality={60} className="object-cover object-right" />
+      <div className="absolute inset-0 bg-[linear-gradient(#fff_0%,rgba(255,255,255,0)_35%)] xl:bg-[linear-gradient(90deg,rgba(255,255,255,0.9)_0%,rgba(255,255,255,0.84)_45%,rgba(255,255,255,0)_74%)]" />
+    </div>
+  );
+}

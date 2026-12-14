@@ -4,7 +4,7 @@ import { CTA, offer as o } from "@config/offer";
 import { images } from "@config/images";
 import { siteConfig } from "@config/site";
 import { faqsFor, accountants, constructionRecruitment, sentences, type LandingContent } from "@content/pages";
-import { Backdrop, Photo } from "@/components/Photo";
+import { Backdrop, HeroPhoto, Photo } from "@/components/Photo";
 import { BookingForm } from "@/components/BookingForm";
 import { ActorTag, Story } from "@/components/Story";
 
@@ -47,34 +47,37 @@ const covers = [
 export function Hero({ page }: { page: LandingContent }) {
   return (
     <>
-      <section className="page flex flex-col pb-12 pt-8 md:pt-14 lg:items-center lg:pb-20 lg:pt-20 lg:text-center">
-        <p className="self-start rounded-full bg-blue/10 px-3.5 py-1 text-[15px] font-semibold text-blue-deep lg:self-center">{page.eyebrow}</p>
-        <h1 className="h1 mt-4">
-          {/* One sentence per line, so "Stop" never hangs at the end of one. */}
-          {sentences(page.headline).map((s) => (
-            <span key={s} className="block">{marked(s)} </span>
-          ))}
-        </h1>
-        <p className="lead mt-5 max-w-[56ch] [text-wrap:balance]">{page.sub}</p>
-        <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-          <a href="#book" className="btn group gap-3">
-            {CTA}
-            <Arrow />
-          </a>
-          {/* Stays on this page, so booking is still the only place to go next. */}
-          <a href="#examples" className="btn-quiet">See how it works</a>
+      <section className="relative isolate overflow-hidden">
+        <HeroPhoto slot={page.heroPhoto} />
+        <div className="page flex flex-col pb-[270px] pt-8 md:pb-[340px] md:pt-14 xl:min-h-[600px] xl:justify-center xl:pb-16">
+          <p className="self-start rounded-full border border-line bg-white px-3.5 py-1 text-[15px] font-semibold text-blue-deep">{page.eyebrow}</p>
+          <h1 className="h1 mt-4">
+            {/* One sentence per line, so "Stop" never hangs at the end of one. */}
+            {sentences(page.headline).map((s) => (
+              <span key={s} className="block">{marked(s)} </span>
+            ))}
+          </h1>
+          <p className="lead mt-5 max-w-[56ch] [text-wrap:pretty]">{page.sub}</p>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <a href="#book" className="btn group gap-3">
+              {CTA}
+              <Arrow />
+            </a>
+            {/* Stays on this page, so booking is still the only place to go next. */}
+            <a href="#examples" className="btn-quiet">See how it works</a>
+          </div>
+          <p className="mt-5 text-[16px] font-semibold">
+            {o.audit} founder audit. {o.slots} slots, until <span className="whitespace-nowrap">{o.deadline}</span>.
+          </p>
+          <ul className="mt-1 flex flex-wrap gap-x-2 text-[16px] text-slate">
+            {["No-obligation call", "No pitch deck", page.trust].map((t, n, all) => (
+              <li key={t}>
+                {t}
+                {n < all.length - 1 && <span aria-hidden="true"> ·</span>}
+              </li>
+            ))}
+          </ul>
         </div>
-        <p className="mt-5 text-[16px] font-semibold">
-          {o.audit} founder audit. {o.slots} slots, until <span className="whitespace-nowrap">{o.deadline}</span>.
-        </p>
-        <ul className="mt-1 flex flex-wrap gap-x-2 text-[16px] text-slate lg:justify-center">
-          {["No-obligation call", "No pitch deck", page.trust].map((t, n, all) => (
-            <li key={t}>
-              {t}
-              {n < all.length - 1 && <span aria-hidden="true"> ·</span>}
-            </li>
-          ))}
-        </ul>
       </section>
       <div className="border-t border-line">
         <dl className="page grid gap-3 py-6 md:grid-cols-3 md:gap-8 md:py-8">

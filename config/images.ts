@@ -16,6 +16,12 @@ export interface ImageSlot {
 export const SHOW_EMPTY_SLOTS = true;
 
 export const images = {
+  // Leone Venter, https://unsplash.com/photos/VieM9BdZKFo
+  homeHero: { src: "/images/home-hero-bg.jpg", alt: "", width: 2400, height: 1000 },
+  // Jinsoo Choi, https://unsplash.com/photos/1BTChaVjW9I
+  constructionHero: { src: "/images/construction-hero-bg.jpg", alt: "", width: 2400, height: 897 },
+  // Mediamodifier, https://unsplash.com/photos/I3HPUolh5hA (brand name on the calculator removed)
+  accountantsHero: { src: "/images/accountants-hero-bg.jpg", alt: "", width: 2400, height: 967 },
   // Andrew Neel, https://unsplash.com/photos/cckf4TsHAuw
   homeWork: {
     src: "/images/home-work.jpg",
