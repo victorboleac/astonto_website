@@ -48,6 +48,7 @@ export interface LandingContent {
   /** Photo behind the founder offer. */
   heroPhoto: ImageSlot;
   heroPhotoTall: ImageSlot;
+  heroPhotoPhone: ImageSlot;
   offerPhoto: ImageSlot;
   /** Niche pages only. */
   pains?: { heading: string; lead: string; items: { name: string; detail: string }[] };
@@ -125,6 +126,7 @@ export const home: LandingContent = {
   work: images.homeWork,
   heroPhoto: images.homeHero,
   heroPhotoTall: images.homeHeroTall,
+  heroPhotoPhone: images.homeHeroPhone,
   offerPhoto: images.homeOffer,
   fixes: {
     heading: "What a first fix looks like, step by step",
@@ -167,6 +169,7 @@ export const constructionRecruitment: LandingContent = {
   work: images.constructionWork,
   heroPhoto: images.constructionHero,
   heroPhotoTall: images.constructionHeroTall,
+  heroPhotoPhone: images.constructionHeroPhone,
   offerPhoto: images.constructionOffer,
   pains: {
     heading: "Where recruitment agencies lose hours and money",
@@ -256,6 +259,7 @@ export const accountants: LandingContent = {
   work: images.accountantsWork,
   heroPhoto: images.accountantsHero,
   heroPhotoTall: images.accountantsHeroTall,
+  heroPhotoPhone: images.accountantsHeroPhone,
   offerPhoto: images.accountantsOffer,
   pains: {
     heading: "Where accounting firms lose hours and money",

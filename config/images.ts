@@ -16,16 +16,19 @@ export interface ImageSlot {
 export const SHOW_EMPTY_SLOTS = true;
 
 export const images = {
-  // Header photos. The "Tall" ones are the same photos for phones and tablets, with the plain desk or sky extended upwards.
+  // Header photos. The "Tall" (tablet) and "Phone" ones are the same photos with the plain desk or sky extended upwards.
   // Leone Venter, https://unsplash.com/photos/VieM9BdZKFo
   homeHero: { src: "/images/home-hero-bg.jpg", alt: "", width: 2400, height: 1000 },
   homeHeroTall: { src: "/images/home-hero-tall.jpg", alt: "", width: 1600, height: 2000 },
+  homeHeroPhone: { src: "/images/home-hero-phone.jpg", alt: "", width: 1600, height: 2000 },
   // Jinsoo Choi, https://unsplash.com/photos/1BTChaVjW9I
   constructionHero: { src: "/images/construction-hero-bg.jpg", alt: "", width: 2400, height: 897 },
   constructionHeroTall: { src: "/images/construction-hero-tall.jpg", alt: "", width: 1600, height: 2000 },
+  constructionHeroPhone: { src: "/images/construction-hero-phone.jpg", alt: "", width: 1600, height: 2000 },
   // Mediamodifier, https://unsplash.com/photos/I3HPUolh5hA (brand name on the calculator removed)
   accountantsHero: { src: "/images/accountants-hero-bg.jpg", alt: "", width: 2400, height: 967 },
   accountantsHeroTall: { src: "/images/accountants-hero-tall.jpg", alt: "", width: 1600, height: 2000 },
+  accountantsHeroPhone: { src: "/images/accountants-hero-phone.jpg", alt: "", width: 1600, height: 2000 },
   // Andrew Neel, https://unsplash.com/photos/cckf4TsHAuw
   homeWork: {
     src: "/images/home-work.jpg",

@@ -39,18 +39,20 @@ export function Backdrop({ slot, tone }: { slot: ImageSlot; tone: "dark" | "ligh
  * The photo behind the hero, with its subject on the right on wide screens and at the bottom right on smaller ones.
  * A white layer keeps the text side plain. The browser downloads only the version that fits its screen.
  */
-export function HeroPhoto({ wide, tall }: { wide: ImageSlot; tall: ImageSlot }) {
-  if (!wide.src || !tall.src) return null;
+export function HeroPhoto({ wide, tall, phone }: { wide: ImageSlot; tall: ImageSlot; phone: ImageSlot }) {
+  if (!wide.src || !tall.src || !phone.src) return null;
   const common = { alt: "", fill: true, quality: 60, priority: true } as const;
   const { props: wideProps } = getImageProps({ ...common, src: wide.src, sizes: "100vw" });
-  const { props: tallProps } = getImageProps({ ...common, src: tall.src, sizes: "(min-width: 768px) 100vw, 560px" });
+  const { props: tallProps } = getImageProps({ ...common, src: tall.src, sizes: "100vw" });
+  const { props: phoneProps } = getImageProps({ ...common, src: phone.src, sizes: "560px" });
   return (
     <div className="absolute inset-0 -z-10" aria-hidden="true">
       <picture>
         <source media="(min-width: 1280px)" srcSet={wideProps.srcSet} sizes={wideProps.sizes} />
-        <img {...tallProps} alt="" className="object-cover object-right-bottom xl:object-right" />
+        <source media="(min-width: 768px)" srcSet={tallProps.srcSet} sizes={tallProps.sizes} />
+        <img {...phoneProps} alt="" className="object-cover object-right-bottom xl:object-right" />
       </picture>
-      <div className="absolute inset-0 bg-[linear-gradient(168deg,rgba(255,255,255,0.9)_0%,rgba(255,255,255,0.84)_78%,rgba(255,255,255,0)_97%)] md:bg-[linear-gradient(90deg,rgba(255,255,255,0.9)_0%,rgba(255,255,255,0.84)_62%,rgba(255,255,255,0)_84%)] xl:bg-[linear-gradient(90deg,rgba(255,255,255,0.9)_0%,rgba(255,255,255,0.84)_52%,rgba(255,255,255,0)_74%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(150deg,rgba(255,255,255,0.9)_0%,rgba(255,255,255,0.84)_82%,rgba(255,255,255,0)_96%)] md:bg-[linear-gradient(90deg,rgba(255,255,255,0.9)_0%,rgba(255,255,255,0.84)_62%,rgba(255,255,255,0)_84%)] xl:bg-[linear-gradient(90deg,rgba(255,255,255,0.9)_0%,rgba(255,255,255,0.84)_52%,rgba(255,255,255,0)_74%)]" />
     </div>
   );
 }

@@ -48,8 +48,8 @@ export function Hero({ page }: { page: LandingContent }) {
   return (
     <>
       <section className="relative isolate overflow-hidden">
-        <HeroPhoto wide={page.heroPhoto} tall={page.heroPhotoTall} />
-        <div className="page flex flex-col pb-44 pt-8 md:pb-16 md:pt-14 xl:min-h-[560px] xl:justify-center">
+        <HeroPhoto wide={page.heroPhoto} tall={page.heroPhotoTall} phone={page.heroPhotoPhone} />
+        <div className="page flex flex-col pb-16 pt-8 md:pt-14 xl:min-h-[560px] xl:justify-center">
           <p className="self-start rounded-full border border-line bg-white px-3.5 py-1 text-[15px] font-semibold text-blue-deep">{page.eyebrow}</p>
           <h1 className="h1 mt-4">
             {/* One sentence per line, so "Stop" never hangs at the end of one. */}
