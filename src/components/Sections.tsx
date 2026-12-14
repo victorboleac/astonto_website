@@ -5,6 +5,7 @@ import { images } from "@config/images";
 import { siteConfig } from "@config/site";
 import { faqsFor, accountants, constructionRecruitment, sentences, type LandingContent } from "@content/pages";
 import { Backdrop, Photo } from "@/components/Photo";
+import { HeroLines } from "@/components/HeroLines";
 import { BookingForm } from "@/components/BookingForm";
 import { ActorTag, Story } from "@/components/Story";
 
@@ -77,7 +78,7 @@ export function Hero({ page }: { page: LandingContent }) {
             ))}
           </ul>
         </div>
-        <Photo slot={page.hero} sizes="(min-width: 1024px) 520px, 100vw" priority />
+        <HeroLines niche={page.niche} />
       </section>
       <div className="border-t border-line">
         <dl className="page grid gap-3 py-6 md:grid-cols-3 md:gap-8 md:py-8">

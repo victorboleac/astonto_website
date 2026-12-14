@@ -44,7 +44,6 @@ export interface LandingContent {
   headline: string;
   sub: string;
   trust: string;
-  hero: ImageSlot;
   work: ImageSlot;
   /** Photo behind the founder offer. */
   offerPhoto: ImageSlot;
@@ -121,7 +120,6 @@ export const home: LandingContent = {
   headline: "Stop paying for tools twice. Stop typing things twice.",
   sub: "We find the software you don't need and the hours your team loses to copying and chasing. Then we build the first fix, around the tools you keep.",
   trust: "You approve money and messages",
-  hero: images.homeHero,
   work: images.homeWork,
   offerPhoto: images.homeOffer,
   fixes: {
@@ -162,7 +160,6 @@ export const constructionRecruitment: LandingContent = {
   headline: "Stop paying for tools twice. Stop chasing paper by hand.",
   sub: "We find the software your agency doesn't need and the hours consultants lose to documents, phone calls and re-typing. Then we build the first fix, around the tools you keep.",
   trust: "You approve every message",
-  hero: images.constructionHero,
   work: images.constructionWork,
   offerPhoto: images.constructionOffer,
   pains: {
@@ -250,7 +247,6 @@ export const accountants: LandingContent = {
   headline: "Stop paying for tools twice. Stop chasing records by hand.",
   sub: "We find the software your firm doesn't need and the hours your team loses to copying and chasing. Then we build the first fix, around the tools you keep.",
   trust: "You approve money and messages",
-  hero: images.accountantsHero,
   work: images.accountantsWork,
   offerPhoto: images.accountantsOffer,
   pains: {
