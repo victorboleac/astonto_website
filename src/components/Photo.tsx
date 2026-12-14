@@ -50,7 +50,7 @@ export function HeroPhoto({ wide, tall }: { wide: ImageSlot; tall: ImageSlot }) 
         <source media="(min-width: 1280px)" srcSet={wideProps.srcSet} sizes={wideProps.sizes} />
         <img {...tallProps} alt="" className="object-cover object-right-bottom xl:object-right" />
       </picture>
-      <div className="absolute inset-0 bg-[linear-gradient(168deg,rgba(255,255,255,0.9)_0%,rgba(255,255,255,0.82)_70%,rgba(255,255,255,0)_90%)] xl:bg-[linear-gradient(90deg,rgba(255,255,255,0.9)_0%,rgba(255,255,255,0.84)_52%,rgba(255,255,255,0)_74%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(168deg,rgba(255,255,255,0.9)_0%,rgba(255,255,255,0.84)_78%,rgba(255,255,255,0)_97%)] md:bg-[linear-gradient(90deg,rgba(255,255,255,0.9)_0%,rgba(255,255,255,0.84)_62%,rgba(255,255,255,0)_84%)] xl:bg-[linear-gradient(90deg,rgba(255,255,255,0.9)_0%,rgba(255,255,255,0.84)_52%,rgba(255,255,255,0)_74%)]" />
     </div>
   );
 }

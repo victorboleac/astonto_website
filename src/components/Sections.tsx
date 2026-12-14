@@ -49,7 +49,7 @@ export function Hero({ page }: { page: LandingContent }) {
     <>
       <section className="relative isolate overflow-hidden">
         <HeroPhoto wide={page.heroPhoto} tall={page.heroPhotoTall} />
-        <div className="page flex flex-col pb-60 pt-8 md:pb-52 md:pt-14 xl:min-h-[600px] xl:justify-center xl:pb-16">
+        <div className="page flex flex-col pb-44 pt-8 md:pb-16 md:pt-14 xl:min-h-[560px] xl:justify-center">
           <p className="self-start rounded-full border border-line bg-white px-3.5 py-1 text-[15px] font-semibold text-blue-deep">{page.eyebrow}</p>
           <h1 className="h1 mt-4">
             {/* One sentence per line, so "Stop" never hangs at the end of one. */}
@@ -57,7 +57,7 @@ export function Hero({ page }: { page: LandingContent }) {
               <span key={s} className="block">{marked(s)} </span>
             ))}
           </h1>
-          <p className="lead mt-5 max-w-[56ch] [text-wrap:pretty]">{page.sub}</p>
+          <p className="lead mt-5 max-w-[56ch] [text-wrap:pretty] md:max-w-[440px] lg:max-w-[56ch]">{page.sub}</p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <a href="#book" className="btn group gap-3">
               {CTA}
@@ -69,7 +69,7 @@ export function Hero({ page }: { page: LandingContent }) {
           <p className="mt-5 text-[16px] font-semibold">
             {o.audit} founder audit. {o.slots} slots, until <span className="whitespace-nowrap">{o.deadline}</span>.
           </p>
-          <ul className="mt-1 flex flex-wrap gap-x-2 text-[16px] text-slate">
+          <ul className="md:max-w-[440px] lg:max-w-none mt-1 flex flex-wrap gap-x-2 text-[16px] text-slate">
             {["No-obligation call", "No pitch deck", page.trust].map((t, n, all) => (
               <li key={t}>
                 {t}
