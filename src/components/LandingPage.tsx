@@ -17,13 +17,13 @@ export function LandingPage({ page }: { page: LandingContent }) {
           <Fixes page={page} />
           <AuditChecks page={page} />
           <HowItWorks page={page} />
-          <Offer />
+          <Offer page={page} />
         </>
       ) : (
         <>
           <WhatWeDo page={page} />
           <Fixes page={page} />
-          <Offer />
+          <Offer page={page} />
           <WhoItIsFor />
           <HowItWorks page={page} />
         </>

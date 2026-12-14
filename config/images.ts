@@ -58,4 +58,34 @@ export const images = {
     width: 2000,
     height: 1000,
   },
+
+  // Section backgrounds. Decoration behind a flat dark or light layer, so they have no alt text.
+  // HYEWON HWANG, https://unsplash.com/photos/YG5DI8OPAME
+  homeOffer: {
+    src: "/images/home-offer-bg.jpg",
+    alt: "",
+    width: 2000,
+    height: 1200,
+  },
+  // Clark Gu, https://unsplash.com/photos/BQrqREC-Fyk
+  constructionOffer: {
+    src: "/images/construction-offer-bg.jpg",
+    alt: "",
+    width: 2000,
+    height: 1200,
+  },
+  // Luke Caunt, https://unsplash.com/photos/5utYi64hnJ0
+  accountantsOffer: {
+    src: "/images/accountants-offer-bg.jpg",
+    alt: "",
+    width: 2000,
+    height: 1200,
+  },
+  // Aiva Apsite, https://unsplash.com/photos/k2TyxTt5WJY
+  book: {
+    src: "/images/book-bg.jpg",
+    alt: "",
+    width: 2000,
+    height: 1200,
+  },
 } satisfies Record<string, ImageSlot>;

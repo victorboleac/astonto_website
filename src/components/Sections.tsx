@@ -1,9 +1,10 @@
 import React from "react";
 import Link from "next/link";
 import { CTA, offer as o } from "@config/offer";
+import { images } from "@config/images";
 import { siteConfig } from "@config/site";
 import { faqsFor, accountants, constructionRecruitment, sentences, type LandingContent } from "@content/pages";
-import { Photo } from "@/components/Photo";
+import { Backdrop, Photo } from "@/components/Photo";
 import { BookingForm } from "@/components/BookingForm";
 import { ActorTag, Story } from "@/components/Story";
 
@@ -93,17 +94,18 @@ export function Hero({ page }: { page: LandingContent }) {
 }
 
 /** Set out like a statement of account: what you pay, when, and what it adds up to. */
-export function Offer() {
+export function Offer({ page }: { page: LandingContent }) {
   const lines = [
     ["Audit", `Paid and cleared by ${o.deadline}. Delivered in ${o.delivery}, in weekly batches.`, o.audit],
     ["Your first workflow", `The audit fee is credited in full. You pay the balance when the workflow starts. Delivered in ${o.delivery}, in the order slots are booked.`, o.balance],
   ];
   return (
-    <section id="offer" className="on-dark bg-ink text-white">
+    <section id="offer" className="relative isolate overflow-hidden bg-ink text-white">
+      <Backdrop slot={page.offerPhoto} tone="dark" />
       <div className="page section grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
         <div>
           <h2 className="h2">Founder offer: {o.audit} audit, {o.slots} slots</h2>
-          <p className="mt-5 max-w-[46ch] text-[18px] text-white/80">
+          <p className="mt-5 max-w-[46ch] text-[18px] text-white/90">
             After {o.deadline}, or once the {o.slots} slots are gone, the audit is {o.standardAudit}.
           </p>
         </div>
@@ -363,8 +365,9 @@ export function Faq({ page }: { page: LandingContent }) {
 
 export function Book({ page }: { page: LandingContent }) {
   return (
-    <section id="book" className="border-t border-line bg-panel">
-      <div className="page section grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+    <section id="book" className="relative isolate overflow-hidden bg-panel">
+      <Backdrop slot={images.book} tone="light" />
+      <div className="page section grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-12">
         <div>
           <h2 className="h2">{CTA}</h2>
           <ul className="mt-6 space-y-2 text-[18px]">
@@ -373,7 +376,9 @@ export function Book({ page }: { page: LandingContent }) {
             <li>Your slot is held only once Victor confirms it.</li>
           </ul>
         </div>
-        <BookingForm page={page.path} niche={page.niche} example={page.jobExample} />
+        <div className="rounded-md bg-white p-5 md:p-8">
+          <BookingForm page={page.path} niche={page.niche} example={page.jobExample} />
+        </div>
       </div>
     </section>
   );

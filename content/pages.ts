@@ -46,6 +46,8 @@ export interface LandingContent {
   trust: string;
   hero: ImageSlot;
   work: ImageSlot;
+  /** Photo behind the founder offer. */
+  offerPhoto: ImageSlot;
   /** Niche pages only. */
   pains?: { heading: string; lead: string; items: { name: string; detail: string }[] };
   /** Worked examples. They show how a workflow is built, and are never presented as a client's result. */
@@ -121,6 +123,7 @@ export const home: LandingContent = {
   trust: "You approve money and messages",
   hero: images.homeHero,
   work: images.homeWork,
+  offerPhoto: images.homeOffer,
   fixes: {
     heading: "What a first fix looks like, step by step",
     lead: "One manual job, broken into small steps. Here is how we would build one for a recruitment agency and one for an accounting firm.",
@@ -161,6 +164,7 @@ export const constructionRecruitment: LandingContent = {
   trust: "You approve every message",
   hero: images.constructionHero,
   work: images.constructionWork,
+  offerPhoto: images.constructionOffer,
   pains: {
     heading: "Where recruitment agencies lose hours and money",
       lead: "You hired consultants to build relationships and place people. Copying, chasing and re-typing is not a good use of them.",
@@ -248,6 +252,7 @@ export const accountants: LandingContent = {
   trust: "You approve money and messages",
   hero: images.accountantsHero,
   work: images.accountantsWork,
+  offerPhoto: images.accountantsOffer,
   pains: {
     heading: "Where accounting firms lose hours and money",
       lead: "You hired people to look after clients and their numbers. Copying and chasing is not a good use of them.",

@@ -19,3 +19,18 @@ export function Photo({ slot, sizes, priority = false, className = "" }: { slot:
     </div>
   );
 }
+
+/**
+ * A decorative photo filling its section, under a flat layer that keeps text readable whatever the photo:
+ * white text on "dark" and ink text on "light" both pass AA even over pure white or pure black.
+ * The section needs `relative isolate overflow-hidden` and a matching plain background, which shows until the photo loads.
+ */
+export function Backdrop({ slot, tone }: { slot: ImageSlot; tone: "dark" | "light" }) {
+  if (!slot.src) return null;
+  return (
+    <div className="absolute inset-0 -z-10" aria-hidden="true">
+      <Image src={slot.src} alt="" fill sizes="(min-width: 1024px) 100vw, 640px" quality={55} className="object-cover object-[18%_50%] lg:object-center" />
+      <div className={`absolute inset-0 ${tone === "dark" ? "bg-ink/70" : "bg-white/50"}`} />
+    </div>
+  );
+}

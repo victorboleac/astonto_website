@@ -63,7 +63,7 @@ export function BookingForm({ page, niche, example }: { page: string; niche: Nic
     ) : null;
 
   return (
-    <form name={FORM_NAME} method="POST" action="/__forms.html" onSubmit={onSubmit} noValidate className="space-y-5" aria-label={CTA}>
+    <form name={FORM_NAME} method="POST" action="/__forms.html" onSubmit={onSubmit} noValidate className="flex flex-col gap-5" aria-label={CTA}>
       <input type="hidden" name="form-name" value={FORM_NAME} />
       <input type="hidden" name="source_page" value={page} />
       <p className="hidden" aria-hidden="true">
@@ -121,7 +121,7 @@ export function BookingForm({ page, niche, example }: { page: string; niche: Nic
         <p role="alert" className="rounded-md border border-cut bg-cut-soft p-4 text-[16px] text-cut">{failed}</p>
       ) : null}
 
-      <button type="submit" disabled={sending} className="btn w-full disabled:opacity-70 sm:w-auto">
+      <button type="submit" disabled={sending} className="btn w-full disabled:opacity-70 sm:w-auto sm:self-start">
         {sending ? "Sending" : CTA}
       </button>
       <p className="max-w-[60ch] text-[15px] text-slate">

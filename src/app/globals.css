@@ -23,9 +23,6 @@
   :focus-visible {
     @apply outline outline-[3px] outline-offset-[3px] outline-blue;
   }
-  .on-dark :focus-visible {
-    @apply outline-white;
-  }
 }
 
 @layer components {
