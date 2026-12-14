@@ -36,11 +36,11 @@
     @apply py-12 md:py-20;
   }
   .h1 {
-    @apply text-[38px] font-semibold leading-[1.04] sm:text-[50px] lg:text-[58px];
+    @apply text-[34px] font-semibold leading-[1.08] sm:text-[46px] lg:text-[40px] xl:text-[46px];
     letter-spacing: -0.035em;
   }
   .h2 {
-    @apply text-[30px] font-semibold leading-[1.1] md:text-[42px];
+    @apply text-[28px] font-semibold leading-[1.12] md:text-[36px];
     letter-spacing: -0.03em;
   }
   .h3 {

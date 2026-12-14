@@ -46,7 +46,7 @@ const covers = [
 export function Hero({ page }: { page: LandingContent }) {
   return (
     <>
-      <section className="page grid gap-8 pb-10 pt-8 md:pt-14 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-14 lg:pb-14">
+      <section className="page grid gap-8 pb-10 pt-8 md:pt-14 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:gap-14 lg:pb-14">
         <div>
           <p className="inline-block rounded-full bg-blue/10 px-3.5 py-1 text-[15px] font-semibold text-blue-deep">{page.eyebrow}</p>
           <h1 className="h1 mt-4">
