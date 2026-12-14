@@ -1,6 +1,9 @@
 /**
- * Photo slots. Victor supplies the photos. To fill a slot, put the file in public/images/ and set `src`.
- * Every slot has fixed proportions, so nothing on the page moves when a photo is added.
+ * Photo slots. To change a photo, put the file in public/images/ and set `src` and `alt`.
+ * Crop the file to the slot's exact width and height, so nothing on the page moves.
+ *
+ * Current photos are stock from Unsplash, under the free Unsplash licence (https://unsplash.com/license).
+ * They illustrate the subject. Never caption them as Astonto's work, clients or office.
  */
 export interface ImageSlot {
   src: string | null;
@@ -13,39 +16,45 @@ export interface ImageSlot {
 export const SHOW_EMPTY_SLOTS = true;
 
 export const images = {
+  // Wesley Tingey, https://unsplash.com/photos/snNHKZ-mGfE
   homeHero: {
-    src: null,
-    alt: "A desk with a printed software bill marked up in pen beside an open laptop",
+    src: "/images/home-hero.jpg",
+    alt: "Four tall stacks of paper files, marked with yellow sticky notes, in an office",
     width: 1600,
     height: 1200,
   },
+  // Andrew Neel, https://unsplash.com/photos/cckf4TsHAuw
   homeWork: {
-    src: null,
-    alt: "A handwritten to-do list of repeated admin jobs next to a keyboard",
+    src: "/images/home-work.jpg",
+    alt: "A laptop, a phone, a mug of coffee and a handwritten notepad on a wooden desk",
     width: 2000,
     height: 1000,
   },
+  // Ümit Yıldırım, https://unsplash.com/photos/9OB46apMbC4
   constructionHero: {
-    src: null,
-    alt: "A hard hat and a stack of worker documents on a recruitment agency desk",
+    src: "/images/construction-hero.jpg",
+    alt: "A red hard hat on the ground with a blurred building site behind it",
     width: 1600,
     height: 1200,
   },
+  // Brett Jordan, https://unsplash.com/photos/XzJAk8MqxTo
   constructionWork: {
-    src: null,
-    alt: "Paper timesheets from a building site beside a calculator and a phone",
+    src: "/images/construction-work.jpg",
+    alt: "Scaffolding and a ladder around a house being extended with new blockwork",
     width: 2000,
     height: 1000,
   },
+  // Tanja Tepavac, https://unsplash.com/photos/81ikZZG7_AA
   accountantsHero: {
-    src: null,
-    alt: "Client folders and loose receipts stacked beside a laptop on an accountant's desk",
+    src: "/images/accountants-hero.jpg",
+    alt: "A thick stack of paper marked with dozens of coloured sticky tabs",
     width: 1600,
     height: 1200,
   },
+  // Kelly Sikkema, https://unsplash.com/photos/xQsoV7Zf5iw
   accountantsWork: {
-    src: null,
-    alt: "Two screens side by side with the same figures being copied from one to the other",
+    src: "/images/accountants-work.jpg",
+    alt: "A full ring binder of papers lying on a wooden desk",
     width: 2000,
     height: 1000,
   },

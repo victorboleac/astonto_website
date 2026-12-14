@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { SHOW_EMPTY_SLOTS, type ImageSlot } from "@config/images";
 
-/** One of Victor's photos, or a plain slot of the same size until it is supplied. */
+/** A photo, or a plain slot of the same size until it is supplied. */
 export function Photo({ slot, sizes, priority = false, className = "" }: { slot: ImageSlot; sizes: string; priority?: boolean; className?: string }) {
   if (slot.src) {
     return (
