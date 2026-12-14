@@ -19,6 +19,8 @@ async function main() {
   const anchors: { from: string; path: string; id: string }[] = [];
   const html = new Map<string, string>();
   const titles = new Map<string, string>();
+  // Browsers and Google also ask for these by name.
+  const icons = new Set(["/favicon.ico", "/apple-touch-icon.png", "/icon-192.png", "/icon-512.png", "/icon-maskable-512.png"]);
 
   for (const path of queue) {
     const res = await fetch(base + path, { redirect: "manual" });
@@ -45,6 +47,7 @@ async function main() {
     titles.set(title, path);
     const canonical = raw.match(/rel="canonical" href="([^"]*)"/)?.[1];
     if (canonical?.replace(/^https:\/\/astonto\.com/, "").replace(/^$/, "/") !== path) problems.push(`${path}: canonical is ${canonical}`);
+    for (const m of raw.matchAll(/<link rel="(?:icon|apple-touch-icon)" href="([^"]+)"/g)) icons.add(m[1]);
     const share = raw.match(/property="og:image" content="([^"?]*)/)?.[1];
     if (!share) problems.push(`${path}: no share image`);
     if (landingPages.some((p) => p.path === path && p.niche) && !share?.includes(path)) problems.push(`${path}: shares another page's image`);
@@ -65,6 +68,11 @@ async function main() {
     }
   }
   for (const a of anchors) if (!html.get(a.path)?.includes(`id="${a.id}"`)) problems.push(`${a.from}: no #${a.id} on ${a.path}`);
+
+  for (const icon of icons) {
+    const res = await fetch(base + icon);
+    if (res.status !== 200 || !/^image\//.test(res.headers.get("content-type") || "")) problems.push(`icon ${icon}: status ${res.status}`);
+  }
 
   for (const [from, to] of Object.entries(retired) as [string, string][]) {
     const path = from.replace(/:path[*+]/, "some-old-page");

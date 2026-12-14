@@ -14,7 +14,7 @@ export function getOrganizationSchema() {
     alternateName: siteConfig.name,
     legalName: siteConfig.legalName,
     url: siteConfig.url,
-    logo: `${siteConfig.url}/favicon.svg`,
+    logo: `${siteConfig.url}/icon-512.png`,
     image: `${siteConfig.url}/opengraph-image`,
     description: siteConfig.description,
     address: {
